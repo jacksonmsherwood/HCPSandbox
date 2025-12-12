@@ -1,9 +1,9 @@
-import { Box, Card, CardContent, Typography, Grid2, Chip } from '@mui/material';
+import { Box, Card, CardContent, Typography, Chip, Stack } from '@mui/material';
 import LocalHospitalIcon from '@mui/icons-material/LocalHospital';
 import PeopleIcon from '@mui/icons-material/People';
 import EventIcon from '@mui/icons-material/Event';
 import AssessmentIcon from '@mui/icons-material/Assessment';
-import { DashboardCard } from '../types';
+import type { DashboardCard } from '../types';
 
 /**
  * Dashboard page with placeholder content
@@ -40,10 +40,10 @@ const Dashboard = () => {
 
   const getIcon = (index: number) => {
     const icons = [
-      <PeopleIcon fontSize="large" />,
-      <EventIcon fontSize="large" />,
-      <LocalHospitalIcon fontSize="large" />,
-      <AssessmentIcon fontSize="large" />,
+      <PeopleIcon fontSize="large" key="people" />,
+      <EventIcon fontSize="large" key="event" />,
+      <LocalHospitalIcon fontSize="large" key="hospital" />,
+      <AssessmentIcon fontSize="large" key="assessment" />,
     ];
     return icons[index] || <LocalHospitalIcon fontSize="large" />;
   };
@@ -67,51 +67,49 @@ const Dashboard = () => {
         />
       </Box>
 
-      {/* Dashboard Cards Grid */}
-      <Grid2 container spacing={2}>
+      {/* Dashboard Cards */}
+      <Stack spacing={2}>
         {dashboardCards.map((card, index) => (
-          <Grid2 size={{ xs: 12, sm: 6 }} key={card.id}>
-            <Card
-              sx={{
-                height: '100%',
-                cursor: 'pointer',
-                transition: 'all 0.2s',
-                '&:hover': {
-                  transform: 'translateY(-4px)',
-                  boxShadow: 4,
-                },
-                '&:active': {
-                  transform: 'translateY(-2px)',
-                },
-              }}
-            >
-              <CardContent>
-                <Box
-                  sx={{
-                    display: 'flex',
-                    alignItems: 'flex-start',
-                    justifyContent: 'space-between',
-                    mb: 2,
-                  }}
-                >
-                  <Box sx={{ color: 'primary.main' }}>{getIcon(index)}</Box>
-                  {card.count !== undefined && (
-                    <Typography variant="h4" fontWeight="700" color="primary">
-                      {card.count}
-                    </Typography>
-                  )}
-                </Box>
-                <Typography variant="h6" gutterBottom fontWeight="600">
-                  {card.title}
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  {card.description}
-                </Typography>
-              </CardContent>
-            </Card>
-          </Grid2>
+          <Card
+            key={card.id}
+            sx={{
+              cursor: 'pointer',
+              transition: 'all 0.2s',
+              '&:hover': {
+                transform: 'translateY(-4px)',
+                boxShadow: 4,
+              },
+              '&:active': {
+                transform: 'translateY(-2px)',
+              },
+            }}
+          >
+            <CardContent>
+              <Box
+                sx={{
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  justifyContent: 'space-between',
+                  mb: 2,
+                }}
+              >
+                <Box sx={{ color: 'primary.main' }}>{getIcon(index)}</Box>
+                {card.count !== undefined && (
+                  <Typography variant="h4" fontWeight="700" color="primary">
+                    {card.count}
+                  </Typography>
+                )}
+              </Box>
+              <Typography variant="h6" gutterBottom fontWeight="600">
+                {card.title}
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                {card.description}
+              </Typography>
+            </CardContent>
+          </Card>
         ))}
-      </Grid2>
+      </Stack>
 
       {/* Placeholder for future features */}
       <Box sx={{ mt: 4, p: 3, backgroundColor: 'background.paper', borderRadius: 2 }}>
