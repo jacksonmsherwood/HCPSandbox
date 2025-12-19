@@ -1,0 +1,15 @@
+# Sherwin-Williams Logo Placeholder
+
+This file is a placeholder for the actual Sherwin-Williams logo image.
+
+## To add the logo:
+1. Download or obtain the official Sherwin-Williams logo
+2. Save it as `sw-logo.png` in the `/public` directory
+3. Delete this `.txt` file
+4. Refresh the application
+
+## Specifications:
+- Format: PNG (preferred) or SVG
+- Background: Transparent
+- Dimensions: ~400x100px or similar aspect ratio
+- The app will display "SHERWIN-WILLIAMS" text as fallback if logo doesn't load

@@ -2,60 +2,83 @@ import { createTheme } from '@mui/material/styles';
 
 /**
  * Mobile-first Material-UI theme configuration
- * Designed to be easily replaceable with Housecall UI theme in the future
+ * Branded with Sherwin-Williams colors
  */
 
 const theme = createTheme({
   palette: {
     primary: {
-      main: '#1976d2',
-      light: '#42a5f5',
-      dark: '#1565c0',
+      main: '#0055FF', // Sherwin-Williams blue (Figma)
+      light: '#3380FF',
+      dark: '#0044CC',
       contrastText: '#fff',
     },
     secondary: {
-      main: '#dc004e',
-      light: '#ff5983',
-      dark: '#9a0036',
+      main: '#EE3E34', // Sherwin-Williams red (Cover the Earth)
+      light: '#F16059',
+      dark: '#C02F26',
       contrastText: '#fff',
     },
     background: {
       default: '#f5f5f5',
       paper: '#ffffff',
     },
+    text: {
+      primary: '#202020',    // Figma text primary
+      secondary: '#3C3C3C',  // Figma text secondary
+    },
   },
   typography: {
-    fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
-    // Mobile-optimized font sizes
+    fontFamily: '"Manrope", "Helvetica", "Arial", sans-serif',
+    // Figma-matched typography variants
     h1: {
       fontSize: '2rem',
+      fontWeight: 700,
       '@media (min-width:600px)': {
         fontSize: '2.5rem',
       },
     },
     h2: {
       fontSize: '1.75rem',
+      fontWeight: 700,
       '@media (min-width:600px)': {
         fontSize: '2rem',
       },
     },
     h3: {
       fontSize: '1.5rem',
+      fontWeight: 600,
     },
     h4: {
-      fontSize: '1.25rem',
+      fontSize: '21px',      // Customer name (Figma)
+      fontWeight: 700,
+      lineHeight: '26px',
     },
     h5: {
       fontSize: '1.125rem',
+      fontWeight: 600,
     },
     h6: {
       fontSize: '1rem',
+      fontWeight: 600,
     },
     body1: {
-      fontSize: '1rem',
+      fontSize: '14px',      // Base text size (Figma)
+      lineHeight: '20px',
     },
     body2: {
       fontSize: '0.875rem',
+    },
+    button: {
+      fontSize: '14px',      // CTA button (Figma)
+      fontWeight: 700,
+      textTransform: 'none',
+    },
+    caption: {
+      fontSize: '12px',      // Status pill (Figma)
+      fontWeight: 700,
+      lineHeight: '19px',
+      letterSpacing: '0.1px',
     },
   },
   spacing: 8, // Base spacing unit (8px)
@@ -126,8 +149,12 @@ const theme = createTheme({
 export default theme;
 
 /**
- * NOTE: When integrating Housecall UI:
- * 1. Import the Housecall UI theme provider
- * 2. Replace this theme configuration with Housecall UI theme
- * 3. Update any custom component overrides to match Housecall UI patterns
+ * Sherwin-Williams Brand Colors (Figma 2025):
+ * - Primary Blue: #0055FF
+ * - Secondary Red: #EE3E34 (Cover the Earth red)
+ * - Text Primary: #202020
+ * - Text Secondary: #3C3C3C
+ * - Background: #F5F5F5
+ *
+ * Typography: Manrope font family throughout
  */

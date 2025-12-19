@@ -1,0 +1,8 @@
+Sherwin-Williams Logo Placeholder
+
+To add the official logo:
+1. Save your logo file as 'sw-logo.png' or 'sw-logo.svg'  
+2. Place it in this /public/ directory
+3. The logo will be automatically displayed in the app header
+
+Recommended logo dimensions: 200x60px or similar aspect ratio

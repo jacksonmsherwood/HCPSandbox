@@ -1,18 +1,23 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { BottomNavigation, BottomNavigationAction, Paper } from '@mui/material';
 import HomeIcon from '@mui/icons-material/Home';
-import PersonIcon from '@mui/icons-material/Person';
-import SettingsIcon from '@mui/icons-material/Settings';
+import ListIcon from '@mui/icons-material/List';
+import ReceiptIcon from '@mui/icons-material/Receipt';
+import { ROUTES } from '../../constants';
 
 /**
  * Mobile-friendly bottom navigation component
- * Provides easy access to main app sections
+ * Provides easy access to main estimate sections
  */
 const BottomNav = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [value, setValue] = useState(location.pathname);
+
+  useEffect(() => {
+    setValue(location.pathname);
+  }, [location.pathname]);
 
   const handleChange = (_event: React.SyntheticEvent, newValue: string) => {
     setValue(newValue);
@@ -33,9 +38,9 @@ const BottomNav = () => {
       elevation={3}
     >
       <BottomNavigation value={value} onChange={handleChange} showLabels>
-        <BottomNavigationAction label="Dashboard" value="/" icon={<HomeIcon />} />
-        <BottomNavigationAction label="Profile" value="/profile" icon={<PersonIcon />} />
-        <BottomNavigationAction label="Settings" value="/settings" icon={<SettingsIcon />} />
+        <BottomNavigationAction label="Overview" value={ROUTES.HOME} icon={<HomeIcon />} />
+        <BottomNavigationAction label="Options" value={ROUTES.ESTIMATE_OPTION} icon={<ListIcon />} />
+        <BottomNavigationAction label="Summary" value={ROUTES.FINAL_SUMMARY} icon={<ReceiptIcon />} />
       </BottomNavigation>
     </Paper>
   );

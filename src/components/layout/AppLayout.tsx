@@ -1,22 +1,42 @@
 import type { ReactNode } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Box, AppBar, Toolbar, Typography, IconButton } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import MoreVertIcon from '@mui/icons-material/MoreVert';
 import BottomNav from './BottomNav';
 
 interface AppLayoutProps {
   children: ReactNode;
   title?: string;
+  showBackButton?: boolean;
+  onBackClick?: () => void;
 }
 
 /**
  * Main application layout with mobile-first design
  * Features:
- * - Top app bar with title
+ * - Top app bar with title and optional back button
  * - Bottom navigation
  * - Safe area support for notched devices
  * - Scrollable content area
  */
-const AppLayout = ({ children, title = 'HCP Sandbox' }: AppLayoutProps) => {
+const AppLayout = ({
+  children,
+  title = 'Sherwin-Williams',
+  showBackButton = false,
+  onBackClick,
+}: AppLayoutProps) => {
+  const navigate = useNavigate();
+
+  const handleBackClick = () => {
+    if (onBackClick) {
+      onBackClick();
+    } else {
+      navigate(-1);
+    }
+  };
+
   return (
     <Box
       sx={{
@@ -35,18 +55,39 @@ const AppLayout = ({ children, title = 'HCP Sandbox' }: AppLayoutProps) => {
         }}
       >
         <Toolbar>
-          <IconButton
-            size="large"
-            edge="start"
-            color="inherit"
-            aria-label="menu"
-            sx={{ mr: 2 }}
-          >
-            <MenuIcon />
-          </IconButton>
+          {showBackButton ? (
+            <IconButton
+              size="large"
+              edge="start"
+              color="inherit"
+              aria-label="back"
+              onClick={handleBackClick}
+              sx={{ mr: 2 }}
+            >
+              <ArrowBackIcon />
+            </IconButton>
+          ) : (
+            <IconButton
+              size="large"
+              edge="start"
+              color="inherit"
+              aria-label="menu"
+              sx={{ mr: 2 }}
+            >
+              <MenuIcon />
+            </IconButton>
+          )}
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
             {title}
           </Typography>
+          <IconButton
+            size="large"
+            edge="end"
+            color="inherit"
+            aria-label="more"
+          >
+            <MoreVertIcon />
+          </IconButton>
         </Toolbar>
       </AppBar>
 
