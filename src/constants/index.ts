@@ -5,7 +5,9 @@
 
 // ==================== ROUTING ====================
 export const ROUTES = {
-  HOME: '/',
+  DASHBOARD: '/dashboard',       // Entry screen with path selection
+  ESTIMATES: '/estimates',        // Estimates list
+  HOME: '/',                      // Points to Dashboard (root route)
   ESTIMATE: (id: string) => `/estimate/${id}`,
   ESTIMATE_OPTION: '/estimate-option',
   ESTIMATE_PRESENTATION: '/estimate-presentation',

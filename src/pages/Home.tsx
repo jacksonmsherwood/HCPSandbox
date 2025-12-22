@@ -8,7 +8,9 @@ import {
   ListItemButton,
   Avatar,
   Chip,
+  Button,
 } from '@mui/material';
+import { ArrowBackIosNew as ArrowBackIosNewIcon } from '@mui/icons-material';
 import { ROUTES } from '../constants';
 
 export default function Home() {
@@ -25,8 +27,30 @@ export default function Home() {
     },
   ];
 
+  const handleBackToDashboard = () => {
+    navigate(ROUTES.DASHBOARD);
+  };
+
   return (
     <Container maxWidth="sm" sx={{ py: 2 }}>
+      {/* Back to Dashboard button */}
+      <Button
+        startIcon={<ArrowBackIosNewIcon sx={{ fontSize: 16 }} />}
+        onClick={handleBackToDashboard}
+        sx={{
+          mb: 2,
+          color: 'text.secondary',
+          textTransform: 'none',
+          fontWeight: 500,
+          fontSize: '14px',
+          '&:hover': {
+            bgcolor: 'rgba(0, 0, 0, 0.04)',
+          },
+        }}
+      >
+        Back to Dashboard
+      </Button>
+
       <Typography variant="h5" gutterBottom sx={{ mb: 3, fontWeight: 600 }}>
         Estimates
       </Typography>

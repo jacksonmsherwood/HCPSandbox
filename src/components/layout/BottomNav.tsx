@@ -38,7 +38,7 @@ const BottomNav = () => {
       elevation={3}
     >
       <BottomNavigation value={value} onChange={handleChange} showLabels>
-        <BottomNavigationAction label="Overview" value={ROUTES.HOME} icon={<HomeIcon />} />
+        <BottomNavigationAction label="Overview" value={ROUTES.ESTIMATES} icon={<HomeIcon />} />
         <BottomNavigationAction label="Options" value={ROUTES.ESTIMATE_OPTION} icon={<ListIcon />} />
         <BottomNavigationAction label="Summary" value={ROUTES.FINAL_SUMMARY} icon={<ReceiptIcon />} />
       </BottomNavigation>

@@ -1,128 +1,87 @@
-import { Box, Card, CardContent, Typography, Chip, Stack } from '@mui/material';
-import LocalHospitalIcon from '@mui/icons-material/LocalHospital';
-import PeopleIcon from '@mui/icons-material/People';
-import EventIcon from '@mui/icons-material/Event';
-import AssessmentIcon from '@mui/icons-material/Assessment';
-import type { DashboardCard } from '../types';
+import { useNavigate } from 'react-router-dom';
+import { Container, Box, Typography } from '@mui/material';
+import { Article as ArticleIcon, Schedule as ScheduleIcon } from '@mui/icons-material';
+import HcpPillButton from '../components/common/HcpPillButton';
+import { ROUTES } from '../constants';
 
 /**
- * Dashboard page with placeholder content
- * This demonstrates the mobile-first layout and will be populated with real data later
+ * Dashboard - Entry screen with path selection
+ *
+ * Shows two paths:
+ * - Path A: Sherwin-Williams demo (navigates to existing estimate flow)
+ * - Path B: Coming soon (placeholder for future features)
+ *
+ * Layout: Two buttons stacked vertically, centered, mobile-friendly
  */
-const Dashboard = () => {
-  // Mock dashboard data - will be replaced with real data from storage/API
-  const dashboardCards: DashboardCard[] = [
-    {
-      id: '1',
-      title: 'Active Patients',
-      description: 'View and manage your active patient list',
-      count: 24,
-    },
-    {
-      id: '2',
-      title: "Today's Appointments",
-      description: 'Scheduled visits and consultations',
-      count: 8,
-    },
-    {
-      id: '3',
-      title: 'Pending Reviews',
-      description: 'Charts and notes requiring review',
-      count: 12,
-    },
-    {
-      id: '4',
-      title: 'Reports',
-      description: 'View analytics and reports',
-      count: 3,
-    },
-  ];
+export default function Dashboard() {
+  const navigate = useNavigate();
 
-  const getIcon = (index: number) => {
-    const icons = [
-      <PeopleIcon fontSize="large" key="people" />,
-      <EventIcon fontSize="large" key="event" />,
-      <LocalHospitalIcon fontSize="large" key="hospital" />,
-      <AssessmentIcon fontSize="large" key="assessment" />,
-    ];
-    return icons[index] || <LocalHospitalIcon fontSize="large" />;
+  const handleSherwinWilliamsDemo = () => {
+    // Navigate to existing estimates list (now at /estimates)
+    navigate(ROUTES.ESTIMATES);
+  };
+
+  const handleComingSoon = () => {
+    // Placeholder: also navigates to estimates for now
+    // TODO: Replace with actual path when ready
+    navigate(ROUTES.ESTIMATES);
   };
 
   return (
-    <Box sx={{ padding: 2 }}>
-      {/* Welcome Section */}
-      <Box sx={{ mb: 3 }}>
-        <Typography variant="h4" gutterBottom fontWeight="600">
-          Welcome Back
+    <Container maxWidth="sm" sx={{ py: 4 }}>
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          minHeight: '70vh',
+          gap: 3,
+        }}
+      >
+        {/* Title */}
+        <Typography
+          variant="h4"
+          sx={{
+            fontFamily: 'Manrope',
+            fontWeight: 700,
+            color: 'text.primary',
+            textAlign: 'center',
+            mb: 2,
+          }}
+        >
+          Welcome to Housecall Pro
         </Typography>
-        <Typography variant="body1" color="text.secondary">
-          Here's what's happening with your practice today
-        </Typography>
-        <Chip
-          label="Sandbox Mode"
-          color="primary"
-          size="small"
-          sx={{ mt: 1 }}
-          variant="outlined"
-        />
-      </Box>
 
-      {/* Dashboard Cards */}
-      <Stack spacing={2}>
-        {dashboardCards.map((card, index) => (
-          <Card
-            key={card.id}
-            sx={{
-              cursor: 'pointer',
-              transition: 'all 0.2s',
-              '&:hover': {
-                transform: 'translateY(-4px)',
-                boxShadow: 4,
-              },
-              '&:active': {
-                transform: 'translateY(-2px)',
-              },
-            }}
-          >
-            <CardContent>
-              <Box
-                sx={{
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  justifyContent: 'space-between',
-                  mb: 2,
-                }}
-              >
-                <Box sx={{ color: 'primary.main' }}>{getIcon(index)}</Box>
-                {card.count !== undefined && (
-                  <Typography variant="h4" fontWeight="700" color="primary">
-                    {card.count}
-                  </Typography>
-                )}
-              </Box>
-              <Typography variant="h6" gutterBottom fontWeight="600">
-                {card.title}
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                {card.description}
-              </Typography>
-            </CardContent>
-          </Card>
-        ))}
-      </Stack>
+        {/* Subtitle */}
+        <Typography
+          variant="body1"
+          sx={{
+            fontFamily: 'Manrope',
+            color: 'text.secondary',
+            textAlign: 'center',
+            mb: 4,
+          }}
+        >
+          Choose a demo to explore
+        </Typography>
 
-      {/* Placeholder for future features */}
-      <Box sx={{ mt: 4, p: 3, backgroundColor: 'background.paper', borderRadius: 2 }}>
-        <Typography variant="h6" gutterBottom>
-          Coming Soon
-        </Typography>
-        <Typography variant="body2" color="text.secondary">
-          Additional features and content will be added here based on your mobile app screenshots.
-          This is a placeholder area ready for integration with Housecall UI components.
-        </Typography>
+        {/* Path A Button: Sherwin-Williams demo */}
+        <HcpPillButton
+          startIcon={<ArticleIcon />}
+          onClick={handleSherwinWilliamsDemo}
+        >
+          Sherwin-Williams demo
+        </HcpPillButton>
+
+        {/* Path B Button: Coming soon */}
+        <HcpPillButton
+          startIcon={<ScheduleIcon />}
+          onClick={handleComingSoon}
+        >
+          Coming soon
+        </HcpPillButton>
       </Box>
-    </Box>
+    </Container>
   );
-};
-
-export default Dashboard;
+}

@@ -6,6 +6,7 @@ import { EstimateProvider } from './context/EstimateContext';
 import ErrorBoundary from './components/ErrorBoundary';
 
 // Sherwin-Williams Estimation Pages
+import Dashboard from './pages/Dashboard';
 import Home from './pages/Home';
 import EstimateDashboard from './pages/EstimateDashboard';
 import EstimateOption from './pages/EstimateOption';
@@ -30,7 +31,9 @@ function App() {
         <EstimateProvider>
           <BrowserRouter>
             <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/estimates" element={<Home />} />
             <Route path="/estimate/:id" element={<EstimateDashboard />} />
             <Route path="/estimate-option" element={<EstimateOption />} />
             <Route path="/estimate-presentation" element={<EstimatePresentation />} />

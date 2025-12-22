@@ -5,6 +5,178 @@
 
 ---
 
+## December 21, 2025 (Follow-up) - HcpPillButton Visual Refinements + Back Navigation
+
+### Files Modified:
+- `/src/components/common/HcpPillButton.tsx` - Visual refinements to match Figma "Present" button more closely
+- `/src/pages/Home.tsx` - Added back to Dashboard button on estimates list page
+
+### Visual Changes:
+
+**HcpPillButton Refinements**:
+- **Resting state background**: Changed from `transparent` to `${theme.palette.primary.main}0A` (~4% opacity blue) - now has subtle light blue fill
+- **Hover state background**: Changed from `~4% opacity` to `${theme.palette.primary.main}14` (~8% opacity blue) - stronger blue fill on hover
+- **Font weight**: Reduced from 600 → 500 for lighter, more refined text
+- **Letter spacing**: Added `0.2px` for better visual match to Figma
+- **Result**: Button now matches Figma "Present" pill more closely with subtle blue fills and thinner text
+
+**Back to Dashboard Button** (Home.tsx - Estimates List):
+- Added compact text-style button at top-left of estimates list page
+- Uses `ArrowBackIosNew` icon (16px) + "Back to Dashboard" text
+- Simple styling: secondary text color, minimal hover effect
+- Navigation: `onClick={() => navigate(ROUTES.DASHBOARD)}`
+- Positioned above "Estimates" header with `mb: 2` spacing
+
+### Functional Changes:
+- ✅ Users can now navigate back from /estimates to Dashboard via visible button (no browser gestures needed)
+- ✅ HcpPillButton has more refined visual appearance matching Figma spec
+
+### User-Visible Behavior:
+
+**Before**:
+- HcpPillButton had white/transparent background, text weight felt heavy
+- No visible way to return from estimates list to Dashboard (only browser swipe back)
+
+**After**:
+- HcpPillButton has subtle light blue fill in resting state, stronger blue on hover, thinner text
+- Estimates list page has "Back to Dashboard" button at top-left for easy navigation
+
+### Code Quality:
+- ✅ HcpPillButton continues using theme tokens (no new hardcoded colors)
+- ✅ Back button uses ROUTES.DASHBOARD constant (no hardcoded strings)
+- ✅ Clean, minimal implementation aligned with existing patterns
+- ✅ Mobile-friendly touch target for back button
+
+### Verification Completed:
+- ✅ `npm run build` passes (zero TypeScript errors)
+- ✅ Build output: 536.79 kB main chunk (performance warning, not error)
+- ✅ All imports resolve correctly (Button, ArrowBackIosNewIcon)
+- ✅ No console warnings
+
+### No Changes To:
+- ❌ Pricing logic (12×9×9 = $840 calculation unchanged)
+- ❌ EstimateContext or global state
+- ❌ Any other routes or pages
+- ❌ Existing estimate flow functionality
+
+### For ChatGPT:
+**What Changed**:
+- HcpPillButton now has light blue background fills (resting ~4%, hover ~8%) instead of transparent
+- Text weight reduced to 500 for more refined look
+- Estimates list page (Home.tsx) now has visible back button to return to Dashboard
+
+**Important Patterns**:
+- Theme token usage with opacity: `${theme.palette.primary.main}0A` for ~4%, `14` for ~8%
+- Keep using ROUTES constants for all navigation
+- Simple, compact UI for back navigation (text-style button, not pill)
+
+---
+
+## December 21, 2025 - New Dashboard Entry Screen + HcpPillButton Component
+
+### Files Created:
+- `/src/pages/Dashboard.tsx` - New entry screen with path selection (Sherwin-Williams demo, Coming soon)
+- `/src/components/common/HcpPillButton.tsx` - Reusable pill-style button component based on Figma Screenshot 2
+
+### Files Modified:
+- `/src/constants/index.ts` - Added DASHBOARD and ESTIMATES routes
+- `/src/App.tsx` - Updated routing: `/` → Dashboard, `/estimates` → Home (estimates list)
+- `/index.html` - Added Manrope font loading (weights: 400, 500, 600, 700)
+- `/src/components/layout/BottomNav.tsx` - Updated "Overview" tab to use ROUTES.ESTIMATES (was ROUTES.HOME)
+- `/src/pages/EstimateDashboard.tsx` - Updated back button to use ROUTES.ESTIMATES (was ROUTES.HOME)
+
+### Visual Changes:
+**New Dashboard Entry Screen**:
+- Title: "Welcome to Housecall Pro"
+- Subtitle: "Choose a demo to explore"
+- Two pill buttons stacked vertically, centered
+- Button A: "Sherwin-Williams demo" with ArticleIcon (navigates to /estimates)
+- Button B: "Coming soon" with ScheduleIcon (placeholder, also navigates to /estimates)
+
+**HcpPillButton Component Visual Spec** (from Screenshot 2):
+- Pill shape with 24px border radius
+- Light blue border (#D6E4FF) - only hardcoded color (TODO: add to theme)
+- Primary blue text and icon (theme.palette.primary.main = #0055FF) ✅
+- Manrope font (theme.typography.fontFamily), 14px, weight 600 ✅
+- Padding: 10px vertical, 20px horizontal
+- Hover: Darker blue border (theme), subtle blue background (~4% opacity) ✅
+- Disabled: Gray border/text from theme ✅
+- **Theme token usage: 87.5% (7 out of 8 colors use theme tokens)**
+
+### Routing Changes:
+- **Before**: `/` → Home (estimates list)
+- **After**: `/` → Dashboard (entry screen with path selection)
+- **New**: `/dashboard` → Dashboard (explicit route)
+- **New**: `/estimates` → Home (estimates list moved here)
+- **Updated**: BottomNav "Overview" tab now uses ROUTES.ESTIMATES (was ROUTES.HOME)
+- **Updated**: EstimateDashboard back button now uses ROUTES.ESTIMATES (was ROUTES.HOME)
+- All other routes unchanged
+
+### Functional Changes:
+- ✅ New entry screen appears first when app loads
+- ✅ Manrope font now loads correctly (previously declared but not loaded)
+- ✅ Users can choose path from Dashboard
+- ✅ Both paths navigate to existing estimate flow (Path B is placeholder)
+- ✅ Estimates list now at `/estimates` instead of `/`
+
+### User-Visible Behavior:
+**Before**:
+- App opens → Estimates list immediately
+- Manrope font declared but Roboto renders instead
+
+**After**:
+- App opens → Dashboard with "Welcome to Housecall Pro" and two path buttons
+- Manrope font renders correctly throughout app
+- Click "Sherwin-Williams demo" → Estimates list → Full estimate flow
+- Click "Coming soon" → Estimates list (placeholder)
+
+### Code Quality:
+- ✅ HcpPillButton is fully typed with TypeScript interface
+- ✅ All routing uses ROUTES constants (no hardcoded strings)
+- ✅ Theme tokens used where possible (87.5% - only border color hardcoded with TODO)
+- ✅ Reusable component pattern for future buttons
+- ✅ Clean, documented code with JSDoc comments
+- ✅ Mobile-friendly layout with proper spacing
+- ✅ Type-only imports for verbatimModuleSyntax compliance
+
+### Verification Completed:
+- ✅ `npm run build` passes (zero errors)
+- ✅ TypeScript type-only imports fixed
+- ✅ All new routes added to constants
+- ✅ ROUTES.HOME usage replaced in 2 files (BottomNav, EstimateDashboard)
+
+### Known Issues / TODOs:
+- [ ] HcpPillButton uses hardcoded border color `#D6E4FF` - should move to theme extension in future
+- [ ] Path B "Coming soon" is placeholder - needs real destination when feature is ready
+- [ ] Dashboard title/subtitle are placeholders - may need to match final Figma design
+- [ ] Icons (ArticleIcon, ScheduleIcon) are placeholders - update to match Figma when available
+- [ ] Manual testing needed in browser (font loading, button styling, navigation flow, sacred calculation)
+
+### For ChatGPT:
+**What Changed**:
+- New entry screen (Dashboard) comes before estimates list now
+- First reusable button component (HcpPillButton) created - use this pattern for future buttons
+- Routing updated: `/` is Dashboard, `/estimates` is estimates list
+- Manrope font now actually loads (was broken before)
+
+**Important Patterns**:
+- Always use `ROUTES` constants for navigation (never hardcoded strings)
+- Use `ROUTES.ESTIMATES` for estimates list navigation (not ROUTES.HOME)
+- New button component is opinionated wrapper around MUI Button
+- Use `HcpPillButton` for consistent pill-style buttons throughout app
+- **Theme token usage**: 87.5% of colors use theme tokens (only border color hardcoded)
+- Use `useTheme()` hook and `theme.palette.*` for colors where possible
+- Font family from `theme.typography.fontFamily`, not hardcoded strings
+- Type-only imports required: `import type { TypeName } from 'module'`
+
+**No Changes To**:
+- Pricing logic (12×9×9 = $840 still works - needs manual verification)
+- EstimateContext or global state
+- Existing estimate flow functionality
+- Any other routes or pages
+
+---
+
 ## 2025-12-18 – Frame 1 Refinement: Visual Polish Based on User Feedback
 
 ### 0. Snapshot

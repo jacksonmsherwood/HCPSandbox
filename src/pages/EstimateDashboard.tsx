@@ -88,7 +88,7 @@ export default function EstimateDashboard() {
 
         {/* Overlaid Back Button - Top Left */}
         <IconButton
-          onClick={() => navigate(ROUTES.HOME)}
+          onClick={() => navigate(ROUTES.ESTIMATES)}
           sx={{
             position: 'absolute',
             top: 16,
