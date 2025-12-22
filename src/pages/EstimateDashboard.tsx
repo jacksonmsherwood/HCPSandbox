@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import {
   Container,
   Box,
@@ -19,15 +19,20 @@ import {
   ContentCopy as CopyIcon,
 } from '@mui/icons-material';
 import { useEstimate } from '../context/EstimateContext';
-import { ROUTES } from '../constants';
+import { V1_ROUTES, V2_ROUTES } from '../constants';
 
 export default function EstimateDashboard() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { estimate } = useEstimate();
   const [currentTab, setCurrentTab] = useState(0);
 
+  // Detect version from URL path
+  const isV1 = location.pathname.startsWith('/v1');
+  const versionedRoutes = isV1 ? V1_ROUTES : V2_ROUTES;
+
   const handleProjectCardClick = () => {
-    navigate(ROUTES.ESTIMATE_OPTION);
+    navigate(versionedRoutes.ESTIMATE_OPTION);
   };
 
   // Shared styles - extracted for DRY principle
@@ -88,7 +93,7 @@ export default function EstimateDashboard() {
 
         {/* Overlaid Back Button - Top Left */}
         <IconButton
-          onClick={() => navigate(ROUTES.ESTIMATES)}
+          onClick={() => navigate(versionedRoutes.ESTIMATES)}
           sx={{
             position: 'absolute',
             top: 16,
@@ -182,7 +187,7 @@ export default function EstimateDashboard() {
               variant="outlined"
               fullWidth
               startIcon={<ArticleIcon sx={{ fontSize: 18, color: '#0055FF' }} />}
-              onClick={() => navigate(ROUTES.ESTIMATE_PRESENTATION)}
+              onClick={() => navigate(versionedRoutes.ESTIMATE_PRESENTATION)}
               sx={actionButtonSx}
             >
               Present

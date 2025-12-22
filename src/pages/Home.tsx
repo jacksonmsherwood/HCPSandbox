@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import {
   Container,
   Box,
@@ -11,10 +11,17 @@ import {
   Button,
 } from '@mui/material';
 import { ArrowBackIosNew as ArrowBackIosNewIcon } from '@mui/icons-material';
-import { ROUTES } from '../constants';
+import { ROUTES, V1_ROUTES, V2_ROUTES } from '../constants';
 
 export default function Home() {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // Detect version from URL path
+  const isV1 = location.pathname.startsWith('/v1');
+
+  // Use version-specific routes, fallback to V2 for legacy paths
+  const versionedRoutes = isV1 ? V1_ROUTES : V2_ROUTES;
 
   // Mock estimate data - in real app would come from API/context
   const estimates = [
@@ -69,7 +76,7 @@ export default function Home() {
             }}
           >
             <ListItemButton
-              onClick={() => navigate(ROUTES.ESTIMATE(estimate.id))}
+              onClick={() => navigate(versionedRoutes.ESTIMATE(estimate.id))}
               sx={{ py: 2 }}
             >
               <Avatar

@@ -2,29 +2,21 @@ import { useNavigate } from 'react-router-dom';
 import { Container, Box, Typography } from '@mui/material';
 import { Article as ArticleIcon, Schedule as ScheduleIcon } from '@mui/icons-material';
 import HcpPillButton from '../components/common/HcpPillButton';
-import { ROUTES } from '../constants';
+import { V1_ROUTES, V2_ROUTES } from '../constants';
 
 /**
- * Dashboard - Entry screen with path selection
- *
- * Shows two paths:
- * - Path A: Sherwin-Williams demo (navigates to existing estimate flow)
- * - Path B: Coming soon (placeholder for future features)
- *
- * Layout: Two buttons stacked vertically, centered, mobile-friendly
+ * Dashboard - Version Picker
+ * Shows two paths: Classic Flow (v1) and Modern Flow (v2)
  */
 export default function Dashboard() {
   const navigate = useNavigate();
 
-  const handleSherwinWilliamsDemo = () => {
-    // Navigate to existing estimates list (now at /estimates)
-    navigate(ROUTES.ESTIMATES);
+  const handleModernFlow = () => {
+    navigate(V2_ROUTES.ESTIMATES);
   };
 
-  const handleComingSoon = () => {
-    // Placeholder: also navigates to estimates for now
-    // TODO: Replace with actual path when ready
-    navigate(ROUTES.ESTIMATES);
+  const handleClassicFlow = () => {
+    navigate(V1_ROUTES.ESTIMATES);
   };
 
   return (
@@ -66,20 +58,20 @@ export default function Dashboard() {
           Choose a demo to explore
         </Typography>
 
-        {/* Path A Button: Sherwin-Williams demo */}
+        {/* Modern Flow Button (V2) */}
         <HcpPillButton
           startIcon={<ArticleIcon />}
-          onClick={handleSherwinWilliamsDemo}
+          onClick={handleModernFlow}
         >
-          Sherwin-Williams demo
+          Sherwin-Williams – Modern Flow
         </HcpPillButton>
 
-        {/* Path B Button: Coming soon */}
+        {/* Classic Flow Button (V1) */}
         <HcpPillButton
           startIcon={<ScheduleIcon />}
-          onClick={handleComingSoon}
+          onClick={handleClassicFlow}
         >
-          Coming soon
+          Sherwin-Williams – Classic Flow
         </HcpPillButton>
       </Box>
     </Container>

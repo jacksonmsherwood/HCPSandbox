@@ -18,10 +18,14 @@ import ColorSelection from './pages/ColorSelection';
 import LineItemDetails from './pages/LineItemDetails';
 import AdditionalItems from './pages/AdditionalItems';
 import FinalSummary from './pages/FinalSummary';
+import Profile from './pages/Profile';
+import Settings from './pages/Settings';
 
 /**
- * Main App component with routing, theme, and state management
- * Sherwin-Williams Painting Estimation Sandbox
+ * Main App component with v1/v2 versioned routing
+ * - /v1/* = Classic Flow
+ * - /v2/* = Modern Flow
+ * - Legacy routes (no prefix) = Aliases to v2
  */
 function App() {
   return (
@@ -31,19 +35,52 @@ function App() {
         <EstimateProvider>
           <BrowserRouter>
             <Routes>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/estimates" element={<Home />} />
-            <Route path="/estimate/:id" element={<EstimateDashboard />} />
-            <Route path="/estimate-option" element={<EstimateOption />} />
-            <Route path="/estimate-presentation" element={<EstimatePresentation />} />
-            <Route path="/template-selection" element={<TemplateSelection />} />
-            <Route path="/room-selection" element={<RoomSelection />} />
-            <Route path="/room-config/:roomId" element={<RoomConfiguration />} />
-            <Route path="/color-selection" element={<ColorSelection />} />
-            <Route path="/line-item-details" element={<LineItemDetails />} />
-            <Route path="/additional-items" element={<AdditionalItems />} />
-            <Route path="/final-summary" element={<FinalSummary />} />
+              {/* Entry / Version Picker */}
+              <Route path="/" element={<Dashboard />} />
+              <Route path="/dashboard" element={<Dashboard />} />
+
+              {/* V1 Routes - Classic Flow */}
+              <Route path="/v1/estimates" element={<Home />} />
+              <Route path="/v1/estimate/:id" element={<EstimateDashboard />} />
+              <Route path="/v1/estimate-option" element={<EstimateOption />} />
+              <Route path="/v1/estimate-presentation" element={<EstimatePresentation />} />
+              <Route path="/v1/template-selection" element={<TemplateSelection />} />
+              <Route path="/v1/room-selection" element={<RoomSelection />} />
+              <Route path="/v1/room-config/:roomId" element={<RoomConfiguration />} />
+              <Route path="/v1/color-selection" element={<ColorSelection />} />
+              <Route path="/v1/line-item-details" element={<LineItemDetails />} />
+              <Route path="/v1/additional-items" element={<AdditionalItems />} />
+              <Route path="/v1/final-summary" element={<FinalSummary />} />
+
+              {/* V2 Routes - Modern Flow */}
+              <Route path="/v2/estimates" element={<Home />} />
+              <Route path="/v2/estimate/:id" element={<EstimateDashboard />} />
+              <Route path="/v2/estimate-option" element={<EstimateOption />} />
+              <Route path="/v2/estimate-presentation" element={<EstimatePresentation />} />
+              <Route path="/v2/template-selection" element={<TemplateSelection />} />
+              <Route path="/v2/room-selection" element={<RoomSelection />} />
+              <Route path="/v2/room-config/:roomId" element={<RoomConfiguration />} />
+              <Route path="/v2/color-selection" element={<ColorSelection />} />
+              <Route path="/v2/line-item-details" element={<LineItemDetails />} />
+              <Route path="/v2/additional-items" element={<AdditionalItems />} />
+              <Route path="/v2/final-summary" element={<FinalSummary />} />
+
+              {/* Legacy Routes - Aliases to V2 (Modern Flow) */}
+              <Route path="/estimates" element={<Home />} />
+              <Route path="/estimate/:id" element={<EstimateDashboard />} />
+              <Route path="/estimate-option" element={<EstimateOption />} />
+              <Route path="/estimate-presentation" element={<EstimatePresentation />} />
+              <Route path="/template-selection" element={<TemplateSelection />} />
+              <Route path="/room-selection" element={<RoomSelection />} />
+              <Route path="/room-config/:roomId" element={<RoomConfiguration />} />
+              <Route path="/color-selection" element={<ColorSelection />} />
+              <Route path="/line-item-details" element={<LineItemDetails />} />
+              <Route path="/additional-items" element={<AdditionalItems />} />
+              <Route path="/final-summary" element={<FinalSummary />} />
+
+              {/* Non-versioned Pages */}
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/settings" element={<Settings />} />
             </Routes>
           </BrowserRouter>
         </EstimateProvider>

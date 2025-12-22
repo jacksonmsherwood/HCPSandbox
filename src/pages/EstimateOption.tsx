@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import {
   Container,
   Box,
@@ -22,12 +22,17 @@ import {
   Mic as MicIcon,
 } from '@mui/icons-material';
 import { useEstimate } from '../context/EstimateContext';
-import { ROUTES, DEFAULT_ESTIMATE_ID, COLORS } from '../constants';
+import { V1_ROUTES, V2_ROUTES, DEFAULT_ESTIMATE_ID, COLORS } from '../constants';
 import SectionContainer from '../components/estimate/SectionContainer';
 import LineItemCard from '../components/estimate/LineItemCard';
 
 export default function EstimateOption() {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // Detect version from URL path
+  const isV1 = location.pathname.startsWith('/v1');
+  const versionedRoutes = isV1 ? V1_ROUTES : V2_ROUTES;
   const { estimate, removeLineItem } = useEstimate();
   const [currentTab, setCurrentTab] = useState(0);
   const [showServiceModal, setShowServiceModal] = useState(false);
@@ -52,7 +57,7 @@ export default function EstimateOption() {
         }}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-          <IconButton onClick={() => navigate(ROUTES.ESTIMATE(DEFAULT_ESTIMATE_ID))} size="small" sx={{ p: 0.5 }}>
+          <IconButton onClick={() => navigate(versionedRoutes.ESTIMATE(DEFAULT_ESTIMATE_ID))} size="small" sx={{ p: 0.5 }}>
             <ArrowBackIcon fontSize="small" />
           </IconButton>
           <Typography variant="body2" color="text.secondary" sx={{ fontSize: '14px' }}>
@@ -84,7 +89,7 @@ export default function EstimateOption() {
       {/* Approve Button */}
       <Button
         variant="contained"
-        onClick={() => navigate(ROUTES.ESTIMATE(DEFAULT_ESTIMATE_ID))}
+        onClick={() => navigate(versionedRoutes.ESTIMATE(DEFAULT_ESTIMATE_ID))}
         sx={{
           mb: 2,
           borderRadius: 20,
@@ -241,7 +246,7 @@ export default function EstimateOption() {
             startIcon={<DocumentIcon />}
             onClick={() => {
               setShowServiceModal(false);
-              navigate(ROUTES.TEMPLATE_SELECTION);
+              navigate(versionedRoutes.TEMPLATE_SELECTION);
             }}
             sx={{
               justifyContent: 'flex-start',

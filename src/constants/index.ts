@@ -4,6 +4,8 @@
  */
 
 // ==================== ROUTING ====================
+
+// Legacy routes (keep for backward compatibility)
 export const ROUTES = {
   DASHBOARD: '/dashboard',       // Entry screen with path selection
   ESTIMATES: '/estimates',        // Estimates list
@@ -18,6 +20,36 @@ export const ROUTES = {
   LINE_ITEM_DETAILS: '/line-item-details',
   ADDITIONAL_ITEMS: '/additional-items',
   FINAL_SUMMARY: '/final-summary',
+} as const;
+
+// V1 Routes - Classic Flow
+export const V1_ROUTES = {
+  ESTIMATES: '/v1/estimates',
+  ESTIMATE: (id: string) => `/v1/estimate/${id}`,
+  ESTIMATE_OPTION: '/v1/estimate-option',
+  ESTIMATE_PRESENTATION: '/v1/estimate-presentation',
+  TEMPLATE_SELECTION: '/v1/template-selection',
+  ROOM_SELECTION: '/v1/room-selection',
+  ROOM_CONFIG: (roomId: string) => `/v1/room-config/${roomId}`,
+  COLOR_SELECTION: '/v1/color-selection',
+  LINE_ITEM_DETAILS: '/v1/line-item-details',
+  ADDITIONAL_ITEMS: '/v1/additional-items',
+  FINAL_SUMMARY: '/v1/final-summary',
+} as const;
+
+// V2 Routes - Modern Flow
+export const V2_ROUTES = {
+  ESTIMATES: '/v2/estimates',
+  ESTIMATE: (id: string) => `/v2/estimate/${id}`,
+  ESTIMATE_OPTION: '/v2/estimate-option',
+  ESTIMATE_PRESENTATION: '/v2/estimate-presentation',
+  TEMPLATE_SELECTION: '/v2/template-selection',
+  ROOM_SELECTION: '/v2/room-selection',
+  ROOM_CONFIG: (roomId: string) => `/v2/room-config/${roomId}`,
+  COLOR_SELECTION: '/v2/color-selection',
+  LINE_ITEM_DETAILS: '/v2/line-item-details',
+  ADDITIONAL_ITEMS: '/v2/additional-items',
+  FINAL_SUMMARY: '/v2/final-summary',
 } as const;
 
 // ==================== PRICING ====================
