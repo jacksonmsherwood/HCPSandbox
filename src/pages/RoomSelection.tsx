@@ -4,10 +4,11 @@ import { Container, Box, Typography, Button } from '@mui/material';
 import RoomCard from '../components/estimate/RoomCard';
 import { MOCK_ROOMS } from '../data/mockData';
 import type { Room } from '../types';
-import { ROUTES } from '../constants';
+import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
 
 export default function RoomSelection() {
   const navigate = useNavigate();
+  const { routes } = useVersionedRoutes();
   const [selectedRooms, setSelectedRooms] = useState<Room[]>([]);
 
   const handleRoomToggle = (room: Room) => {
@@ -24,7 +25,7 @@ export default function RoomSelection() {
   const handleContinue = () => {
     if (selectedRooms.length > 0) {
       // Navigate to the first selected room's configuration
-      navigate(ROUTES.ROOM_CONFIG(selectedRooms[0].id), {
+      navigate(routes.ROOM_CONFIG(selectedRooms[0].id), {
         state: { selectedRooms },
       });
     }

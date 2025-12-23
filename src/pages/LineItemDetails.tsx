@@ -3,18 +3,19 @@ import { Container, Box, Typography, Button } from '@mui/material';
 import { Add as AddIcon } from '@mui/icons-material';
 import LineItemCard from '../components/estimate/LineItemCard';
 import { useEstimate } from '../context/EstimateContext';
-import { ROUTES } from '../constants';
+import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
 
 export default function LineItemDetails() {
   const navigate = useNavigate();
+  const { routes } = useVersionedRoutes();
   const { estimate, removeLineItem } = useEstimate();
 
   const handleAddMore = () => {
-    navigate(ROUTES.TEMPLATE_SELECTION);
+    navigate(routes.TEMPLATE_SELECTION);
   };
 
   const handleContinue = () => {
-    navigate(ROUTES.ADDITIONAL_ITEMS);
+    navigate(routes.ADDITIONAL_ITEMS);
   };
 
   const handleDeleteLineItem = (lineItemId: string) => {

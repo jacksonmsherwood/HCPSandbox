@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import {
-  Container,
   Box,
   Card,
   Typography,
@@ -14,42 +13,22 @@ import {
 import {
   ArrowBack as ArrowBackIcon,
   MoreVert as MoreVertIcon,
-  CameraAlt as CameraIcon,
+  Send as SendIcon,
   Article as ArticleIcon,
   ContentCopy as CopyIcon,
 } from '@mui/icons-material';
 import { useEstimate } from '../context/EstimateContext';
-import { V1_ROUTES, V2_ROUTES } from '../constants';
+import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
+import HcpPillButton from '../components/common/HcpPillButton';
 
 export default function EstimateDashboard() {
   const navigate = useNavigate();
-  const location = useLocation();
+  const { routes } = useVersionedRoutes();
   const { estimate } = useEstimate();
   const [currentTab, setCurrentTab] = useState(0);
 
-  // Detect version from URL path
-  const isV1 = location.pathname.startsWith('/v1');
-  const versionedRoutes = isV1 ? V1_ROUTES : V2_ROUTES;
-
   const handleProjectCardClick = () => {
-    navigate(versionedRoutes.ESTIMATE_OPTION);
-  };
-
-  // Shared styles - extracted for DRY principle
-  const actionButtonSx = {
-    borderRadius: '24px', // More pill-like
-    borderColor: '#D6E4FF', // Light blue border
-    color: '#0055FF',
-    fontFamily: 'Manrope',
-    fontSize: '14px',
-    fontWeight: 600,
-    textTransform: 'none',
-    py: 1.25,
-    px: 2.5,
-    '&:hover': {
-      borderColor: '#0055FF',
-      bgcolor: 'rgba(0, 85, 255, 0.04)',
-    },
+    navigate(routes.ESTIMATE_OPTION);
   };
 
   const statusChipSx = {
@@ -70,7 +49,7 @@ export default function EstimateDashboard() {
   };
 
   return (
-    <Box sx={{ pb: 10, bgcolor: 'background.default', minHeight: '100vh' }}>
+    <Box sx={{ pb: 10, bgcolor: 'background.default', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       {/* Hero Image with Overlaid Controls */}
       <Box
         sx={{
@@ -93,7 +72,8 @@ export default function EstimateDashboard() {
 
         {/* Overlaid Back Button - Top Left */}
         <IconButton
-          onClick={() => navigate(versionedRoutes.ESTIMATES)}
+          aria-label="Go back to estimates"
+          onClick={() => navigate(routes.ESTIMATES)}
           sx={{
             position: 'absolute',
             top: 16,
@@ -110,6 +90,7 @@ export default function EstimateDashboard() {
 
         {/* Overlaid Menu Button - Top Right */}
         <IconButton
+          aria-label="Open menu"
           sx={{
             position: 'absolute',
             top: 16,
@@ -125,18 +106,25 @@ export default function EstimateDashboard() {
         </IconButton>
       </Box>
 
-      {/* Main White Card - Overlaps Hero */}
-      <Container maxWidth="sm" sx={{ px: 2 }}>
-        <Card
-          sx={{
-            mt: -8, // Deeper overlap with hero
-            borderRadius: '24px 24px 0 0', // Large top corners only
-            boxShadow: '0 -2px 20px rgba(0,0,0,0.08)', // Subtle elevation
-            p: 3,
-            bgcolor: 'white',
-          }}
-        >
-          {/* Estimate # + Status Chip Row */}
+      {/* Main White Card - Full-bleed, overlaps Hero */}
+      <Card
+        sx={{
+          mt: { xs: -6, sm: -5 }, // Show more house (both rear tires visible)
+          borderRadius: '24px 24px 0 0',
+          boxShadow: '0 -2px 20px rgba(0,0,0,0.08)',
+          overflow: 'hidden',
+          position: 'relative',
+          zIndex: 2,
+          p: 0,
+          bgcolor: 'background.default', // Gray all the way down
+          flexGrow: 1, // Fill remaining viewport
+        }}
+      >
+        {/* Inner content wrapper - keeps nice max-width on desktop */}
+        <Box sx={{ maxWidth: 'sm', mx: 'auto' }}>
+          {/* Header section - white background */}
+          <Box sx={{ px: 3, pt: 2.5, pb: 0, bgcolor: 'background.paper' }}>
+            {/* Estimate # + Status Chip Row */}
           <Box
             sx={{
               display: 'flex',
@@ -150,7 +138,7 @@ export default function EstimateDashboard() {
                 fontFamily: 'Manrope',
                 fontSize: '14px',
                 lineHeight: '20px',
-                color: '#3C3C3C',
+                color: 'text.secondary',
               }}
             >
               Estimate #{estimate.id}
@@ -158,9 +146,14 @@ export default function EstimateDashboard() {
             <Chip
               label="In Progress"
               sx={{
-                ...statusChipSx,
-                color: '#202020',
-                fontWeight: 700,
+                bgcolor: 'background.default',
+                border: '1px solid',
+                borderColor: 'divider',
+                fontFamily: 'Manrope',
+                fontSize: '12px',
+                fontWeight: 500,
+                borderRadius: '12px',
+                color: 'text.secondary',
                 height: '28px',
                 letterSpacing: '0.1px',
               }}
@@ -182,92 +175,82 @@ export default function EstimateDashboard() {
           </Typography>
 
           {/* Action Buttons - Pill Style with Icons */}
-          <Box sx={{ display: 'flex', gap: 1, mb: 3 }}>
-            <Button
-              variant="outlined"
-              fullWidth
-              startIcon={<ArticleIcon sx={{ fontSize: 18, color: '#0055FF' }} />}
-              onClick={() => navigate(versionedRoutes.ESTIMATE_PRESENTATION)}
-              sx={actionButtonSx}
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, pb: 2.5 }}>
+            <HcpPillButton
+              startIcon={<ArticleIcon />}
+              onClick={() => navigate(routes.ESTIMATE_PRESENTATION)}
             >
               Present
-            </Button>
-            <Button
-              variant="outlined"
-              fullWidth
-              startIcon={<CameraIcon sx={{ fontSize: 18, color: '#0055FF' }} />}
-              sx={actionButtonSx}
-            >
+            </HcpPillButton>
+            <HcpPillButton startIcon={<SendIcon />}>
               Send
-            </Button>
-            <Button
-              variant="outlined"
-              fullWidth
-              startIcon={<CopyIcon sx={{ fontSize: 18, color: '#0055FF' }} />}
-              sx={actionButtonSx}
-            >
+            </HcpPillButton>
+            <HcpPillButton startIcon={<CopyIcon />}>
               Copy to Job
-            </Button>
+            </HcpPillButton>
+          </Box>
           </Box>
 
-          {/* Tabs - Thicker Indicator */}
-          <Tabs
-            value={currentTab}
-            onChange={(_, newValue) => setCurrentTab(newValue)}
-            variant="scrollable"
-            scrollButtons={false}
-            sx={{
-              mb: 3,
-              minHeight: '44px',
-              borderBottom: '1px solid #E0E0E0',
-              '& .MuiTab-root': {
-                minHeight: '44px',
-                textTransform: 'none',
-                fontFamily: 'Manrope',
-                fontSize: '15px',
-                fontWeight: 500,
-                color: '#666666',
-                px: 0,
-                mr: 3,
-                minWidth: 'auto',
-              },
-              '& .Mui-selected': {
-                color: '#0055FF',
-                fontWeight: 600,
-              },
-              '& .MuiTabs-indicator': {
-                backgroundColor: '#0055FF',
-                height: 3,
-                borderRadius: '3px 3px 0 0',
-              },
-            }}
-          >
-            <Tab label="Overview" />
-            <Tab label="Options" />
-            <Tab label="Notes" />
-            <Tab label="Attachments" />
-          </Tabs>
-
-          {/* Sherwin-Williams Banner */}
-          <Box
-            sx={{
-              mb: 3,
-              display: 'flex',
-              justifyContent: 'center',
-            }}
-          >
-            <Box
-              component="img"
-              src="/images/sherwin-williams-logo.png"
-              alt="Sherwin-Williams"
+          {/* Content section - gray background starts here (includes tabs) */}
+          <Box sx={{ px: 3, pt: 0, pb: 3, bgcolor: 'background.default', flexGrow: 1 }}>
+            {/* Tabs - fullWidth for even spacing */}
+            <Tabs
+              value={currentTab}
+              onChange={(_, newValue) => setCurrentTab(newValue)}
+              variant="fullWidth"
               sx={{
-                width: '100%',
-                height: 'auto',
-                borderRadius: '16px',
-                objectFit: 'contain',
+                mb: 3,
+                minHeight: '44px',
+                borderBottom: '1px solid #E0E0E0',
+                '& .MuiTab-root': {
+                  minHeight: '44px',
+                  textTransform: 'none',
+                  fontFamily: 'Manrope',
+                  fontSize: '15px',
+                  fontWeight: 500,
+                  color: '#666666',
+                  minWidth: 0,
+                  flex: 1,
+                },
+                '& .Mui-selected': {
+                  color: '#0055FF',
+                  fontWeight: 600,
+                },
+                '& .MuiTabs-indicator': {
+                  backgroundColor: '#0055FF',
+                  height: 3,
+                  borderRadius: '3px 3px 0 0',
+                },
               }}
-            />
-          </Box>
+            >
+              <Tab label="Overview" />
+              <Tab label="Options" />
+              <Tab label="Notes" />
+              <Tab label="Attachments" />
+            </Tabs>
+
+            {/* Sherwin-Williams Banner - Full-bleed */}
+            <Box
+              sx={{
+                width: '100vw',
+                ml: 'calc(50% - 50vw)',
+                px: 3,
+                mb: 2.5,
+              }}
+            >
+              <Box
+                component="img"
+                src="/images/sherwin-williams-logo.png"
+                alt="Sherwin-Williams"
+                sx={{
+                  width: '100%',
+                  height: { xs: 64, sm: 72 },
+                  borderRadius: '16px',
+                  objectFit: 'contain',
+                  display: 'block',
+                }}
+              />
+            </Box>
 
           {/* Project Card */}
           <Card
@@ -366,8 +349,9 @@ export default function EstimateDashboard() {
               </Box>
             </Box>
           </Card>
-        </Card>
-      </Container>
+          </Box>
+        </Box>
+      </Card>
 
       {/* Bottom Action Bar */}
       <Box
@@ -387,7 +371,7 @@ export default function EstimateDashboard() {
       >
         {/* Left Icons - Circular Grey Buttons */}
         <Box sx={{ display: 'flex', gap: 1 }}>
-          <IconButton sx={bottomIconButtonSx}>
+          <IconButton aria-label="Take photo" sx={bottomIconButtonSx}>
             <Box
               component="img"
               src="/images/camera-icon.png"
@@ -399,7 +383,7 @@ export default function EstimateDashboard() {
               }}
             />
           </IconButton>
-          <IconButton sx={bottomIconButtonSx}>
+          <IconButton aria-label="Open actions menu" sx={bottomIconButtonSx}>
             <Box
               component="img"
               src="/images/menu-icon.png"

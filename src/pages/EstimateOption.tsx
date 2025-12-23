@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import {
   Container,
   Box,
@@ -22,17 +22,14 @@ import {
   Mic as MicIcon,
 } from '@mui/icons-material';
 import { useEstimate } from '../context/EstimateContext';
-import { V1_ROUTES, V2_ROUTES, DEFAULT_ESTIMATE_ID, COLORS } from '../constants';
+import { DEFAULT_ESTIMATE_ID, COLORS } from '../constants';
+import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
 import SectionContainer from '../components/estimate/SectionContainer';
 import LineItemCard from '../components/estimate/LineItemCard';
 
 export default function EstimateOption() {
   const navigate = useNavigate();
-  const location = useLocation();
-
-  // Detect version from URL path
-  const isV1 = location.pathname.startsWith('/v1');
-  const versionedRoutes = isV1 ? V1_ROUTES : V2_ROUTES;
+  const { routes } = useVersionedRoutes();
   const { estimate, removeLineItem } = useEstimate();
   const [currentTab, setCurrentTab] = useState(0);
   const [showServiceModal, setShowServiceModal] = useState(false);
@@ -57,7 +54,12 @@ export default function EstimateOption() {
         }}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-          <IconButton onClick={() => navigate(versionedRoutes.ESTIMATE(DEFAULT_ESTIMATE_ID))} size="small" sx={{ p: 0.5 }}>
+          <IconButton
+            aria-label="Go back to estimate"
+            onClick={() => navigate(routes.ESTIMATE(DEFAULT_ESTIMATE_ID))}
+            size="small"
+            sx={{ p: 0.5 }}
+          >
             <ArrowBackIcon fontSize="small" />
           </IconButton>
           <Typography variant="body2" color="text.secondary" sx={{ fontSize: '14px' }}>
@@ -75,7 +77,7 @@ export default function EstimateOption() {
               fontWeight: 400,
             }}
           />
-          <IconButton size="small" sx={{ p: 0.5 }}>
+          <IconButton aria-label="Open menu" size="small" sx={{ p: 0.5 }}>
             <MoreVertIcon fontSize="small" />
           </IconButton>
         </Box>
@@ -89,7 +91,7 @@ export default function EstimateOption() {
       {/* Approve Button */}
       <Button
         variant="contained"
-        onClick={() => navigate(versionedRoutes.ESTIMATE(DEFAULT_ESTIMATE_ID))}
+        onClick={() => navigate(routes.ESTIMATE(DEFAULT_ESTIMATE_ID))}
         sx={{
           mb: 2,
           borderRadius: 20,
@@ -246,7 +248,7 @@ export default function EstimateOption() {
             startIcon={<DocumentIcon />}
             onClick={() => {
               setShowServiceModal(false);
-              navigate(versionedRoutes.TEMPLATE_SELECTION);
+              navigate(routes.TEMPLATE_SELECTION);
             }}
             sx={{
               justifyContent: 'flex-start',

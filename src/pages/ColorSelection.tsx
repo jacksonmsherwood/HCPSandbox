@@ -3,12 +3,13 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { Container, Box, Typography, Button } from '@mui/material';
 import ColorSwatch from '../components/estimate/ColorSwatch';
 import { MOCK_PAINT_COLORS } from '../data/mockData';
-import { ROUTES } from '../constants';
+import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
 import type { PaintColor } from '../types';
 
 export default function ColorSelection() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { routes } = useVersionedRoutes();
   const [selectedColor, setSelectedColor] = useState<PaintColor | null>(null);
 
   const handleColorSelect = (color: PaintColor) => {
@@ -18,7 +19,7 @@ export default function ColorSelection() {
   const handleAdd = () => {
     // In a real app, you'd pass the selected color back to the configuration screen
     // For now, we'll just navigate back
-    const returnTo = (location.state as any)?.returnTo || ROUTES.ROOM_SELECTION;
+    const returnTo = (location.state as any)?.returnTo || routes.ROOM_SELECTION;
     navigate(returnTo, {
       state: { selectedColor },
     });

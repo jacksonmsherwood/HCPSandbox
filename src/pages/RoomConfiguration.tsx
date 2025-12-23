@@ -19,12 +19,14 @@ import { useEstimate } from '../context/EstimateContext';
 import SurfaceConfigSection from '../components/estimate/SurfaceConfigSection';
 import type { LineItem, LineItemComponent } from '../types';
 import { MOCK_ROOMS, MOCK_PAINT_COLORS } from '../data/mockData';
-import { PRICING_RATES, ROUTES, DEFAULT_MATERIAL } from '../constants';
+import { PRICING_RATES, DEFAULT_MATERIAL } from '../constants';
 import { validateDimensions, validateCoats } from '../utils/validation';
+import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
 
 export default function RoomConfiguration() {
   const { roomId } = useParams<{ roomId: string }>();
   const navigate = useNavigate();
+  const { routes } = useVersionedRoutes();
   const { estimate, addLineItem, updateLineItem } = useEstimate();
 
   const room = MOCK_ROOMS.find((r) => r.id === roomId);
@@ -188,7 +190,7 @@ export default function RoomConfiguration() {
       addLineItem(lineItem);
     }
 
-    navigate(ROUTES.ESTIMATE_OPTION);
+    navigate(routes.ESTIMATE_OPTION);
   };
 
   return (
@@ -218,7 +220,7 @@ export default function RoomConfiguration() {
         }}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-          <IconButton onClick={() => navigate(ROUTES.ROOM_SELECTION)} size="small" sx={{ p: 0.5 }}>
+          <IconButton onClick={() => navigate(routes.ROOM_SELECTION)} size="small" sx={{ p: 0.5 }}>
             <ArrowBackIcon fontSize="small" />
           </IconButton>
           <Typography variant="body2" sx={{ fontSize: '14px', fontWeight: 500 }}>

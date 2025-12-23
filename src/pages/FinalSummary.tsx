@@ -15,10 +15,11 @@ import {
   ListItem,
 } from '@mui/material';
 import { useEstimate } from '../context/EstimateContext';
-import { ROUTES } from '../constants';
+import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
 
 export default function FinalSummary() {
   const navigate = useNavigate();
+  const { routes } = useVersionedRoutes();
   const { estimate } = useEstimate();
   const [currentTab, setCurrentTab] = useState(0);
   const [presentationOpen, setPresentationOpen] = useState(false);
@@ -28,7 +29,7 @@ export default function FinalSummary() {
   };
 
   const handleAddOption = () => {
-    navigate(ROUTES.ROOM_SELECTION);
+    navigate(routes.ROOM_SELECTION);
   };
 
   return (

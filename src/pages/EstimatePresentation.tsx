@@ -12,10 +12,12 @@ import {
   MoreVert as MoreVertIcon,
 } from '@mui/icons-material';
 import { useEstimate } from '../context/EstimateContext';
-import { ROUTES, DEFAULT_ESTIMATE_ID } from '../constants';
+import { DEFAULT_ESTIMATE_ID } from '../constants';
+import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
 
 export default function EstimatePresentation() {
   const navigate = useNavigate();
+  const { routes } = useVersionedRoutes();
   const { estimate } = useEstimate();
 
   // Calculate total
@@ -41,7 +43,7 @@ export default function EstimatePresentation() {
           px: 2,
         }}
       >
-        <IconButton onClick={() => navigate(ROUTES.ESTIMATE(DEFAULT_ESTIMATE_ID))} sx={{ color: 'white' }}>
+        <IconButton onClick={() => navigate(routes.ESTIMATE(DEFAULT_ESTIMATE_ID))} sx={{ color: 'white' }}>
           <ArrowBackIcon />
         </IconButton>
         <Typography variant="h6" sx={{ color: 'white', fontSize: '18px', fontWeight: 500 }}>
@@ -140,7 +142,7 @@ export default function EstimatePresentation() {
             <Button
               variant="contained"
               fullWidth
-              onClick={() => navigate(ROUTES.ESTIMATE_OPTION)}
+              onClick={() => navigate(routes.ESTIMATE_OPTION)}
               sx={{
                 mt: 3,
                 py: 1.5,
@@ -188,7 +190,7 @@ export default function EstimatePresentation() {
         </Box>
         <Button
           variant="contained"
-          onClick={() => navigate(ROUTES.ESTIMATE(DEFAULT_ESTIMATE_ID))}
+          onClick={() => navigate(routes.ESTIMATE(DEFAULT_ESTIMATE_ID))}
           sx={{
             px: 4,
             py: 1.5,

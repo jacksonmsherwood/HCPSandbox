@@ -12,11 +12,13 @@ import {
 } from '@mui/material';
 import { Add as AddIcon } from '@mui/icons-material';
 import { useEstimate } from '../context/EstimateContext';
-import { ROUTES, LABOR_PERCENTAGE, MATERIAL_PERCENTAGE } from '../constants';
+import { LABOR_PERCENTAGE, MATERIAL_PERCENTAGE } from '../constants';
 import { validateCoats } from '../utils/validation';
+import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
 
 export default function AdditionalItems() {
   const navigate = useNavigate();
+  const { routes } = useVersionedRoutes();
   const { estimate } = useEstimate();
 
   // Mock additional items state (in a real app, these would be in context)
@@ -41,7 +43,7 @@ export default function AdditionalItems() {
   const materialTotal = Math.round(serviceTotal * MATERIAL_PERCENTAGE);
 
   const handleContinue = () => {
-    navigate(ROUTES.FINAL_SUMMARY);
+    navigate(routes.FINAL_SUMMARY);
   };
 
   return (

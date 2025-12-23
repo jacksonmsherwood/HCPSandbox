@@ -8,15 +8,16 @@ import {
   Typography,
 } from '@mui/material';
 import { MOCK_SERVICE_TEMPLATES } from '../data/mockData';
-import { ROUTES } from '../constants';
+import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
 
 export default function TemplateSelection() {
   const navigate = useNavigate();
+  const { routes } = useVersionedRoutes();
 
   const handleTemplateSelect = () => {
     // For now, we'll just navigate to room selection for all templates
     // In a real app, you might store the selected template
-    navigate(ROUTES.ROOM_SELECTION);
+    navigate(routes.ROOM_SELECTION);
   };
 
   return (
