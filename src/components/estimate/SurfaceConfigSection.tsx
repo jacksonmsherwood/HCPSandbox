@@ -51,7 +51,7 @@ export default function SurfaceConfigSection({
       {/* Configuration Row: Coats, Material, Color */}
       <Box sx={{ display: 'flex', gap: 1, mb: 1.5 }}>
         <FormControl size="small" sx={{ flex: 1 }}>
-          <Typography variant="caption" sx={{ fontSize: '12px', color: '#666', mb: 0.5 }}>
+          <Typography variant="caption" sx={{ fontSize: '12px', color: 'text.secondary', mb: 0.5 }}>
             Coats
           </Typography>
           <Select value={coats} onChange={(e) => onCoatsChange(Number(e.target.value))}>
@@ -62,7 +62,7 @@ export default function SurfaceConfigSection({
         </FormControl>
 
         <FormControl size="small" sx={{ flex: 1 }}>
-          <Typography variant="caption" sx={{ fontSize: '12px', color: '#666', mb: 0.5 }}>
+          <Typography variant="caption" sx={{ fontSize: '12px', color: 'text.secondary', mb: 0.5 }}>
             Material
           </Typography>
           <Select value={materialType} onChange={(e) => onMaterialTypeChange(e.target.value)}>
@@ -81,7 +81,7 @@ export default function SurfaceConfigSection({
       {/* Selected Color Name */}
       {selectedColor && (
         <Box sx={{ mb: 1.5 }}>
-          <Typography variant="body2" sx={{ fontSize: '14px', fontWeight: 500, color: '#333' }}>
+          <Typography variant="body2" sx={{ fontSize: '14px', fontWeight: 500, color: 'text.primary' }}>
             {selectedColor.name}
           </Typography>
         </Box>
@@ -91,10 +91,10 @@ export default function SurfaceConfigSection({
       {units > 0 && (
         <>
           <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.5 }}>
-            <Typography variant="caption" sx={{ fontSize: '12px', color: '#666' }}>
+            <Typography variant="caption" sx={{ fontSize: '12px', color: 'text.secondary' }}>
               Price per {unitLabel.toLowerCase()}
             </Typography>
-            <Typography variant="caption" sx={{ fontSize: '12px', color: '#666' }}>
+            <Typography variant="caption" sx={{ fontSize: '12px', color: 'text.secondary' }}>
               {unitLabel}
             </Typography>
           </Box>

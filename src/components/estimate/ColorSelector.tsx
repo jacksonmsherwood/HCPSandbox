@@ -15,7 +15,7 @@ interface ColorSelectorProps {
 export default function ColorSelector({ value, colors, onChange, label = 'Color' }: ColorSelectorProps) {
   return (
     <FormControl size="small" sx={{ flex: 1 }}>
-      <Typography variant="caption" sx={{ fontSize: '12px', color: '#666', mb: 0.5 }}>
+      <Typography variant="caption" sx={{ fontSize: '12px', color: 'text.secondary', mb: 0.5 }}>
         {label}
       </Typography>
       <Select
@@ -24,7 +24,7 @@ export default function ColorSelector({ value, colors, onChange, label = 'Color'
         displayEmpty
         renderValue={(val) => {
           if (!val) {
-            return <Box sx={{ width: 30, height: 20, bgcolor: '#e0e0e0', borderRadius: 0.5 }} />;
+            return <Box sx={{ width: 30, height: 20, bgcolor: 'action.disabledBackground', borderRadius: 0.5 }} />;
           }
           const color = colors.find((c) => c.code === val);
           return (
@@ -32,7 +32,7 @@ export default function ColorSelector({ value, colors, onChange, label = 'Color'
               sx={{
                 width: 30,
                 height: 20,
-                bgcolor: color?.hexCode || '#e0e0e0',
+                bgcolor: color?.hexCode || 'action.disabledBackground',
                 borderRadius: 0.5,
               }}
             />
@@ -41,7 +41,7 @@ export default function ColorSelector({ value, colors, onChange, label = 'Color'
       >
         <MenuItem value="">
           <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
-            <Box sx={{ width: 30, height: 20, bgcolor: '#e0e0e0', borderRadius: 0.5 }} />
+            <Box sx={{ width: 30, height: 20, bgcolor: 'action.disabledBackground', borderRadius: 0.5 }} />
             <Typography>None</Typography>
           </Box>
         </MenuItem>
@@ -49,7 +49,7 @@ export default function ColorSelector({ value, colors, onChange, label = 'Color'
           <MenuItem key={color.code} value={color.code}>
             <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
               <Box
-                sx={{ width: 30, height: 20, bgcolor: color.hexCode, borderRadius: 0.5, border: '1px solid #ddd' }}
+                sx={{ width: 30, height: 20, bgcolor: color.hexCode, borderRadius: 0.5, border: '1px solid', borderColor: 'divider' }}
               />
               <Typography>{color.name}</Typography>
             </Box>

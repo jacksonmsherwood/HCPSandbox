@@ -26,7 +26,7 @@ export default function LineItemCard({ lineItem, onDelete }: LineItemCardProps) 
       <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 0.5 }}>
           <Box sx={{ flex: 1 }}>
-            <Typography variant="caption" sx={{ fontSize: '12px', color: '#999', display: 'block', mb: 0.5 }}>
+            <Typography variant="caption" sx={{ fontSize: '12px', color: 'text.disabled', display: 'block', mb: 0.5 }}>
               Interior Painting
             </Typography>
             <Typography variant="h6" sx={{ fontSize: '16px', fontWeight: 600, mb: 1.5 }}>
@@ -37,10 +37,10 @@ export default function LineItemCard({ lineItem, onDelete }: LineItemCardProps) 
             size="small"
             onClick={onDelete}
             sx={{
-              color: '#999',
+              color: 'text.disabled',
               '&:hover': {
-                color: '#d32f2f',
-                bgcolor: '#ffebee',
+                color: 'error.main',
+                bgcolor: 'error.light',
               },
             }}
           >
@@ -55,16 +55,16 @@ export default function LineItemCard({ lineItem, onDelete }: LineItemCardProps) 
               width: 60,
               height: 60,
               borderRadius: 1,
-              bgcolor: '#e0e0e0',
+              bgcolor: 'action.disabledBackground',
               flexShrink: 0,
-              backgroundImage: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+              backgroundImage: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', // Gradient preserved for visual design
             }}
           />
           <Box sx={{ flex: 1 }}>
-            <Typography variant="body2" sx={{ fontSize: '13px', color: '#666', lineHeight: 1.5, mb: 1 }}>
+            <Typography variant="body2" sx={{ fontSize: '13px', color: 'text.secondary', lineHeight: 1.5, mb: 1 }}>
               {lineItem.dimensions.length}' x {lineItem.dimensions.width}' x {lineItem.dimensions.height}'
             </Typography>
-            <Typography variant="body2" sx={{ fontSize: '13px', color: '#666', lineHeight: 1.5 }}>
+            <Typography variant="body2" sx={{ fontSize: '13px', color: 'text.secondary', lineHeight: 1.5 }}>
               Full painting of {lineItem.roomName}, prep, labor, etc.
             </Typography>
           </Box>
@@ -84,16 +84,17 @@ export default function LineItemCard({ lineItem, onDelete }: LineItemCardProps) 
                     height: 20,
                     bgcolor: component.surfaceConfig.color.hexCode,
                     borderRadius: 0.5,
-                    border: '1px solid #ddd',
+                    border: '1px solid',
+                    borderColor: 'divider',
                   }}
                 />
-                <Typography variant="body2" sx={{ fontSize: '12px', color: '#666' }}>
+                <Typography variant="body2" sx={{ fontSize: '12px', color: 'text.secondary' }}>
                   {component.surfaceConfig.color.name}
                 </Typography>
               </Box>
             )}
             <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-              <Typography variant="body2" sx={{ fontSize: '12px', color: '#666' }}>
+              <Typography variant="body2" sx={{ fontSize: '12px', color: 'text.secondary' }}>
                 {component.sqft ? `${Math.round(component.sqft)} sqft` : `${component.units} units`}
                 {component.surfaceConfig && ` • ${component.surfaceConfig.coats} coat${component.surfaceConfig.coats > 1 ? 's' : ''}`}
               </Typography>
@@ -105,7 +106,7 @@ export default function LineItemCard({ lineItem, onDelete }: LineItemCardProps) 
         ))}
 
         {/* Total */}
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', pt: 1.5, mt: 1, borderTop: '1px solid #e0e0e0' }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', pt: 1.5, mt: 1, borderTop: '1px solid', borderColor: 'divider' }}>
           <Typography variant="body1" sx={{ fontSize: '15px', fontWeight: 600 }}>
             Total
           </Typography>

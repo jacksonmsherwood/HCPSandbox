@@ -10,7 +10,7 @@ import {
   Chip,
   Button,
 } from '@mui/material';
-import { ArrowBackIosNew as ArrowBackIosNewIcon } from '@mui/icons-material';
+import { ChevronLeft as ChevronLeftIcon } from '@mui/icons-material';
 import { ROUTES } from '../constants';
 import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
 
@@ -37,16 +37,19 @@ export default function Home() {
     <Container maxWidth="sm" sx={{ py: 2 }}>
       {/* Back to Dashboard button */}
       <Button
-        startIcon={<ArrowBackIosNewIcon sx={{ fontSize: 16 }} />}
+        startIcon={<ChevronLeftIcon fontSize="small" />}
         onClick={handleBackToDashboard}
         sx={{
           mb: 2,
+          minWidth: 0,
+          px: 0,
+          justifyContent: 'flex-start',
           color: 'text.secondary',
           textTransform: 'none',
           fontWeight: 500,
           fontSize: '14px',
           '&:hover': {
-            bgcolor: 'rgba(0, 0, 0, 0.04)',
+            bgcolor: 'action.hover',
           },
         }}
       >
