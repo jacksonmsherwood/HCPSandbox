@@ -59,22 +59,22 @@ class ErrorBoundary extends Component<Props, State> {
               gap: 2,
             }}
           >
-            <Typography variant="h4" sx={{ fontWeight: 600, color: '#d32f2f' }}>
+            <Typography variant="h4" sx={{ fontWeight: 600, color: 'error.main' }}>
               Oops! Something went wrong
             </Typography>
-            <Typography variant="body1" sx={{ color: '#666', mb: 2 }}>
+            <Typography variant="body1" sx={{ color: 'text.secondary', mb: 2 }}>
               We encountered an unexpected error. Don't worry, your data is safe.
             </Typography>
             {this.state.error && (
               <Typography
                 variant="body2"
                 sx={{
-                  bgcolor: '#f5f5f5',
+                  bgcolor: 'background.default',
                   p: 2,
                   borderRadius: 1,
                   fontFamily: 'monospace',
                   fontSize: '12px',
-                  color: '#d32f2f',
+                  color: 'error.main',
                   maxWidth: '100%',
                   wordBreak: 'break-word',
                 }}
@@ -87,9 +87,9 @@ class ErrorBoundary extends Component<Props, State> {
                 variant="contained"
                 onClick={this.handleReload}
                 sx={{
-                  backgroundColor: '#0060A9',
+                  backgroundColor: 'primary.main',
                   '&:hover': {
-                    backgroundColor: '#004d8a',
+                    backgroundColor: 'primary.dark',
                   },
                 }}
               >
@@ -99,12 +99,12 @@ class ErrorBoundary extends Component<Props, State> {
                 variant="outlined"
                 onClick={this.handleClearData}
                 sx={{
-                  borderColor: '#d32f2f',
-                  color: '#d32f2f',
+                  borderColor: 'error.main',
+                  color: 'error.main',
                   '&:hover': {
-                    borderColor: '#b71c1c',
-                    color: '#b71c1c',
-                    bgcolor: '#ffebee',
+                    borderColor: 'error.dark',
+                    color: 'error.dark',
+                    bgcolor: 'error.light',
                   },
                 }}
               >

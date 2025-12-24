@@ -27,6 +27,18 @@ const theme = createTheme({
       primary: '#202020',    // Figma text primary
       secondary: '#3C3C3C',  // Figma text secondary
     },
+    // Soft action colors for "Add item" style buttons
+    action: {
+      softBg: '#EEF3FC',        // Light blue background
+      softBgHover: '#E5EDFA',   // Light blue hover background
+      softBorder: '#C5D4F5',    // Light blue border
+      softBorderHover: '#B8C9F0', // Light blue hover border
+    },
+    // Gradient colors for presentation/visual elements
+    gradient: {
+      start: '#667eea',
+      end: '#764ba2',
+    },
   },
   typography: {
     fontFamily: '"Manrope", "Helvetica", "Arial", sans-serif',

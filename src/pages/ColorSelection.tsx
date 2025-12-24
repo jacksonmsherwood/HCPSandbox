@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Container, Box, Typography, Button } from '@mui/material';
 import ColorSwatch from '../components/estimate/ColorSwatch';
-import { MOCK_PAINT_COLORS } from '../data/mockData';
+import { SHERWIN_WILLIAMS_COLORS } from '../data/sherwinWilliamsColors';
 import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
 import type { PaintColor } from '../types';
 
@@ -19,7 +19,7 @@ export default function ColorSelection() {
   const handleAdd = () => {
     // In a real app, you'd pass the selected color back to the configuration screen
     // For now, we'll just navigate back
-    const returnTo = (location.state as any)?.returnTo || routes.ROOM_SELECTION;
+    const returnTo = (location.state as { returnTo?: string } | null)?.returnTo || routes.ROOM_SELECTION;
     navigate(returnTo, {
       state: { selectedColor },
     });
@@ -36,7 +36,7 @@ export default function ColorSelection() {
       </Typography>
 
       <Box sx={{ mb: 3 }}>
-        {MOCK_PAINT_COLORS.map((color) => (
+        {SHERWIN_WILLIAMS_COLORS.map((color) => (
           <ColorSwatch
             key={color.id}
             color={color}

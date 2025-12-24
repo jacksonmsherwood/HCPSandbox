@@ -17,6 +17,7 @@ import type { Room } from '../types';
 interface IncomingState {
   openRoomDrawer?: boolean;
   selectedRooms?: Room[];
+  previousSelectedRoomIds?: string[];
 }
 
 export default function EstimateOption(): React.ReactElement {
@@ -29,6 +30,7 @@ export default function EstimateOption(): React.ReactElement {
   const [showTemplateDrawer, setShowTemplateDrawer] = useState(false);
   const [showRoomDrawer, setShowRoomDrawer] = useState(false);
   const [initialSelectedRooms, setInitialSelectedRooms] = useState<Room[]>([]);
+  const [previousSelectedRoomIds, setPreviousSelectedRoomIds] = useState<string[]>([]);
 
   // Handle incoming state from back navigation (rehydrate drawer)
   useEffect(() => {
@@ -37,6 +39,9 @@ export default function EstimateOption(): React.ReactElement {
       setShowRoomDrawer(true);
       if (state.selectedRooms) {
         setInitialSelectedRooms(state.selectedRooms);
+      }
+      if (state.previousSelectedRoomIds) {
+        setPreviousSelectedRoomIds(state.previousSelectedRoomIds);
       }
       // Clear the state to avoid re-triggering on subsequent renders
       window.history.replaceState({}, document.title);
@@ -71,7 +76,12 @@ export default function EstimateOption(): React.ReactElement {
     if (rooms.length === 0) return;
     setShowRoomDrawer(false);
     navigate(routes.ROOM_CONFIG(rooms[0].id), {
-      state: { selectedRooms: rooms, flow: 'interiorPaintingDrawer', currentIndex: 0 },
+      state: {
+        selectedRooms: rooms,
+        flow: 'interiorPaintingDrawer',
+        currentIndex: 0,
+        previousSelectedRoomIds,
+      },
     });
   };
 
@@ -82,16 +92,7 @@ export default function EstimateOption(): React.ReactElement {
 
         <Typography
           variant="h5"
-          sx={{
-            fontFamily: 'Manrope',
-            fontWeight: 700,
-            fontSize: '24px',
-            lineHeight: 1.2,
-            mb: 2,
-            mt: 1.5,
-            px: 0.5,
-            color: 'text.primary',
-          }}
+          sx={{ fontFamily: 'Manrope', fontWeight: 700, fontSize: '24px', lineHeight: 1.2, mb: 2, mt: 1.5, px: 0.5, color: 'text.primary' }}
         >
           Painting Project - All Rooms
         </Typography>
@@ -99,21 +100,7 @@ export default function EstimateOption(): React.ReactElement {
         <Button
           variant="contained"
           onClick={handleBack}
-          sx={{
-            mb: 2,
-            borderRadius: 20,
-            py: 1,
-            px: 4,
-            textTransform: 'none',
-            fontSize: '15px',
-            fontWeight: 600,
-            bgcolor: 'primary.main',
-            boxShadow: 'none',
-            '&:hover': {
-              bgcolor: 'primary.dark',
-              boxShadow: 'none',
-            },
-          }}
+          sx={{ mb: 2, borderRadius: 20, py: 1, px: 4, textTransform: 'none', fontSize: '15px', fontWeight: 600, bgcolor: 'primary.main', boxShadow: 'none', '&:hover': { bgcolor: 'primary.dark', boxShadow: 'none' } }}
         >
           Approve
         </Button>

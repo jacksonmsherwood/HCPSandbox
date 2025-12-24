@@ -55,10 +55,10 @@ export default function HcpPillButton({
         // Pill shape
         borderRadius: '24px',
 
-        // Colors from Screenshot 2 (using theme where possible)
-        borderColor: '#D6E4FF', // Light blue border (TODO: add to theme)
-        color: theme.palette.primary.main, // Primary blue text (from theme)
-        bgcolor: `${theme.palette.primary.main}0A`, // Very light blue fill (~4% opacity)
+        // Colors from Screenshot 2 (using theme tokens)
+        borderColor: theme.palette.action.softBorder,
+        color: theme.palette.primary.main,
+        bgcolor: theme.palette.action.softBg,
 
         // Typography (Manrope from theme)
         fontFamily: theme.typography.fontFamily,
@@ -81,14 +81,14 @@ export default function HcpPillButton({
 
         // Hover state
         '&:hover': {
-          borderColor: theme.palette.primary.main, // Darker blue border on hover (from theme)
-          bgcolor: `${theme.palette.primary.main}14`, // Slightly stronger blue fill on hover (~8% opacity)
+          borderColor: theme.palette.action.softBorderHover,
+          bgcolor: theme.palette.action.softBgHover,
         },
 
         // Disabled state
         '&.Mui-disabled': {
-          borderColor: theme.palette.divider || '#E0E0E0',
-          color: theme.palette.text.disabled || '#999999',
+          borderColor: theme.palette.divider,
+          color: theme.palette.text.disabled,
         },
 
         // Override any passed sx props

@@ -1,60 +1,41 @@
 import React from 'react';
-import { Box, Typography, IconButton, TextField } from '@mui/material';
-import { Close as CloseIcon, RemoveCircleOutline } from '@mui/icons-material';
+import { Box, Typography, IconButton, Collapse, Divider } from '@mui/material';
+import { KeyboardArrowDown as KeyboardArrowDownIcon } from '@mui/icons-material';
+import AreaSqftSection from './AreaSqftSection';
 import SurfaceConfigSection from './SurfaceConfigSection';
-import { MOCK_PAINT_COLORS } from '../../data/mockData';
-import { PRICING_RATES, DEFAULT_MATERIAL } from '../../constants';
+import WindowsSection from './WindowsSection';
+import PrepSection from './PrepSection';
+import { SHERWIN_WILLIAMS_COLORS } from '../../data/sherwinWilliamsColors';
+import { PRICING_RATES } from '../../constants';
 import type { Room } from '../../types';
+import type { RoomFormState } from '../../types/roomTypes';
 
-export interface RoomFormState {
-  length: string;
-  width: string;
-  height: string;
-  wallsCoats: number;
-  wallsMaterialType: string;
-  wallsColor: string;
-  ceilingsCoats: number;
-  ceilingsMaterialType: string;
-  ceilingsColor: string;
-  baseboardsCoats: number;
-  baseboardsMaterialType: string;
-  baseboardsColor: string;
-}
-
-export const getDefaultRoomState = (): RoomFormState => ({
-  length: '',
-  width: '',
-  height: '',
-  wallsCoats: 2,
-  wallsMaterialType: DEFAULT_MATERIAL,
-  wallsColor: '',
-  ceilingsCoats: 2,
-  ceilingsMaterialType: DEFAULT_MATERIAL,
-  ceilingsColor: '',
-  baseboardsCoats: 2,
-  baseboardsMaterialType: DEFAULT_MATERIAL,
-  baseboardsColor: '',
-});
+export type { RoomFormState } from '../../types/roomTypes';
+export { getDefaultRoomState } from '../../types/roomTypes';
 
 interface RoomConfigCardProps {
   room: Room;
   state: RoomFormState;
   onStateChange: (roomId: string, updates: Partial<RoomFormState>) => void;
-  onRemove?: (roomId: string) => void;
+  expanded: boolean;
+  onToggleExpand: () => void;
+  onActivate: () => void;
 }
 
 export default function RoomConfigCard({
   room,
   state,
   onStateChange,
-  onRemove,
+  expanded,
+  onToggleExpand,
+  onActivate,
 }: RoomConfigCardProps): React.ReactElement {
   const lengthNum = parseFloat(state.length) || 0;
   const widthNum = parseFloat(state.width) || 0;
   const heightNum = parseFloat(state.height) || 0;
 
   const wallSqft = 2 * (lengthNum + widthNum) * heightNum;
-  const ceilingSqft = lengthNum * widthNum;
+  const ceilingSqft = state.ceilingsEnabled !== false ? lengthNum * widthNum : 0;
   const baseboardLinearFt = 2 * (lengthNum + widthNum);
 
   const wallsSubtotal = wallSqft * PRICING_RATES.WALLS.TOTAL;
@@ -63,122 +44,152 @@ export default function RoomConfigCard({
 
   const update = (updates: Partial<RoomFormState>) => onStateChange(room.id, updates);
 
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onToggleExpand();
+    }
+  };
+
   return (
-    <Box sx={{ mb: 3, pb: 2, borderBottom: '1px solid', borderColor: 'divider' }}>
-      {/* Room Title */}
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: 1, mb: 2 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-          <RemoveCircleOutline sx={{ fontSize: '20px', color: 'text.secondary' }} />
-          <Typography variant="h6" sx={{ fontSize: '18px', fontWeight: 600 }}>
-            {room.name}
-          </Typography>
-        </Box>
-        {onRemove && (
-          <IconButton size="small" onClick={() => onRemove(room.id)} sx={{ p: 0.5 }}>
-            <CloseIcon fontSize="small" />
-          </IconButton>
-        )}
-      </Box>
+    <Box
+      onMouseDown={onActivate}
+      onTouchStart={onActivate}
+      sx={{ pb: 2, borderBottom: '1px solid', borderColor: 'divider' }}
+    >
+      <Box
+        onClick={onToggleExpand}
+        onKeyDown={handleKeyDown}
+        role="button"
+        tabIndex={0}
+        aria-expanded={expanded}
+        aria-controls={`room-content-${room.id}`}
+        sx={{ cursor: 'pointer', display: 'flex', alignItems: 'center', px: 1, mb: 2 }}
+      >
+        {/* LEFT: Circular toggle button - stable button, rotating icon */}
+        <IconButton
+          size="small"
+          aria-label={expanded ? 'Collapse room' : 'Expand room'}
+          onClick={(e) => { e.stopPropagation(); onToggleExpand(); }}
+          tabIndex={-1}
+          sx={{ bgcolor: 'action.hover', mr: 1 }}
+        >
+          <KeyboardArrowDownIcon
+            sx={{
+              transform: expanded ? 'rotate(0deg)' : 'rotate(-90deg)',
+              transition: 'transform 0.2s',
+            }}
+          />
+        </IconButton>
 
-      {/* Dimensions */}
-      <Box sx={{ px: 1, mb: 2 }}>
-        <Typography variant="body1" sx={{ fontSize: '16px', fontWeight: 500, mb: 1 }}>
-          Area sqft
+        {/* CENTER: Room name */}
+        <Typography variant="h6" sx={{ fontSize: '18px', fontWeight: 600, flex: 1 }}>
+          {room.name}
         </Typography>
-        <Box sx={{ display: 'flex', gap: 1, mb: 1.5 }}>
-          <Box sx={{ flex: 1 }}>
-            <Typography variant="caption" sx={{ fontSize: '12px', color: 'text.secondary', mb: 0.5, display: 'block' }}>
-              Length
-            </Typography>
-            <TextField
-              value={state.length}
-              onChange={(e) => update({ length: e.target.value })}
-              type="number"
-              size="small"
-              fullWidth
-              sx={{ '& .MuiOutlinedInput-root': { fontSize: '14px' } }}
-            />
-          </Box>
-          <Box sx={{ flex: 1 }}>
-            <Typography variant="caption" sx={{ fontSize: '12px', color: 'text.secondary', mb: 0.5, display: 'block' }}>
-              Width
-            </Typography>
-            <TextField
-              value={state.width}
-              onChange={(e) => update({ width: e.target.value })}
-              type="number"
-              size="small"
-              fullWidth
-              sx={{ '& .MuiOutlinedInput-root': { fontSize: '14px' } }}
-            />
-          </Box>
-          <Box sx={{ flex: 1 }}>
-            <Typography variant="caption" sx={{ fontSize: '12px', color: 'text.secondary', mb: 0.5, display: 'block' }}>
-              Height
-            </Typography>
-            <TextField
-              value={state.height}
-              onChange={(e) => update({ height: e.target.value })}
-              type="number"
-              size="small"
-              fullWidth
-              sx={{ '& .MuiOutlinedInput-root': { fontSize: '14px' } }}
-            />
-          </Box>
-        </Box>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-          <Typography variant="body2" sx={{ fontSize: '14px', fontWeight: 500 }}>
-            Total
-          </Typography>
-          <Typography variant="body2" sx={{ fontSize: '14px', fontWeight: 600 }}>
-            {Math.round(wallSqft)} sqft.
-          </Typography>
-        </Box>
+
+        {/* RIGHT: Spacer for balance */}
+        <Box sx={{ width: 40 }} />
       </Box>
 
-      {/* Surface Configs */}
-      <SurfaceConfigSection
-        title="Walls"
-        coats={state.wallsCoats}
-        onCoatsChange={(v) => update({ wallsCoats: v })}
-        materialType={state.wallsMaterialType}
-        onMaterialTypeChange={(v) => update({ wallsMaterialType: v })}
-        colorCode={state.wallsColor}
-        onColorChange={(v) => update({ wallsColor: v })}
-        colors={MOCK_PAINT_COLORS}
-        sqft={wallSqft}
-        pricePerUnit={PRICING_RATES.WALLS.TOTAL}
-        subtotal={wallsSubtotal}
-        unitLabel="Sqft"
-      />
-      <SurfaceConfigSection
-        title="Ceilings"
-        coats={state.ceilingsCoats}
-        onCoatsChange={(v) => update({ ceilingsCoats: v })}
-        materialType={state.ceilingsMaterialType}
-        onMaterialTypeChange={(v) => update({ ceilingsMaterialType: v })}
-        colorCode={state.ceilingsColor}
-        onColorChange={(v) => update({ ceilingsColor: v })}
-        colors={MOCK_PAINT_COLORS}
-        sqft={ceilingSqft}
-        pricePerUnit={PRICING_RATES.CEILINGS.TOTAL}
-        subtotal={ceilingsSubtotal}
-        unitLabel="Sqft"
-      />
-      <SurfaceConfigSection
-        title="Baseboards"
-        coats={state.baseboardsCoats}
-        onCoatsChange={(v) => update({ baseboardsCoats: v })}
-        materialType={state.baseboardsMaterialType}
-        onMaterialTypeChange={(v) => update({ baseboardsMaterialType: v })}
-        colorCode={state.baseboardsColor}
-        onColorChange={(v) => update({ baseboardsColor: v })}
-        colors={MOCK_PAINT_COLORS}
-        linearFt={baseboardLinearFt}
-        pricePerUnit={PRICING_RATES.BASEBOARDS.TOTAL}
-        subtotal={baseboardsSubtotal}
-        unitLabel="Linear ft"
-      />
+      <Collapse in={expanded} id={`room-content-${room.id}`}>
+        <AreaSqftSection
+          length={state.length}
+          width={state.width}
+          height={state.height}
+          onLengthChange={(v) => update({ length: v })}
+          onWidthChange={(v) => update({ width: v })}
+          onHeightChange={(v) => update({ height: v })}
+          totalSqft={wallSqft}
+        />
+        <Divider sx={{ my: 2 }} />
+
+        <SurfaceConfigSection
+          title="Walls"
+          coats={state.wallsCoats}
+          onCoatsChange={(v) => update({ wallsCoats: v })}
+          materialType={state.wallsMaterialType}
+          onMaterialTypeChange={(v) => update({ wallsMaterialType: v })}
+          colorCode={state.wallsColor}
+          onColorChange={(v) => update({ wallsColor: v })}
+          colors={SHERWIN_WILLIAMS_COLORS}
+          sqft={wallSqft}
+          pricePerUnit={PRICING_RATES.WALLS.TOTAL}
+          subtotal={wallsSubtotal}
+          unitLabel="Sqft"
+        />
+
+        <Divider sx={{ my: 2 }} />
+
+        {state.ceilingsEnabled !== false && (
+          <SurfaceConfigSection
+            title="Ceilings"
+            coats={state.ceilingsCoats}
+            onCoatsChange={(v) => update({ ceilingsCoats: v })}
+            materialType={state.ceilingsMaterialType}
+            onMaterialTypeChange={(v) => update({ ceilingsMaterialType: v })}
+            colorCode={state.ceilingsColor}
+            onColorChange={(v) => update({ ceilingsColor: v })}
+            colors={SHERWIN_WILLIAMS_COLORS}
+            sqft={ceilingSqft}
+            pricePerUnit={PRICING_RATES.CEILINGS.TOTAL}
+            subtotal={ceilingsSubtotal}
+            unitLabel="Sqft"
+            onRemove={() => update({ ceilingsEnabled: false, ceilingsCoats: 2, ceilingsColor: '' })}
+          />
+        )}
+
+        {state.baseboardsEnabled !== false && (
+          <>
+            <Divider sx={{ my: 2 }} />
+          <SurfaceConfigSection
+            title="Baseboards"
+            coats={state.baseboardsCoats}
+            onCoatsChange={(v) => update({ baseboardsCoats: v })}
+            materialType={state.baseboardsMaterialType}
+            onMaterialTypeChange={(v) => update({ baseboardsMaterialType: v })}
+            colorCode={state.baseboardsColor}
+            onColorChange={(v) => update({ baseboardsColor: v })}
+            colors={SHERWIN_WILLIAMS_COLORS}
+            linearFt={baseboardLinearFt}
+            pricePerUnit={PRICING_RATES.BASEBOARDS.TOTAL}
+            subtotal={baseboardsSubtotal}
+            unitLabel="Linear ft"
+            onRemove={() => update({ baseboardsEnabled: false, baseboardsCoats: 2, baseboardsColor: '' })}
+          />
+          </>
+        )}
+
+        {state.windowsEnabled !== false && (
+          <>
+            <Divider sx={{ my: 2 }} />
+            <WindowsSection
+              coats={state.windowsCoats}
+              materialType={state.windowsMaterialType}
+              colorCode={state.windowsColor}
+              qty={state.windowsQty}
+              colors={SHERWIN_WILLIAMS_COLORS}
+              onCoatsChange={(v) => update({ windowsCoats: v })}
+              onMaterialTypeChange={(v) => update({ windowsMaterialType: v })}
+              onColorChange={(v) => update({ windowsColor: v })}
+              onQtyChange={(v) => update({ windowsQty: v })}
+              onRemove={() => update({ windowsEnabled: false, windowsCoats: 2, windowsColor: '', windowsQty: 2 })}
+            />
+          </>
+        )}
+
+        {state.prepEnabled !== false && (
+          <>
+            <Divider sx={{ my: 2 }} />
+            <PrepSection
+              hourlyRate={state.prepHourlyRate}
+              hours={state.prepHours}
+              onHourlyRateChange={(v) => update({ prepHourlyRate: v })}
+              onHoursChange={(v) => update({ prepHours: v })}
+              onRemove={() => update({ prepEnabled: false, prepHourlyRate: 50, prepHours: 1.5 })}
+            />
+          </>
+        )}
+      </Collapse>
     </Box>
   );
 }

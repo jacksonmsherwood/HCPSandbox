@@ -17,12 +17,12 @@ export default function PresentationDialog({
   return (
     <Dialog fullScreen open={open} onClose={onClose}>
       <Box
-        sx={{
-          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+        sx={(theme) => ({
+          background: `linear-gradient(135deg, ${theme.palette.gradient.start} 0%, ${theme.palette.gradient.end} 100%)`,
           minHeight: '100vh',
           p: 3,
           color: 'white',
-        }}
+        })}
       >
         <Typography variant="h5" gutterBottom sx={{ mb: 3 }}>
           {projectName}

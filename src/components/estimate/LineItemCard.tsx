@@ -51,14 +51,14 @@ export default function LineItemCard({ lineItem, onDelete }: LineItemCardProps) 
         {/* Room Image and Description */}
         <Box sx={{ display: 'flex', gap: 1.5, mb: 2 }}>
           <Box
-            sx={{
+            sx={(theme) => ({
               width: 60,
               height: 60,
               borderRadius: 1,
               bgcolor: 'action.disabledBackground',
               flexShrink: 0,
-              backgroundImage: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', // Gradient preserved for visual design
-            }}
+              backgroundImage: `linear-gradient(135deg, ${theme.palette.gradient.start} 0%, ${theme.palette.gradient.end} 100%)`,
+            })}
           />
           <Box sx={{ flex: 1 }}>
             <Typography variant="body2" sx={{ fontSize: '13px', color: 'text.secondary', lineHeight: 1.5, mb: 1 }}>

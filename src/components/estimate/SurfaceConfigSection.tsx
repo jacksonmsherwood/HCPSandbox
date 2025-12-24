@@ -1,4 +1,5 @@
-import { Box, FormControl, MenuItem, Select, Typography } from '@mui/material';
+import { Box, FormControl, MenuItem, Select, Typography, IconButton } from '@mui/material';
+import { Close as CloseIcon } from '@mui/icons-material';
 import ColorSelector from './ColorSelector';
 import type { PaintColor } from '../../types';
 
@@ -16,6 +17,7 @@ interface SurfaceConfigSectionProps {
   pricePerUnit: number;
   subtotal: number;
   unitLabel?: string;
+  onRemove?: () => void;
 }
 
 /**
@@ -36,6 +38,7 @@ export default function SurfaceConfigSection({
   pricePerUnit,
   subtotal,
   unitLabel = 'Sqft',
+  onRemove,
 }: SurfaceConfigSectionProps) {
   const selectedColor = colors.find((c) => c.code === colorCode);
   const units = sqft || linearFt || 0;
@@ -43,9 +46,25 @@ export default function SurfaceConfigSection({
   return (
     <Box sx={{ px: 1, mb: 2 }}>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
-        <Typography variant="body2" sx={{ fontSize: '14px', fontWeight: 500 }}>
+        <Typography sx={{ fontSize: '16px', fontWeight: 500, color: 'text.primary', lineHeight: 1.2 }}>
           {title}
         </Typography>
+        {onRemove && (
+          <IconButton
+            aria-label={`Remove ${title}`}
+            size="small"
+            onClick={onRemove}
+            sx={{
+              width: 24,
+              height: 24,
+              bgcolor: 'action.hover',
+              borderRadius: '50%',
+              '&:hover': { bgcolor: 'action.selected' },
+            }}
+          >
+            <CloseIcon sx={{ fontSize: 16 }} />
+          </IconButton>
+        )}
       </Box>
 
       {/* Configuration Row: Coats, Material, Color */}

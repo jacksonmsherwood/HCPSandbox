@@ -12,7 +12,7 @@ export default function EstimatePresentation() {
   const grandTotal = estimate.lineItems.reduce((sum, item) => sum + item.total, 0);
 
   return (
-    <Box sx={{ minHeight: '100vh', background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', display: 'flex', flexDirection: 'column' }}>
+    <Box sx={(theme) => ({ minHeight: '100vh', background: `linear-gradient(135deg, ${theme.palette.gradient.start} 0%, ${theme.palette.gradient.end} 100%)`, display: 'flex', flexDirection: 'column' })}>
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', pt: 2, pb: 2, px: 2 }}>
         <IconButton aria-label="Go back" onClick={() => navigate(routes.ESTIMATE(DEFAULT_ESTIMATE_ID))} sx={{ color: 'white' }}>
           <ArrowBackIcon />

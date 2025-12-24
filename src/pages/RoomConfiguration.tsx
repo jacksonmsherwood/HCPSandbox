@@ -1,22 +1,25 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import type { Room, LineItem, LineItemComponent } from '../types';
-import { Container, Box, Typography, Button, IconButton } from '@mui/material';
-import { ArrowBack as ArrowBackIcon, MoreVert as MoreVertIcon, Add as AddIcon } from '@mui/icons-material';
+import type { Room } from '../types';
+import type { RoomFormState } from '../types/roomTypes';
+import { getDefaultRoomState } from '../types/roomTypes';
+import { Container, Box, Typography } from '@mui/material';
 import { useEstimate } from '../context/EstimateContext';
-import RoomConfigCard, { getDefaultRoomState } from '../components/estimate/RoomConfigCard';
-import type { RoomFormState } from '../components/estimate/RoomConfigCard';
+import RoomConfigCard from '../components/estimate/RoomConfigCard';
 import RoomConfigSummary from '../components/estimate/RoomConfigSummary';
 import RoomConfigBottomBar from '../components/estimate/RoomConfigBottomBar';
-import { calculateRoomTotals, calculateGrandTotals } from '../utils/roomCalculations';
-import { MOCK_PAINT_COLORS } from '../data/mockData';
-import { PRICING_RATES } from '../constants';
-import { validateDimensions, validateCoats } from '../utils/validation';
+import RoomConfigHeader from '../components/estimate/RoomConfigHeader';
+import AddItemSheet from '../components/estimate/AddItemSheet';
+import AddItemButton from '../components/estimate/AddItemButton';
+import { calculateGrandTotals } from '../utils/roomCalculations';
+import { buildLineItem } from '../utils/buildLineItem';
 import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
+import { useRoomStates } from '../hooks/useRoomStates';
 
 interface FlowState {
   selectedRooms?: Room[];
   flow?: 'interiorPaintingDrawer';
+  previousSelectedRoomIds?: string[];
 }
 
 export default function RoomConfiguration() {
@@ -26,8 +29,39 @@ export default function RoomConfiguration() {
   const { estimate, addLineItem, updateLineItem } = useEstimate();
 
   const flowState = (location.state as FlowState) || {};
-  const { selectedRooms = [], flow } = flowState;
+  const { selectedRooms = [], flow, previousSelectedRoomIds = [] } = flowState;
   const isDrawerFlow = flow === 'interiorPaintingDrawer';
+
+  // Determine which rooms are "new" (weren't in previous selection)
+  const previousIdSet = new Set(previousSelectedRoomIds);
+  const newRoomIds = selectedRooms.filter((r) => !previousIdSet.has(r.id)).map((r) => r.id);
+
+  // Expand state: if we have new rooms from back-navigation, expand only those; otherwise expand all
+  const [expandedRooms, setExpandedRooms] = useState<Set<string>>(() => {
+    if (newRoomIds.length > 0 && previousSelectedRoomIds.length > 0) {
+      return new Set(newRoomIds);
+    }
+    return new Set(selectedRooms.map((r) => r.id));
+  });
+
+  const [showAddItemSheet, setShowAddItemSheet] = useState(false);
+  const [activeRoomId, setActiveRoomId] = useState<string | null>(() =>
+    selectedRooms.length > 0 ? selectedRooms[selectedRooms.length - 1].id : null
+  );
+
+  const toggleRoomExpanded = (roomId: string) => {
+    setExpandedRooms((prev) => {
+      const next = new Set(prev);
+      if (next.has(roomId)) next.delete(roomId);
+      else next.add(roomId);
+      return next;
+    });
+    setActiveRoomId(roomId); // Also activates on toggle
+  };
+
+  const handleRoomActivate = (roomId: string) => {
+    setActiveRoomId(roomId);
+  };
 
   useEffect(() => {
     const state = location.state as FlowState | null;
@@ -36,25 +70,41 @@ export default function RoomConfiguration() {
     }
   }, [location.state, navigate, routes]);
 
-  const [roomStates, setRoomStates] = useState<Record<string, RoomFormState>>(() => {
-    const initial: Record<string, RoomFormState> = {};
-    selectedRooms.forEach((room) => {
-      initial[room.id] = getDefaultRoomState();
-    });
-    return initial;
-  });
-
-  const handleRoomStateChange = (roomId: string, updates: Partial<RoomFormState>) => {
-    setRoomStates((prev) => ({ ...prev, [roomId]: { ...prev[roomId], ...updates } }));
-  };
+  const { roomStates, handleRoomStateChange } = useRoomStates(selectedRooms);
 
   const grandTotals = calculateGrandTotals(roomStates, selectedRooms.map((r) => r.id));
 
+  // CRITICAL: Compute targetRoomId ONCE, use everywhere
+  const targetRoomId = activeRoomId || selectedRooms[selectedRooms.length - 1]?.id || null;
+
+  // Derive enabled flags from the SAME targetRoomId
+  const baseboardsAlreadyEnabled = targetRoomId
+    ? roomStates[targetRoomId]?.baseboardsEnabled ?? false
+    : false;
+  const windowsAlreadyEnabled = targetRoomId
+    ? roomStates[targetRoomId]?.windowsEnabled ?? false
+    : false;
+  const prepAlreadyEnabled = targetRoomId
+    ? roomStates[targetRoomId]?.prepEnabled ?? false
+    : false;
+
+  const handleAddItems = (items: { baseboards: boolean; windows: boolean; prep: boolean }) => {
+    if (!targetRoomId) return;
+    const updates: Partial<RoomFormState> = {};
+    if (items.baseboards) updates.baseboardsEnabled = true;
+    if (items.windows) updates.windowsEnabled = true;
+    if (items.prep) updates.prepEnabled = true;
+    handleRoomStateChange(targetRoomId, updates);
+  };
+
   const handleBack = () => {
+    const currentRoomIds = selectedRooms.map((r) => r.id);
     if (isDrawerFlow) {
-      navigate(routes.ESTIMATE_OPTION, { state: { openRoomDrawer: true, selectedRooms } });
+      navigate(routes.ESTIMATE_OPTION, {
+        state: { openRoomDrawer: true, selectedRooms, previousSelectedRoomIds: currentRoomIds },
+      });
     } else {
-      navigate(routes.ROOM_SELECTION);
+      navigate(routes.ROOM_SELECTION, { state: { previousSelectedRoomIds: currentRoomIds } });
     }
   };
 
@@ -65,60 +115,14 @@ export default function RoomConfiguration() {
       const state = roomStates[room.id];
       if (!state) continue;
 
-      const lengthNum = parseFloat(state.length) || 0;
-      const widthNum = parseFloat(state.width) || 0;
-      const heightNum = parseFloat(state.height) || 0;
-
-      if (lengthNum === 0 && widthNum === 0 && heightNum === 0) continue;
-
-      const dimensionValidation = validateDimensions(lengthNum, widthNum, heightNum);
-      if (!dimensionValidation.isValid) {
-        alert(`${room.name}: ${dimensionValidation.error}`);
-        return;
-      }
-
-      if (!validateCoats(state.wallsCoats).isValid || !validateCoats(state.ceilingsCoats).isValid || !validateCoats(state.baseboardsCoats).isValid) {
-        alert(`${room.name}: Invalid number of coats selected`);
-        return;
-      }
-
-      const totals = calculateRoomTotals(state);
-      const components: LineItemComponent[] = [];
-      const colors = {
-        walls: MOCK_PAINT_COLORS.find((c) => c.code === state.wallsColor) || null,
-        ceilings: MOCK_PAINT_COLORS.find((c) => c.code === state.ceilingsColor) || null,
-        baseboards: MOCK_PAINT_COLORS.find((c) => c.code === state.baseboardsColor) || null,
-      };
-
-      if (totals.wallSqft > 0) {
-        components.push({
-          id: `${room.id}-walls`, type: 'walls', sqft: totals.wallSqft,
-          surfaceConfig: { coats: state.wallsCoats as 1 | 2 | 3, material: state.wallsMaterialType, color: colors.walls, pricePerSqft: PRICING_RATES.WALLS.TOTAL },
-          pricePerSqft: PRICING_RATES.WALLS.TOTAL, subtotal: totals.wallsSubtotal,
-        });
-      }
-      if (totals.ceilingSqft > 0) {
-        components.push({
-          id: `${room.id}-ceilings`, type: 'ceilings', sqft: totals.ceilingSqft,
-          surfaceConfig: { coats: state.ceilingsCoats as 1 | 2 | 3, material: state.ceilingsMaterialType, color: colors.ceilings, pricePerSqft: PRICING_RATES.CEILINGS.TOTAL },
-          pricePerSqft: PRICING_RATES.CEILINGS.TOTAL, subtotal: totals.ceilingsSubtotal,
-        });
-      }
-      if (totals.baseboardLinearFt > 0) {
-        components.push({
-          id: `${room.id}-baseboards`, type: 'baseboards', sqft: totals.baseboardLinearFt,
-          surfaceConfig: { coats: state.baseboardsCoats as 1 | 2 | 3, material: state.baseboardsMaterialType, color: colors.baseboards, pricePerSqft: PRICING_RATES.BASEBOARDS.TOTAL },
-          pricePerSqft: PRICING_RATES.BASEBOARDS.TOTAL, subtotal: totals.baseboardsSubtotal,
-        });
-      }
-
       const existingLineItem = estimate.lineItems.find((item) => item.roomId === room.id);
-      const lineItem: LineItem = {
-        id: existingLineItem?.id || `line-item-${room.id}-${Date.now()}`,
-        roomId: room.id, roomName: room.name,
-        dimensions: { length: lengthNum, width: widthNum, height: heightNum, totalSqft: totals.wallSqft },
-        components, total: totals.total,
-      };
+      const { lineItem, error } = buildLineItem(room, state, existingLineItem?.id);
+
+      if (error) {
+        alert(error);
+        return;
+      }
+      if (!lineItem) continue; // Skip rooms with no dimensions
 
       if (existingLineItem) updateLineItem(existingLineItem.id, lineItem);
       else addLineItem(lineItem);
@@ -131,41 +135,53 @@ export default function RoomConfiguration() {
   }
 
   return (
-    <Box sx={{ height: '100vh', overflowY: 'auto', overflowX: 'hidden' }}>
-      <Container maxWidth="sm" sx={{ py: 0, pb: 15 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', pt: 1.5, pb: 1, px: 1 }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-            <IconButton aria-label="Go back" onClick={handleBack} size="small" sx={{ p: 0.5 }}>
-              <ArrowBackIcon fontSize="small" />
-            </IconButton>
-            <Typography variant="body2" sx={{ fontSize: '14px', fontWeight: 500 }}>
-              Line Items ({selectedRooms.length} rooms)
-            </Typography>
+    <Box sx={{ height: '100vh', display: 'flex', flexDirection: 'column', bgcolor: 'background.default' }}>
+      <RoomConfigHeader onBack={handleBack} />
+
+      {/* Gray content area */}
+      <Box sx={{ flexGrow: 1, overflowY: 'auto', pb: 15 }}>
+        <Container maxWidth="sm" sx={{ py: 2 }}>
+          {/* Add item button on gray background */}
+          <Box sx={{ mb: 2 }}>
+            <AddItemButton onClick={() => setShowAddItemSheet(true)} fullWidth />
           </Box>
-          <IconButton aria-label="Open menu" size="small" sx={{ p: 0.5 }}>
-            <MoreVertIcon fontSize="small" />
-          </IconButton>
-        </Box>
 
-        <Box sx={{ px: 1, mb: 1 }}>
-          <Button startIcon={<AddIcon />} sx={{ color: 'primary.main', textTransform: 'none', fontSize: '14px', fontWeight: 500, p: 0 }}>
-            Add item
-          </Button>
-        </Box>
+          {/* Single white card containing all rooms + summary */}
+          <Box
+            sx={{
+              bgcolor: 'background.paper',
+              borderRadius: 3,
+              border: '1px solid',
+              borderColor: 'divider',
+              p: 2,
+            }}
+          >
+            {selectedRooms.map((room) => (
+              <RoomConfigCard
+                key={room.id}
+                room={room}
+                state={roomStates[room.id] || getDefaultRoomState()}
+                onStateChange={handleRoomStateChange}
+                expanded={expandedRooms.has(room.id)}
+                onToggleExpand={() => toggleRoomExpanded(room.id)}
+                onActivate={() => handleRoomActivate(room.id)}
+              />
+            ))}
+            <RoomConfigSummary totals={grandTotals} onAddItemClick={() => setShowAddItemSheet(true)} />
+          </Box>
+        </Container>
+      </Box>
 
-        {selectedRooms.map((room) => (
-          <RoomConfigCard key={room.id} room={room} state={roomStates[room.id] || getDefaultRoomState()} onStateChange={handleRoomStateChange} />
-        ))}
+      <RoomConfigBottomBar total={grandTotals.total} onSave={handleSave} disabled={grandTotals.total === 0} />
 
-        <Box sx={{ px: 1, mb: 3, mt: 2 }}>
-          <Button fullWidth startIcon={<AddIcon />} sx={{ justifyContent: 'center', textTransform: 'none', fontSize: '15px', fontWeight: 500, color: 'primary.main', bgcolor: 'primary.light', py: 1.5, borderRadius: 20, '&:hover': { bgcolor: 'primary.light' } }}>
-            Add item
-          </Button>
-        </Box>
-
-        <RoomConfigSummary totals={grandTotals} />
-        <RoomConfigBottomBar total={grandTotals.total} onSave={handleSave} disabled={grandTotals.total === 0} />
-      </Container>
+      <AddItemSheet
+        open={showAddItemSheet}
+        onClose={() => setShowAddItemSheet(false)}
+        onAdd={handleAddItems}
+        baseboardsAlreadyEnabled={baseboardsAlreadyEnabled}
+        windowsAlreadyEnabled={windowsAlreadyEnabled}
+        prepAlreadyEnabled={prepAlreadyEnabled}
+      />
     </Box>
   );
 }
