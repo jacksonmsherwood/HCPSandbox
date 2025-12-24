@@ -62,8 +62,7 @@ export default function RoomSelectionDrawer({
     setSelectedRooms([]);
   };
 
-  const isSelected = (room: Room): boolean =>
-    selectedRooms.some((r) => r.id === room.id);
+  const isSelected = (room: Room): boolean => selectedRooms.some((r) => r.id === room.id);
 
   return (
     <SwipeableDrawer

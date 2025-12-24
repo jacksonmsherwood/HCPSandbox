@@ -19,7 +19,7 @@ export default function LineItemCard({ lineItem, onDelete }: LineItemCardProps) 
     <Card
       sx={{
         mb: 2,
-        boxShadow: '0 1px 3px rgba(0,0,0,0.12)',
+        boxShadow: 1,
         borderRadius: 2,
       }}
     >

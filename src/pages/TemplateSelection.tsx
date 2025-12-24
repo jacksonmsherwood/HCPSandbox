@@ -40,7 +40,7 @@ export default function TemplateSelection() {
       slotProps={{
         backdrop: {
           sx: {
-            backgroundColor: 'rgba(0, 0, 0, 0.5)',
+            backgroundColor: 'action.disabled',
           },
         },
       }}
