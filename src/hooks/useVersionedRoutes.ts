@@ -11,6 +11,10 @@ interface PresentationRouteOptions {
   optionId?: string;
 }
 
+interface RoomConfigurationRouteOptions {
+  optionId: string;
+}
+
 /**
  * Hook to get version-aware routes based on current URL path
  *
@@ -66,7 +70,24 @@ export function useVersionedRoutes() {
     return `${routes.ESTIMATE_PRESENTATION}?${params.toString()}`;
   };
 
-  return { routes, version, buildEstimateOptionRoute, buildEstimateDashboardRoute, buildEstimatePresentationRoute };
+  /**
+   * Build version-aware RoomConfiguration route with roomId and optionId query param
+   */
+  const buildRoomConfigurationRoute = (
+    roomId: string,
+    opts: RoomConfigurationRouteOptions
+  ): string => {
+    return `${routes.ROOM_CONFIG(roomId)}?optionId=${encodeURIComponent(opts.optionId)}`;
+  };
+
+  return {
+    routes,
+    version,
+    buildEstimateOptionRoute,
+    buildEstimateDashboardRoute,
+    buildEstimatePresentationRoute,
+    buildRoomConfigurationRoute,
+  };
 }
 
 /**

@@ -10,11 +10,14 @@ export { default as EstimateBottomBar } from './EstimateBottomBar';
 export { default as EstimateDashboardBottomBar } from './EstimateDashboardBottomBar';
 export { default as EstimateDashboardHero } from './EstimateDashboardHero';
 export { default as EstimateOptionHeader } from './EstimateOptionHeader';
+export { default as EstimateOptionsTab } from './EstimateOptionsTab';
 export { default as EstimateOverviewTab } from './EstimateOverviewTab';
 export { default as EstimateProjectCard } from './EstimateProjectCard';
 export { default as LineItemCard } from './LineItemCard';
 export { default as PrepSection } from './PrepSection';
 export { default as PresentationDialog } from './PresentationDialog';
+export { default as PresentationOptionCard } from './PresentationOptionCard';
+export { default as PresentationRoomDetail } from './PresentationRoomDetail';
 export { default as PriceCalculator } from './PriceCalculator';
 export { default as RoomCard } from './RoomCard';
 export { default as RoomConfigBottomBar } from './RoomConfigBottomBar';
@@ -30,7 +33,3 @@ export { default as SurfaceConfigSection } from './SurfaceConfigSection';
 export { default as SurfaceConfigurator } from './SurfaceConfigurator';
 export { default as TemplateSelectionDrawer } from './TemplateSelectionDrawer';
 export { default as WindowsSection } from './WindowsSection';
-
-// Re-export types from RoomConfigCard
-export type { RoomFormState } from './RoomConfigCard';
-export { getDefaultRoomState } from './RoomConfigCard';

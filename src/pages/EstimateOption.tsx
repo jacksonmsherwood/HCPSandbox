@@ -6,6 +6,7 @@ import { DEFAULT_ESTIMATE_ID } from '../constants';
 import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
 import { useServiceFlow } from '../hooks/useServiceFlow';
 import { deriveOptionTitle } from '../utils/optionTitle';
+import { getOptionTotal } from '../utils/optionTotals';
 import HcpTabs from '../components/common/HcpTabs';
 import SectionContainer from '../components/estimate/SectionContainer';
 import ServicesSection from '../components/estimate/ServicesSection';
@@ -19,7 +20,7 @@ import type { Room } from '../types';
 export default function EstimateOption(): React.ReactElement {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { routes, buildEstimateDashboardRoute } = useVersionedRoutes();
+  const { buildEstimateDashboardRoute, buildRoomConfigurationRoute } = useVersionedRoutes();
   const { estimate, replaceOptionLineItems } = useEstimate();
   const serviceFlow = useServiceFlow();
 
@@ -48,7 +49,7 @@ export default function EstimateOption(): React.ReactElement {
   }, [lineItems.length]);
 
   // Calculate totals from option's line items
-  const servicesTotal = lineItems.reduce((sum, item) => sum + item.total, 0);
+  const servicesTotal = getOptionTotal(lineItems);
   const materialsTotal = 0;
   const grandTotal = servicesTotal;
 
@@ -68,7 +69,7 @@ export default function EstimateOption(): React.ReactElement {
   // Navigate to room config with optionId in query param
   const handleAddRooms = (rooms: Room[]): void => {
     if (rooms.length === 0 || !optionId) return;
-    navigate(`${routes.ROOM_CONFIG(rooms[0].id)}?optionId=${encodeURIComponent(optionId)}`, {
+    navigate(buildRoomConfigurationRoute(rooms[0].id, { optionId }), {
       state: {
         selectedRooms: rooms,
         flow: 'interiorPaintingDrawer',

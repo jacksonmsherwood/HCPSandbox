@@ -26,7 +26,7 @@ export default function PresentationRoomDetail({
       {/* Components (Walls, Ceilings, etc.) */}
       {components.map((comp) => {
         const colorName = comp.surfaceConfig?.color?.name ?? 'TBD';
-        const colorHex = comp.surfaceConfig?.color?.hexCode ?? '#E0E0E0';
+        const colorHex = comp.surfaceConfig?.color?.hexCode;
         const coats = comp.surfaceConfig?.coats ?? 2;
         const sqft = comp.sqft ?? 0;
         const typeLabel = comp.type.charAt(0).toUpperCase() + comp.type.slice(1);
@@ -42,7 +42,7 @@ export default function PresentationRoomDetail({
                   width: 16,
                   height: 16,
                   borderRadius: 0.5,
-                  bgcolor: colorHex,
+                  bgcolor: colorHex ?? 'divider',
                   border: '1px solid',
                   borderColor: 'divider',
                   flexShrink: 0,

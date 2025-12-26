@@ -1,6 +1,7 @@
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Box, Typography, Button, IconButton, Card, CardContent } from '@mui/material';
 import { alpha } from '@mui/material/styles';
+import type { Theme } from '@mui/material/styles';
 import { ArrowBack as ArrowBackIcon, MoreVert as MoreVertIcon } from '@mui/icons-material';
 import { useEstimate } from '../context/EstimateContext';
 import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
@@ -48,10 +49,10 @@ export default function EstimatePresentation() {
 
   const circularButtonSx = {
     borderRadius: '50%',
-    bgcolor: (theme: any) => alpha(theme.palette.common.white, 0.18),
+    bgcolor: (theme: Theme) => alpha(theme.palette.common.white, 0.18),
     color: 'background.paper',
     '&:hover': {
-      bgcolor: (theme: any) => alpha(theme.palette.common.white, 0.28),
+      bgcolor: (theme: Theme) => alpha(theme.palette.common.white, 0.28),
     },
   };
 

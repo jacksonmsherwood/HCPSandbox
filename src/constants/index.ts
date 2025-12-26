@@ -102,21 +102,6 @@ export const STORAGE_KEYS = {
   ESTIMATE: 'sw_estimate',
 } as const;
 
-// ==================== UI CONSTANTS ====================
-export const COLORS = {
-  PRIMARY: '#0055FF',      // Sherwin-Williams Blue (Figma 2025)
-  PRIMARY_HOVER: '#0044CC',
-  PRIMARY_DARK: '#0033AA',
-  SECONDARY: '#EE3E34',    // SW Red (Cover the Earth)
-  SECTION_BG: '#f8f9fa',   // Light gray background for sections
-  SUCCESS: '#4caf50',
-  ERROR: '#d32f2f',
-  WARNING: '#ff9800',
-  INFO: '#2196f3',
-  TEXT_PRIMARY: '#202020',    // Figma text primary
-  TEXT_SECONDARY: '#3C3C3C',  // Figma text secondary
-} as const;
-
 // ==================== ESTIMATE DEFAULTS ====================
 export const DEFAULT_ESTIMATE_ID = '28739';
 export const DEFAULT_COATS = 2;

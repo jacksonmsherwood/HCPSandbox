@@ -21,12 +21,12 @@ export default function EstimateOptionsTab({
     <>
       {/* Sherwin-Williams Banner */}
       <Box
-        sx={(theme) => ({
-          bgcolor: theme.palette.mode === 'dark' ? 'primary.dark' : '#0069af',
+        sx={{
+          bgcolor: 'primary.dark',
           borderRadius: 3,
           mb: 2,
           py: 1.25,
-        })}
+        }}
       >
         <Box
           component="img"

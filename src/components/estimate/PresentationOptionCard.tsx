@@ -12,8 +12,6 @@ interface PresentationOptionCardProps {
   onViewOption?: () => void;
 }
 
-const ACTIVE_BORDER_COLOR = '#4CAF50';
-
 export default function PresentationOptionCard({
   option,
   isActive = false,
@@ -29,7 +27,8 @@ export default function PresentationOptionCard({
       sx={{
         borderRadius: 4,
         boxShadow: isActive ? 8 : 6,
-        border: isActive ? `3px solid ${ACTIVE_BORDER_COLOR}` : 'none',
+        border: isActive ? '3px solid' : 'none',
+        borderColor: isActive ? 'success.main' : 'transparent',
         transition: 'box-shadow 0.2s ease, border 0.2s ease',
         overflow: 'hidden',
       }}
