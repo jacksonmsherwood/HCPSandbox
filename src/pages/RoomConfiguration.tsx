@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, useSearchParams } from 'react-router-dom';
 import type { Room } from '../types';
 import type { RoomFormState } from '../types/roomTypes';
 import { getDefaultRoomState } from '../types/roomTypes';
 import { Container, Box, Typography } from '@mui/material';
 import { useEstimate } from '../context/EstimateContext';
+import { DEFAULT_ESTIMATE_ID } from '../constants';
 import RoomConfigCard from '../components/estimate/RoomConfigCard';
 import RoomConfigSummary from '../components/estimate/RoomConfigSummary';
 import RoomConfigBottomBar from '../components/estimate/RoomConfigBottomBar';
@@ -12,7 +13,7 @@ import RoomConfigHeader from '../components/estimate/RoomConfigHeader';
 import AddItemSheet from '../components/estimate/AddItemSheet';
 import AddItemButton from '../components/estimate/AddItemButton';
 import { calculateGrandTotals } from '../utils/roomCalculations';
-import { buildLineItem } from '../utils/buildLineItem';
+import { buildLineItemsForRooms } from '../utils/buildLineItem';
 import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
 import { useRoomStates } from '../hooks/useRoomStates';
 
@@ -25,8 +26,13 @@ interface FlowState {
 export default function RoomConfiguration() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { routes } = useVersionedRoutes();
-  const { estimate, addLineItem, updateLineItem } = useEstimate();
+  const [searchParams] = useSearchParams();
+  const { routes, buildEstimateOptionRoute, buildEstimateDashboardRoute } = useVersionedRoutes();
+  const { estimate, replaceOptionLineItems, setOptionRooms } = useEstimate();
+
+  // Get optionId from query param (required)
+  const optionId = searchParams.get('optionId');
+  const option = optionId ? estimate.options.find((o) => o.id === optionId) : undefined;
 
   const flowState = (location.state as FlowState) || {};
   const { selectedRooms = [], flow, previousSelectedRoomIds = [] } = flowState;
@@ -63,12 +69,17 @@ export default function RoomConfiguration() {
     setActiveRoomId(roomId);
   };
 
+  // Redirect if optionId missing or invalid
   useEffect(() => {
+    if (!optionId || !option) {
+      navigate(buildEstimateDashboardRoute(DEFAULT_ESTIMATE_ID, { tab: 'options' }), { replace: true });
+      return;
+    }
     const state = location.state as FlowState | null;
     if (!state?.selectedRooms || state.selectedRooms.length === 0) {
       navigate(routes.ROOM_SELECTION, { replace: true });
     }
-  }, [location.state, navigate, routes]);
+  }, [optionId, option, location.state, navigate, routes, buildEstimateDashboardRoute]);
 
   const { roomStates, handleRoomStateChange } = useRoomStates(selectedRooms);
 
@@ -98,9 +109,10 @@ export default function RoomConfiguration() {
   };
 
   const handleBack = () => {
+    if (!optionId) return;
     const currentRoomIds = selectedRooms.map((r) => r.id);
     if (isDrawerFlow) {
-      navigate(routes.ESTIMATE_OPTION, {
+      navigate(`${routes.ESTIMATE_OPTION}?optionId=${encodeURIComponent(optionId)}`, {
         state: { openRoomDrawer: true, selectedRooms, previousSelectedRoomIds: currentRoomIds },
       });
     } else {
@@ -109,25 +121,22 @@ export default function RoomConfiguration() {
   };
 
   const handleSave = () => {
-    if (grandTotals.total === 0) return;
+    if (grandTotals.total === 0 || !optionId) return;
 
-    for (const room of selectedRooms) {
-      const state = roomStates[room.id];
-      if (!state) continue;
+    const { lineItems: finalLineItems, error } = buildLineItemsForRooms(
+      selectedRooms,
+      roomStates,
+      option?.lineItems ?? []
+    );
 
-      const existingLineItem = estimate.lineItems.find((item) => item.roomId === room.id);
-      const { lineItem, error } = buildLineItem(room, state, existingLineItem?.id);
-
-      if (error) {
-        alert(error);
-        return;
-      }
-      if (!lineItem) continue; // Skip rooms with no dimensions
-
-      if (existingLineItem) updateLineItem(existingLineItem.id, lineItem);
-      else addLineItem(lineItem);
+    if (error) {
+      alert(error);
+      return;
     }
-    navigate(routes.ESTIMATE_OPTION);
+
+    replaceOptionLineItems(optionId, finalLineItems);
+    setOptionRooms(optionId, selectedRooms.map((r) => ({ id: r.id, name: r.name })));
+    navigate(buildEstimateOptionRoute(optionId));
   };
 
   if (selectedRooms.length === 0) {

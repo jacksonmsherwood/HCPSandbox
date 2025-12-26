@@ -117,3 +117,40 @@ export function buildLineItem(
 
   return { lineItem, error: null };
 }
+
+interface BuildLineItemsResult {
+  lineItems: LineItem[];
+  error: string | null;
+}
+
+/**
+ * Build line items for multiple rooms, merging with existing items
+ */
+export function buildLineItemsForRooms(
+  selectedRooms: Room[],
+  roomStates: Record<string, RoomFormState>,
+  existingLineItems: LineItem[]
+): BuildLineItemsResult {
+  const newLineItems: LineItem[] = [];
+
+  for (const room of selectedRooms) {
+    const state = roomStates[room.id];
+    if (!state) continue;
+
+    const existingLineItem = existingLineItems.find((item) => item.roomId === room.id);
+    const { lineItem, error } = buildLineItem(room, state, existingLineItem?.id);
+
+    if (error) {
+      return { lineItems: [], error };
+    }
+    if (lineItem) {
+      newLineItems.push(lineItem);
+    }
+  }
+
+  // Keep existing line items for rooms not in this batch, add/update the rest
+  const roomIdsInBatch = new Set(selectedRooms.map((r) => r.id));
+  const preservedLineItems = existingLineItems.filter((item) => !roomIdsInBatch.has(item.roomId));
+
+  return { lineItems: [...preservedLineItems, ...newLineItems], error: null };
+}

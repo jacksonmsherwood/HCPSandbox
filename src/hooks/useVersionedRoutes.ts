@@ -3,11 +3,15 @@ import { V1_ROUTES, V2_ROUTES } from '../constants';
 
 export type AppVersion = 'v1' | 'v2' | 'legacy';
 
+interface DashboardRouteOptions {
+  tab?: 'options';
+}
+
 /**
  * Hook to get version-aware routes based on current URL path
  *
  * Usage:
- *   const { routes, version } = useVersionedRoutes();
+ *   const { routes, version, buildEstimateOptionRoute, buildEstimateDashboardRoute } = useVersionedRoutes();
  *   navigate(routes.ROOM_SELECTION);  // Preserves /v1 or /v2 prefix
  */
 export function useVersionedRoutes() {
@@ -22,7 +26,28 @@ export function useVersionedRoutes() {
   // Legacy routes map to V2 (Modern Flow)
   const routes = version === 'v1' ? V1_ROUTES : V2_ROUTES;
 
-  return { routes, version };
+  /**
+   * Build version-aware EstimateOption route with optionId query param
+   */
+  const buildEstimateOptionRoute = (optionId: string): string => {
+    return `${routes.ESTIMATE_OPTION}?optionId=${encodeURIComponent(optionId)}`;
+  };
+
+  /**
+   * Build version-aware EstimateDashboard route with optional tab query param
+   */
+  const buildEstimateDashboardRoute = (
+    estimateId: string,
+    opts?: DashboardRouteOptions
+  ): string => {
+    const basePath = routes.ESTIMATE(estimateId);
+    if (opts?.tab) {
+      return `${basePath}?tab=${opts.tab}`;
+    }
+    return basePath;
+  };
+
+  return { routes, version, buildEstimateOptionRoute, buildEstimateDashboardRoute };
 }
 
 /**

@@ -73,11 +73,17 @@ export interface LineItem {
   total: number;
 }
 
+// Re-export option types
+export type { EstimateOptionModel, OptionRoom, OptionStatus } from './estimateOptionTypes';
+
 export interface Estimate {
   id: string;
   customerName: string;
   projectName: string;
   createdDate: string;
+  options: import('./estimateOptionTypes').EstimateOptionModel[];
+  activeOptionId?: string;
+  // Legacy fields kept for backward compat during migration
   lineItems: LineItem[];
   totalLabor: number;
   totalMaterial: number;

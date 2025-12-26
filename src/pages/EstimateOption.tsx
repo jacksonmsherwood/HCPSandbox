@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Container, Box, Typography, Button } from '@mui/material';
 import { useEstimate } from '../context/EstimateContext';
 import { DEFAULT_ESTIMATE_ID } from '../constants';
 import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
+import { useServiceFlow } from '../hooks/useServiceFlow';
+import { deriveOptionTitle } from '../utils/optionTitle';
 import HcpTabs from '../components/common/HcpTabs';
 import SectionContainer from '../components/estimate/SectionContainer';
 import ServicesSection from '../components/estimate/ServicesSection';
@@ -14,72 +16,76 @@ import EstimateOptionHeader from '../components/estimate/EstimateOptionHeader';
 import EstimateBottomBar from '../components/estimate/EstimateBottomBar';
 import type { Room } from '../types';
 
-// Navigation state for back navigation from room config
-interface IncomingState {
-  openRoomDrawer?: boolean;
-  selectedRooms?: Room[];
-  previousSelectedRoomIds?: string[];
-}
-
 export default function EstimateOption(): React.ReactElement {
   const navigate = useNavigate();
-  const location = useLocation();
-  const { routes } = useVersionedRoutes();
-  const { estimate, removeLineItem } = useEstimate();
+  const [searchParams] = useSearchParams();
+  const { routes, buildEstimateDashboardRoute } = useVersionedRoutes();
+  const { estimate, replaceOptionLineItems } = useEstimate();
+  const serviceFlow = useServiceFlow();
+
+  // Get optionId from query param, fallback to activeOptionId
+  const optionId = searchParams.get('optionId') ?? estimate.activeOptionId;
+  const option = estimate.options.find((o) => o.id === optionId);
+
   const [currentTab, setCurrentTab] = useState(0);
   const [servicesExpanded, setServicesExpanded] = useState(false);
-  const [showServiceModal, setShowServiceModal] = useState(false);
-  const [showTemplateDrawer, setShowTemplateDrawer] = useState(false);
-  const [showRoomDrawer, setShowRoomDrawer] = useState(false);
-  const [initialSelectedRooms, setInitialSelectedRooms] = useState<Room[]>([]);
-  const [previousSelectedRoomIds, setPreviousSelectedRoomIds] = useState<string[]>([]);
 
-  // Handle incoming state from back navigation (rehydrate drawer)
+  // Redirect to dashboard Options tab if no valid option
   useEffect(() => {
-    const state = location.state as IncomingState | null;
-    if (state?.openRoomDrawer) {
-      setShowRoomDrawer(true);
-      if (state.selectedRooms) {
-        setInitialSelectedRooms(state.selectedRooms);
-      }
-      if (state.previousSelectedRoomIds) {
-        setPreviousSelectedRoomIds(state.previousSelectedRoomIds);
-      }
-      // Clear the state to avoid re-triggering on subsequent renders
-      window.history.replaceState({}, document.title);
+    if (!optionId || !option) {
+      navigate(buildEstimateDashboardRoute(DEFAULT_ESTIMATE_ID, { tab: 'options' }), { replace: true });
     }
-  }, [location.state]);
+  }, [optionId, option, navigate, buildEstimateDashboardRoute]);
+
+  // Get line items from option (or empty if no option)
+  const lineItems = option?.lineItems ?? [];
 
   // Auto-expand services when line items exist
   useEffect(() => {
-    if (estimate.lineItems.length > 0) {
+    if (lineItems.length > 0) {
       setServicesExpanded(true);
     }
-  }, [estimate.lineItems.length]);
+  }, [lineItems.length]);
 
-  // Use context grandTotal as source of truth (calculated in EstimateContext)
-  const servicesTotal = estimate.grandTotal;
-  const materialsTotal = 0; // TODO: Materials section not yet implemented
-  const grandTotal = estimate.grandTotal;
+  // Calculate totals from option's line items
+  const servicesTotal = lineItems.reduce((sum, item) => sum + item.total, 0);
+  const materialsTotal = 0;
+  const grandTotal = servicesTotal;
 
-  const handleBack = (): void => { navigate(routes.ESTIMATE(DEFAULT_ESTIMATE_ID)); };
-  const handleFromTemplate = (): void => { setShowServiceModal(false); setShowTemplateDrawer(true); };
-  const handleInteriorPaintingSelect = (): void => { setShowTemplateDrawer(false); setShowRoomDrawer(true); };
-  const handleRoomDrawerBack = (): void => { setShowRoomDrawer(false); setShowTemplateDrawer(true); };
+  // Derive display title from option
+  const displayTitle = option ? deriveOptionTitle(option.title, option.rooms) : 'Painting Project';
 
-  // Navigate to room config with flow marker for proper back navigation
+  const handleBack = (): void => {
+    navigate(buildEstimateDashboardRoute(DEFAULT_ESTIMATE_ID, { tab: 'options' }));
+  };
+
+  const handleRemoveLineItem = (lineItemId: string): void => {
+    if (!optionId) return;
+    const updatedItems = lineItems.filter((item) => item.id !== lineItemId);
+    replaceOptionLineItems(optionId, updatedItems);
+  };
+
+  // Navigate to room config with optionId in query param
   const handleAddRooms = (rooms: Room[]): void => {
-    if (rooms.length === 0) return;
-    setShowRoomDrawer(false);
-    navigate(routes.ROOM_CONFIG(rooms[0].id), {
+    if (rooms.length === 0 || !optionId) return;
+    navigate(`${routes.ROOM_CONFIG(rooms[0].id)}?optionId=${encodeURIComponent(optionId)}`, {
       state: {
         selectedRooms: rooms,
         flow: 'interiorPaintingDrawer',
         currentIndex: 0,
-        previousSelectedRoomIds,
+        previousSelectedRoomIds: serviceFlow.previousSelectedRoomIds,
       },
     });
   };
+
+  // Show loading state while redirecting (if no valid option)
+  if (!option) {
+    return (
+      <Box sx={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <Typography color="text.secondary">Redirecting...</Typography>
+      </Box>
+    );
+  }
 
   return (
     <Box sx={{ height: '100vh', overflowY: 'auto', overflowX: 'hidden', bgcolor: 'background.default' }}>
@@ -91,7 +97,7 @@ export default function EstimateOption(): React.ReactElement {
             variant="h5"
             sx={{ fontFamily: 'Manrope', fontWeight: 700, fontSize: '24px', lineHeight: 1.2, mb: 2, mt: 1.5, px: 0.5 }}
           >
-            Painting Project - All Rooms
+            {displayTitle}
           </Typography>
           <Button
             variant="contained"
@@ -115,12 +121,12 @@ export default function EstimateOption(): React.ReactElement {
         {currentTab === 0 && (
           <>
             <ServicesSection
-              lineItems={estimate.lineItems}
+              lineItems={lineItems}
               servicesTotal={servicesTotal}
               expanded={servicesExpanded}
               onToggleExpanded={() => setServicesExpanded(!servicesExpanded)}
-              onAddService={() => setShowServiceModal(true)}
-              onDeleteLineItem={removeLineItem}
+              onAddService={serviceFlow.openServiceModal}
+              onDeleteLineItem={handleRemoveLineItem}
             />
 
             <SectionContainer title="Materials" amount={materialsTotal} onAdd={() => {}} />
@@ -148,24 +154,24 @@ export default function EstimateOption(): React.ReactElement {
       <EstimateBottomBar total={grandTotal} />
 
       <ServiceModal
-        open={showServiceModal}
-        onClose={() => setShowServiceModal(false)}
-        onFromTemplate={handleFromTemplate}
-        onAddLineItems={() => setShowServiceModal(false)}
-        onStartWithVoice={() => setShowServiceModal(false)}
+        open={serviceFlow.showServiceModal}
+        onClose={serviceFlow.closeServiceModal}
+        onFromTemplate={serviceFlow.handleFromTemplate}
+        onAddLineItems={serviceFlow.closeServiceModal}
+        onStartWithVoice={serviceFlow.closeServiceModal}
       />
 
       <TemplateSelectionDrawer
-        open={showTemplateDrawer}
-        onClose={() => setShowTemplateDrawer(false)}
-        onInteriorPaintingSelect={handleInteriorPaintingSelect}
+        open={serviceFlow.showTemplateDrawer}
+        onClose={serviceFlow.closeTemplateDrawer}
+        onInteriorPaintingSelect={serviceFlow.handleInteriorPaintingSelect}
       />
 
       <RoomSelectionDrawer
-        open={showRoomDrawer}
-        onClose={handleRoomDrawerBack}
+        open={serviceFlow.showRoomDrawer}
+        onClose={serviceFlow.closeRoomDrawerToTemplate}
         onAddRooms={handleAddRooms}
-        initialSelectedRooms={initialSelectedRooms}
+        initialSelectedRooms={serviceFlow.initialSelectedRooms}
       />
     </Box>
   );

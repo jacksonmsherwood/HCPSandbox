@@ -1,21 +1,47 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Box, Card, Typography, Chip, Button } from '@mui/material';
-import { Send as SendIcon, Article as ArticleIcon, ContentCopy as CopyIcon, Add as AddIcon } from '@mui/icons-material';
+import { useState, useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Box, Card, Typography, Chip } from '@mui/material';
+import { Send as SendIcon, Article as ArticleIcon, ContentCopy as CopyIcon } from '@mui/icons-material';
 import { useEstimate } from '../context/EstimateContext';
 import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
 import HcpPillButton from '../components/common/HcpPillButton';
 import HcpTabs from '../components/common/HcpTabs';
 import EstimateDashboardHero from '../components/estimate/EstimateDashboardHero';
-import EstimateProjectCard from '../components/estimate/EstimateProjectCard';
 import EstimateDashboardBottomBar from '../components/estimate/EstimateDashboardBottomBar';
 import EstimateOverviewTab from '../components/estimate/EstimateOverviewTab';
+import EstimateOptionsTab from '../components/estimate/EstimateOptionsTab';
 
 export default function EstimateDashboard() {
   const navigate = useNavigate();
-  const { routes } = useVersionedRoutes();
-  const { estimate } = useEstimate();
-  const [currentTab, setCurrentTab] = useState(0);
+  const [searchParams] = useSearchParams();
+  const { routes, buildEstimateOptionRoute } = useVersionedRoutes();
+  const { estimate, createOption, deleteOption, setActiveOption } = useEstimate();
+
+  // Read tab from query param on mount
+  const initialTab = searchParams.get('tab') === 'options' ? 1 : 0;
+  const [currentTab, setCurrentTab] = useState(initialTab);
+
+  // Sync tab state if query param changes
+  useEffect(() => {
+    if (searchParams.get('tab') === 'options') {
+      setCurrentTab(1);
+    }
+  }, [searchParams]);
+
+  const handleAddOption = (): void => {
+    const optionId = createOption();
+    setActiveOption(optionId);
+    navigate(buildEstimateOptionRoute(optionId));
+  };
+
+  const handleOptionClick = (optionId: string): void => {
+    setActiveOption(optionId);
+    navigate(buildEstimateOptionRoute(optionId));
+  };
+
+  const handleDeleteOption = (optionId: string): void => {
+    deleteOption(optionId);
+  };
 
   return (
     <Box sx={{ height: '100vh', display: 'flex', flexDirection: 'column', bgcolor: 'background.default' }}>
@@ -99,56 +125,12 @@ export default function EstimateDashboard() {
 
             {/* Tab 1: Options */}
             {currentTab === 1 && (
-              <>
-                {/* Sherwin-Williams Banner */}
-                <Box
-                  sx={{
-                    bgcolor: '#0069af',
-                    borderRadius: 3,
-                    mb: 2,
-                    py: 1.25,
-                  }}
-                >
-                  <Box
-                    component="img"
-                    src="/images/sherwin-williams.svg"
-                    alt="Sherwin-Williams"
-                    sx={{
-                      width: '100%',
-                      height: { xs: 64, sm: 72 },
-                      objectFit: 'contain',
-                      display: 'block',
-                    }}
-                  />
-                </Box>
-
-                {/* Project Card */}
-                <EstimateProjectCard estimate={estimate} onClick={() => navigate(routes.ESTIMATE_OPTION)} />
-
-                {/* Add option button */}
-                <Button
-                  variant="outlined"
-                  fullWidth
-                  startIcon={<AddIcon />}
-                  sx={(theme) => ({
-                    mt: 2,
-                    py: 1.5,
-                    borderRadius: 3,
-                    textTransform: 'none',
-                    fontSize: '16px',
-                    fontWeight: 600,
-                    color: 'primary.main',
-                    bgcolor: 'background.paper',
-                    borderColor: `${theme.palette.primary.main}30`,
-                    '&:hover': {
-                      bgcolor: `${theme.palette.primary.main}08`,
-                      borderColor: 'primary.main',
-                    },
-                  })}
-                >
-                  Add option
-                </Button>
-              </>
+              <EstimateOptionsTab
+                options={estimate.options}
+                onAddOption={handleAddOption}
+                onOptionClick={handleOptionClick}
+                onDeleteOption={handleDeleteOption}
+              />
             )}
 
             {/* Tab 2: Notes */}
