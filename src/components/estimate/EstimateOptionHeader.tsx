@@ -1,9 +1,10 @@
 import React from 'react';
-import { Box, Button, IconButton, Chip } from '@mui/material';
+import { Box, Button, IconButton } from '@mui/material';
 import {
   ChevronLeft as ChevronLeftIcon,
   MoreVert as MoreVertIcon,
 } from '@mui/icons-material';
+import StatusChip from '../common/StatusChip';
 
 interface EstimateOptionHeaderProps {
   onBack: () => void;
@@ -42,21 +43,9 @@ export default function EstimateOptionHeader({
         Estimate option
       </Button>
 
-      {/* Right side - In Progress chip + menu */}
+      {/* Right side - Awaiting approval chip + menu */}
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-        <Chip
-          label="In Progress"
-          size="small"
-          sx={{
-            bgcolor: 'action.hover',
-            fontFamily: 'Manrope',
-            fontSize: '12px',
-            fontWeight: 500,
-            borderRadius: '12px',
-            height: '26px',
-            color: 'text.secondary',
-          }}
-        />
+        <StatusChip label="Awaiting approval" />
         <IconButton aria-label="Open menu" size="small" sx={{ p: 0.5 }}>
           <MoreVertIcon sx={{ fontSize: 24 }} />
         </IconButton>

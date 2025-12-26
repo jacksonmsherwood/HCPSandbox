@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Box, Card, Typography, Chip } from '@mui/material';
+import { Box, Card, Typography } from '@mui/material';
 import { Send as SendIcon, Article as ArticleIcon, ContentCopy as CopyIcon } from '@mui/icons-material';
 import { useEstimate } from '../context/EstimateContext';
 import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
 import HcpPillButton from '../components/common/HcpPillButton';
 import HcpTabs from '../components/common/HcpTabs';
+import StatusChip from '../components/common/StatusChip';
 import EstimateDashboardHero from '../components/estimate/EstimateDashboardHero';
 import EstimateDashboardBottomBar from '../components/estimate/EstimateDashboardBottomBar';
 import EstimateOverviewTab from '../components/estimate/EstimateOverviewTab';
@@ -69,19 +70,7 @@ export default function EstimateDashboard() {
               <Typography sx={{ fontFamily: 'Manrope', fontSize: '14px', lineHeight: '20px', color: 'text.secondary' }}>
                 Estimate #{estimate.id}
               </Typography>
-              <Chip
-                label="Awaiting approval"
-                sx={(theme) => ({
-                  bgcolor: `${theme.palette.primary.main}14`,
-                  border: 'none',
-                  fontFamily: 'Manrope',
-                  fontSize: '12px',
-                  fontWeight: 600,
-                  borderRadius: '12px',
-                  color: 'primary.main',
-                  height: '28px',
-                })}
-              />
+              <StatusChip label="Awaiting approval" />
             </Box>
 
             {/* Title */}

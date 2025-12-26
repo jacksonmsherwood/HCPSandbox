@@ -3,6 +3,7 @@ import { Box, Card, Typography, Chip, IconButton } from '@mui/material';
 import { Delete as DeleteIcon } from '@mui/icons-material';
 import type { EstimateOptionModel } from '../../types';
 import { deriveOptionTitle, deriveOptionDescription } from '../../utils/optionTitle';
+import StatusChip from '../common/StatusChip';
 
 interface EstimateProjectCardProps {
   option: EstimateOptionModel;
@@ -46,18 +47,7 @@ export default function EstimateProjectCard({
       <Box sx={{ p: 2 }}>
         {/* Header row with status chip and delete button */}
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 1.5 }}>
-          <Chip
-            label={statusLabel}
-            sx={(theme) => ({
-              bgcolor: `${theme.palette.primary.main}14`,
-              fontFamily: 'Manrope',
-              fontSize: '12px',
-              fontWeight: 600,
-              borderRadius: '12px',
-              color: 'primary.main',
-              height: '28px',
-            })}
-          />
+          <StatusChip label={statusLabel} />
           {onDelete && (
             <IconButton
               size="small"
