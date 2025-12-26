@@ -23,13 +23,11 @@ export default function EstimateProjectCard({
   return (
     <Card
       sx={{
-        boxShadow: 'none',
-        border: '1px solid',
-        borderColor: 'divider',
-        borderRadius: 2,
+        boxShadow: 1,
+        borderRadius: 3,
         cursor: 'pointer',
         '&:hover': {
-          boxShadow: 1,
+          boxShadow: 2,
         },
       }}
       onClick={onClick}
@@ -37,24 +35,24 @@ export default function EstimateProjectCard({
       <Box sx={{ p: 2 }}>
         {/* Status Chip */}
         <Chip
-          label="Open"
-          sx={{
-            bgcolor: 'background.default',
+          label="Awaiting approval"
+          sx={(theme) => ({
+            bgcolor: `${theme.palette.primary.main}14`,
             fontFamily: 'Manrope',
             fontSize: '12px',
             fontWeight: 600,
             borderRadius: '12px',
-            color: 'text.secondary',
-            height: '24px',
-            mb: 1,
-          }}
+            color: 'primary.main',
+            height: '28px',
+            mb: 1.5,
+          })}
         />
 
         {/* Project Title */}
         <Typography
           sx={{
             fontFamily: 'Manrope',
-            fontSize: '16px',
+            fontSize: '18px',
             fontWeight: 600,
             color: 'text.primary',
             mb: 2,
@@ -64,16 +62,16 @@ export default function EstimateProjectCard({
         </Typography>
 
         {/* Content Row with Square Image */}
-        <Box sx={{ display: 'flex', gap: 1.5, mb: 2 }}>
+        <Box sx={{ display: 'flex', gap: 2, mb: 2.5 }}>
           {/* Square Thumbnail */}
           <Box
             component="img"
             src="/images/paintbrush-icon.png"
             alt="Paint supplies"
             sx={{
-              width: 60,
-              height: 60,
-              borderRadius: 1,
+              width: 64,
+              height: 64,
+              borderRadius: 2,
               objectFit: 'cover',
               flexShrink: 0,
             }}
@@ -83,8 +81,8 @@ export default function EstimateProjectCard({
           <Typography
             sx={{
               fontFamily: 'Manrope',
-              fontSize: '14px',
-              lineHeight: '20px',
+              fontSize: '15px',
+              lineHeight: '22px',
               color: 'text.secondary',
               flex: 1,
             }}

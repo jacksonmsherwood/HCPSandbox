@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Box, Card, Typography, Tabs, Tab, Chip } from '@mui/material';
-import { Send as SendIcon, Article as ArticleIcon, ContentCopy as CopyIcon } from '@mui/icons-material';
+import { Box, Card, Typography, Chip, Button } from '@mui/material';
+import { Send as SendIcon, Article as ArticleIcon, ContentCopy as CopyIcon, Add as AddIcon } from '@mui/icons-material';
 import { useEstimate } from '../context/EstimateContext';
 import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
 import HcpPillButton from '../components/common/HcpPillButton';
+import HcpTabs from '../components/common/HcpTabs';
 import EstimateDashboardHero from '../components/estimate/EstimateDashboardHero';
 import EstimateProjectCard from '../components/estimate/EstimateProjectCard';
 import EstimateDashboardBottomBar from '../components/estimate/EstimateDashboardBottomBar';
+import EstimateOverviewTab from '../components/estimate/EstimateOverviewTab';
 
 export default function EstimateDashboard() {
   const navigate = useNavigate();
@@ -16,10 +18,10 @@ export default function EstimateDashboard() {
   const [currentTab, setCurrentTab] = useState(0);
 
   return (
-    <Box sx={{ pb: 10, bgcolor: 'background.default', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <Box sx={{ height: '100vh', display: 'flex', flexDirection: 'column', bgcolor: 'background.default' }}>
       <EstimateDashboardHero onBack={() => navigate(routes.ESTIMATES)} />
 
-      {/* Main White Card - Full-bleed, overlaps Hero */}
+      {/* Main Card - flex: 1 to fill remaining space */}
       <Card
         sx={{
           mt: { xs: -6, sm: -5 },
@@ -28,32 +30,31 @@ export default function EstimateDashboard() {
           overflow: 'hidden',
           position: 'relative',
           zIndex: 2,
-          p: 0,
-          bgcolor: 'background.default',
-          flexGrow: 1,
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
         }}
       >
-        <Box sx={{ maxWidth: 'sm', mx: 'auto' }}>
-          {/* Header section - white background */}
-          <Box sx={{ px: 3, pt: 2.5, pb: 0, bgcolor: 'background.paper' }}>
+        {/* Sticky Top Strip - does NOT scroll */}
+        <Box sx={{ bgcolor: 'background.paper', flexShrink: 0 }}>
+          <Box sx={{ maxWidth: 'sm', mx: 'auto', px: 3, pt: 2.5 }}>
             {/* Estimate # + Status Chip Row */}
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
               <Typography sx={{ fontFamily: 'Manrope', fontSize: '14px', lineHeight: '20px', color: 'text.secondary' }}>
                 Estimate #{estimate.id}
               </Typography>
               <Chip
-                label="In Progress"
-                sx={{
-                  bgcolor: 'background.default',
-                  border: '1px solid',
-                  borderColor: 'divider',
+                label="Awaiting approval"
+                sx={(theme) => ({
+                  bgcolor: `${theme.palette.primary.main}14`,
+                  border: 'none',
                   fontFamily: 'Manrope',
                   fontSize: '12px',
-                  fontWeight: 500,
+                  fontWeight: 600,
                   borderRadius: '12px',
-                  color: 'text.secondary',
+                  color: 'primary.main',
                   height: '28px',
-                }}
+                })}
               />
             </Box>
 
@@ -79,52 +80,90 @@ export default function EstimateDashboard() {
               <HcpPillButton startIcon={<SendIcon />}>Send</HcpPillButton>
               <HcpPillButton startIcon={<CopyIcon />}>Copy to Job</HcpPillButton>
             </Box>
-          </Box>
 
-          {/* Content section - gray background */}
-          <Box sx={{ px: 3, pt: 0, pb: 3, bgcolor: 'background.default', flexGrow: 1 }}>
             {/* Tabs */}
-            <Tabs
+            <HcpTabs
+              tabs={['Overview', 'Options', 'Notes', 'Attachments']}
               value={currentTab}
-              onChange={(_, newValue) => setCurrentTab(newValue)}
-              variant="fullWidth"
-              sx={{
-                mb: 3,
-                minHeight: '44px',
-                borderBottom: '1px solid',
-                borderColor: 'divider',
-                '& .MuiTab-root': {
-                  minHeight: '44px',
-                  textTransform: 'none',
-                  fontFamily: 'Manrope',
-                  fontSize: '15px',
-                  fontWeight: 500,
-                  color: 'text.secondary',
-                  minWidth: 0,
-                  flex: 1,
-                },
-                '& .Mui-selected': { color: 'primary.main', fontWeight: 600 },
-                '& .MuiTabs-indicator': { backgroundColor: 'primary.main', height: 3, borderRadius: '3px 3px 0 0' },
-              }}
-            >
-              <Tab label="Overview" />
-              <Tab label="Options" />
-              <Tab label="Notes" />
-              <Tab label="Attachments" />
-            </Tabs>
+              onChange={setCurrentTab}
+              ariaLabel="Dashboard tabs"
+            />
+          </Box>
+        </Box>
 
-            {/* Sherwin-Williams Banner */}
-            <Box sx={{ width: '100vw', ml: 'calc(50% - 50vw)', px: 3, mb: 2.5 }}>
-              <Box
-                component="img"
-                src="/images/sherwin-williams.svg"
-                alt="Sherwin-Williams"
-                sx={{ width: '100%', height: { xs: 64, sm: 72 }, borderRadius: '16px', objectFit: 'contain', display: 'block' }}
-              />
-            </Box>
+        {/* Tab Content - THIS scrolls */}
+        <Box sx={{ flex: 1, overflowY: 'auto', bgcolor: 'background.default' }}>
+          <Box sx={{ maxWidth: 'sm', mx: 'auto', px: 3, pt: 3, pb: 12 }}>
+            {/* Tab 0: Overview */}
+            {currentTab === 0 && <EstimateOverviewTab />}
 
-            {/* Project Card */}
-            <EstimateProjectCard estimate={estimate} onClick={() => navigate(routes.ESTIMATE_OPTION)} />
+            {/* Tab 1: Options */}
+            {currentTab === 1 && (
+              <>
+                {/* Sherwin-Williams Banner */}
+                <Box
+                  sx={{
+                    bgcolor: 'primary.main',
+                    borderRadius: 3,
+                    mb: 2,
+                    py: 1.25,
+                  }}
+                >
+                  <Box
+                    component="img"
+                    src="/images/sherwin-williams.svg"
+                    alt="Sherwin-Williams"
+                    sx={{
+                      width: '100%',
+                      height: { xs: 64, sm: 72 },
+                      objectFit: 'contain',
+                      display: 'block',
+                    }}
+                  />
+                </Box>
+
+                {/* Project Card */}
+                <EstimateProjectCard estimate={estimate} onClick={() => navigate(routes.ESTIMATE_OPTION)} />
+
+                {/* Add option button */}
+                <Button
+                  variant="outlined"
+                  fullWidth
+                  startIcon={<AddIcon />}
+                  sx={(theme) => ({
+                    mt: 2,
+                    py: 1.5,
+                    borderRadius: 3,
+                    textTransform: 'none',
+                    fontSize: '16px',
+                    fontWeight: 600,
+                    color: 'primary.main',
+                    bgcolor: 'background.paper',
+                    borderColor: `${theme.palette.primary.main}30`,
+                    '&:hover': {
+                      bgcolor: `${theme.palette.primary.main}08`,
+                      borderColor: 'primary.main',
+                    },
+                  })}
+                >
+                  Add option
+                </Button>
+              </>
+            )}
+
+            {/* Tab 2: Notes */}
+            {currentTab === 2 && (
+              <Card sx={{ borderRadius: 3, boxShadow: 1, p: 4, textAlign: 'center' }}>
+                <Typography color="text.secondary">Notes coming soon</Typography>
+              </Card>
+            )}
+
+            {/* Tab 3: Attachments */}
+            {currentTab === 3 && (
+              <Card sx={{ borderRadius: 3, boxShadow: 1, p: 4, textAlign: 'center' }}>
+                <Typography color="text.secondary">No attachments</Typography>
+              </Card>
+            )}
           </Box>
         </Box>
       </Card>

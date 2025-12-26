@@ -4,7 +4,7 @@ import { BottomNavigation, BottomNavigationAction, Paper } from '@mui/material';
 import HomeIcon from '@mui/icons-material/Home';
 import ListIcon from '@mui/icons-material/List';
 import ReceiptIcon from '@mui/icons-material/Receipt';
-import { ROUTES } from '../../constants';
+import { useVersionedRoutes } from '../../hooks/useVersionedRoutes';
 
 /**
  * Mobile-friendly bottom navigation component
@@ -13,6 +13,7 @@ import { ROUTES } from '../../constants';
 const BottomNav = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { routes } = useVersionedRoutes();
   const [value, setValue] = useState(location.pathname);
 
   useEffect(() => {
@@ -38,9 +39,9 @@ const BottomNav = () => {
       elevation={3}
     >
       <BottomNavigation value={value} onChange={handleChange} showLabels>
-        <BottomNavigationAction label="Overview" value={ROUTES.ESTIMATES} icon={<HomeIcon />} />
-        <BottomNavigationAction label="Options" value={ROUTES.ESTIMATE_OPTION} icon={<ListIcon />} />
-        <BottomNavigationAction label="Summary" value={ROUTES.FINAL_SUMMARY} icon={<ReceiptIcon />} />
+        <BottomNavigationAction label="Overview" value={routes.ESTIMATES} icon={<HomeIcon />} />
+        <BottomNavigationAction label="Options" value={routes.ESTIMATE_OPTION} icon={<ListIcon />} />
+        <BottomNavigationAction label="Summary" value={routes.FINAL_SUMMARY} icon={<ReceiptIcon />} />
       </BottomNavigation>
     </Paper>
   );

@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Container, Box, Typography, Button, Tabs, Tab } from '@mui/material';
+import { Container, Box, Typography, Button } from '@mui/material';
 import { useEstimate } from '../context/EstimateContext';
 import { DEFAULT_ESTIMATE_ID } from '../constants';
 import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
+import HcpTabs from '../components/common/HcpTabs';
 import SectionContainer from '../components/estimate/SectionContainer';
-import LineItemCard from '../components/estimate/LineItemCard';
+import ServicesSection from '../components/estimate/ServicesSection';
 import ServiceModal from '../components/estimate/ServiceModal';
 import TemplateSelectionDrawer from '../components/estimate/TemplateSelectionDrawer';
 import RoomSelectionDrawer from '../components/estimate/RoomSelectionDrawer';
@@ -26,6 +27,7 @@ export default function EstimateOption(): React.ReactElement {
   const { routes } = useVersionedRoutes();
   const { estimate, removeLineItem } = useEstimate();
   const [currentTab, setCurrentTab] = useState(0);
+  const [servicesExpanded, setServicesExpanded] = useState(true);
   const [showServiceModal, setShowServiceModal] = useState(false);
   const [showTemplateDrawer, setShowTemplateDrawer] = useState(false);
   const [showRoomDrawer, setShowRoomDrawer] = useState(false);
@@ -48,28 +50,15 @@ export default function EstimateOption(): React.ReactElement {
     }
   }, [location.state]);
 
-  const servicesTotal = estimate.lineItems.reduce((sum, item) => sum + item.total, 0);
-  const materialsTotal = 0;
-  const grandTotal = servicesTotal + materialsTotal;
+  // Use context grandTotal as source of truth (calculated in EstimateContext)
+  const servicesTotal = estimate.grandTotal;
+  const materialsTotal = 0; // TODO: Materials section not yet implemented
+  const grandTotal = estimate.grandTotal;
 
-  const handleBack = (): void => {
-    navigate(routes.ESTIMATE(DEFAULT_ESTIMATE_ID));
-  };
-
-  const handleFromTemplate = (): void => {
-    setShowServiceModal(false);
-    setShowTemplateDrawer(true);
-  };
-
-  const handleInteriorPaintingSelect = (): void => {
-    setShowTemplateDrawer(false);
-    setShowRoomDrawer(true);
-  };
-
-  const handleRoomDrawerBack = (): void => {
-    setShowRoomDrawer(false);
-    setShowTemplateDrawer(true);
-  };
+  const handleBack = (): void => { navigate(routes.ESTIMATE(DEFAULT_ESTIMATE_ID)); };
+  const handleFromTemplate = (): void => { setShowServiceModal(false); setShowTemplateDrawer(true); };
+  const handleInteriorPaintingSelect = (): void => { setShowTemplateDrawer(false); setShowRoomDrawer(true); };
+  const handleRoomDrawerBack = (): void => { setShowRoomDrawer(false); setShowTemplateDrawer(true); };
 
   // Navigate to room config with flow marker for proper back navigation
   const handleAddRooms = (rooms: Room[]): void => {
@@ -86,95 +75,91 @@ export default function EstimateOption(): React.ReactElement {
   };
 
   return (
-    <Box sx={{ height: '100vh', overflowY: 'auto', overflowX: 'hidden' }}>
-      <Container maxWidth="sm" sx={{ py: 0, pb: 10 }}>
-        <EstimateOptionHeader onBack={handleBack} />
-
-        <Typography
-          variant="h5"
-          sx={{ fontFamily: 'Manrope', fontWeight: 700, fontSize: '24px', lineHeight: 1.2, mb: 2, mt: 1.5, px: 0.5, color: 'text.primary' }}
-        >
-          Painting Project - All Rooms
-        </Typography>
-
-        <Button
-          variant="contained"
-          onClick={handleBack}
-          sx={{ mb: 2, borderRadius: 20, py: 1, px: 4, textTransform: 'none', fontSize: '15px', fontWeight: 600, bgcolor: 'primary.main', boxShadow: 'none', '&:hover': { bgcolor: 'primary.dark', boxShadow: 'none' } }}
-        >
-          Approve
-        </Button>
-
-        <Tabs
-          value={currentTab}
-          onChange={(_, newValue) => setCurrentTab(newValue)}
-          variant="fullWidth"
-          sx={{
-            mb: 2,
-            minHeight: '40px',
-            '& .MuiTab-root': {
-              minHeight: '40px',
-              textTransform: 'none',
-              fontSize: '14px',
-              fontWeight: 500,
-              color: 'text.secondary',
-            },
-            '& .Mui-selected': {
-              color: 'primary.main',
-            },
-            '& .MuiTabs-indicator': {
-              bgcolor: 'primary.main',
-              height: 2,
-            },
-          }}
-        >
-          <Tab label="Line items" />
-          <Tab label="Attachments" />
-          <Tab label="Details" />
-        </Tabs>
-
-        <SectionContainer
-          title="Services"
-          amount={servicesTotal}
-          onAdd={() => setShowServiceModal(true)}
-        />
-
-        {estimate.lineItems.map((lineItem) => (
-          <LineItemCard
-            key={lineItem.id}
-            lineItem={lineItem}
-            onDelete={() => removeLineItem(lineItem.id)}
+    <Box sx={{ height: '100vh', overflowY: 'auto', overflowX: 'hidden', bgcolor: 'background.default' }}>
+      {/* Top Shell - White background */}
+      <Box sx={{ bgcolor: 'background.paper' }}>
+        <Container maxWidth="sm" sx={{ py: 0 }}>
+          <EstimateOptionHeader onBack={handleBack} />
+          <Typography
+            variant="h5"
+            sx={{ fontFamily: 'Manrope', fontWeight: 700, fontSize: '24px', lineHeight: 1.2, mb: 2, mt: 1.5, px: 0.5 }}
+          >
+            Painting Project - All Rooms
+          </Typography>
+          <Button
+            variant="contained"
+            onClick={handleBack}
+            sx={{ mb: 2, borderRadius: 20, py: 1, px: 4, textTransform: 'none', fontSize: '15px', fontWeight: 600, boxShadow: 'none', '&:hover': { boxShadow: 'none' } }}
+          >
+            Approve
+          </Button>
+          <HcpTabs
+            tabs={['Line items', 'Attachments', 'Details']}
+            value={currentTab}
+            onChange={setCurrentTab}
+            ariaLabel="Estimate option tabs"
           />
-        ))}
+        </Container>
+      </Box>
 
-        <SectionContainer title="Materials" amount={materialsTotal} onAdd={() => {}} />
-        <SectionContainer addButtonText="Add discount" onAdd={() => {}} showAddButtonOnly />
-        <SectionContainer title="Tax rate" amount={0} />
-        <SectionContainer addButtonText="Add deposit" onAdd={() => {}} showAddButtonOnly />
+      {/* Content Shell - Gray background */}
+      <Container maxWidth="sm" sx={{ py: 2, pb: 12 }}>
+        {/* Tab 0: Line Items Content */}
+        {currentTab === 0 && (
+          <>
+            <ServicesSection
+              lineItems={estimate.lineItems}
+              servicesTotal={servicesTotal}
+              expanded={servicesExpanded}
+              onToggleExpanded={() => setServicesExpanded(!servicesExpanded)}
+              onAddService={() => setShowServiceModal(true)}
+              onDeleteLineItem={removeLineItem}
+            />
 
-        <EstimateBottomBar total={grandTotal} />
+            <SectionContainer title="Materials" amount={materialsTotal} onAdd={() => {}} />
+            <SectionContainer addButtonText="Add discount" onAdd={() => {}} showAddButtonOnly />
+            <SectionContainer title="Tax rate" amount={0} />
+            <SectionContainer addButtonText="Add deposit" onAdd={() => {}} showAddButtonOnly />
+          </>
+        )}
 
-        <ServiceModal
-          open={showServiceModal}
-          onClose={() => setShowServiceModal(false)}
-          onFromTemplate={handleFromTemplate}
-          onAddLineItems={() => setShowServiceModal(false)}
-          onStartWithVoice={() => setShowServiceModal(false)}
-        />
+        {/* Tab 1: Attachments Placeholder */}
+        {currentTab === 1 && (
+          <Box sx={{ py: 6, textAlign: 'center' }}>
+            <Typography color="text.secondary">No attachments</Typography>
+          </Box>
+        )}
 
-        <TemplateSelectionDrawer
-          open={showTemplateDrawer}
-          onClose={() => setShowTemplateDrawer(false)}
-          onInteriorPaintingSelect={handleInteriorPaintingSelect}
-        />
-
-        <RoomSelectionDrawer
-          open={showRoomDrawer}
-          onClose={handleRoomDrawerBack}
-          onAddRooms={handleAddRooms}
-          initialSelectedRooms={initialSelectedRooms}
-        />
+        {/* Tab 2: Details Placeholder */}
+        {currentTab === 2 && (
+          <Box sx={{ py: 6, textAlign: 'center' }}>
+            <Typography color="text.secondary">Details coming soon</Typography>
+          </Box>
+        )}
       </Container>
+
+      <EstimateBottomBar total={grandTotal} />
+
+      <ServiceModal
+        open={showServiceModal}
+        onClose={() => setShowServiceModal(false)}
+        onFromTemplate={handleFromTemplate}
+        onAddLineItems={() => setShowServiceModal(false)}
+        onStartWithVoice={() => setShowServiceModal(false)}
+      />
+
+      <TemplateSelectionDrawer
+        open={showTemplateDrawer}
+        onClose={() => setShowTemplateDrawer(false)}
+        onInteriorPaintingSelect={handleInteriorPaintingSelect}
+      />
+
+      <RoomSelectionDrawer
+        open={showRoomDrawer}
+        onClose={handleRoomDrawerBack}
+        onAddRooms={handleAddRooms}
+        initialSelectedRooms={initialSelectedRooms}
+      />
     </Box>
   );
 }

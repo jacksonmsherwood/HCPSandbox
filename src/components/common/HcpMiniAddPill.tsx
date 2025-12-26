@@ -2,7 +2,7 @@ import { Button, useTheme } from '@mui/material';
 import { Add as AddIcon } from '@mui/icons-material';
 
 interface HcpMiniAddPillProps {
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent) => void;
   children?: React.ReactNode;
 }
 

@@ -9,7 +9,8 @@ export default function EstimatePresentation() {
   const navigate = useNavigate();
   const { routes } = useVersionedRoutes();
   const { estimate } = useEstimate();
-  const grandTotal = estimate.lineItems.reduce((sum, item) => sum + item.total, 0);
+  // Use context grandTotal as source of truth
+  const grandTotal = estimate.grandTotal;
 
   return (
     <Box sx={(theme) => ({ minHeight: '100vh', background: `linear-gradient(135deg, ${theme.palette.gradient.start} 0%, ${theme.palette.gradient.end} 100%)`, display: 'flex', flexDirection: 'column' })}>
