@@ -103,7 +103,7 @@ export default function EstimateDashboard() {
                 {/* Sherwin-Williams Banner */}
                 <Box
                   sx={{
-                    bgcolor: 'primary.main',
+                    bgcolor: '#0069af',
                     borderRadius: 3,
                     mb: 2,
                     py: 1.25,
