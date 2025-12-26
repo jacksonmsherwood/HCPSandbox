@@ -27,7 +27,7 @@ export default function EstimateOption(): React.ReactElement {
   const { routes } = useVersionedRoutes();
   const { estimate, removeLineItem } = useEstimate();
   const [currentTab, setCurrentTab] = useState(0);
-  const [servicesExpanded, setServicesExpanded] = useState(true);
+  const [servicesExpanded, setServicesExpanded] = useState(false);
   const [showServiceModal, setShowServiceModal] = useState(false);
   const [showTemplateDrawer, setShowTemplateDrawer] = useState(false);
   const [showRoomDrawer, setShowRoomDrawer] = useState(false);
@@ -49,6 +49,13 @@ export default function EstimateOption(): React.ReactElement {
       window.history.replaceState({}, document.title);
     }
   }, [location.state]);
+
+  // Auto-expand services when line items exist
+  useEffect(() => {
+    if (estimate.lineItems.length > 0) {
+      setServicesExpanded(true);
+    }
+  }, [estimate.lineItems.length]);
 
   // Use context grandTotal as source of truth (calculated in EstimateContext)
   const servicesTotal = estimate.grandTotal;

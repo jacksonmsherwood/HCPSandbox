@@ -1,4 +1,4 @@
-import { Box, Typography, IconButton, Collapse, Divider } from '@mui/material';
+import { Box, Typography, Collapse, Divider } from '@mui/material';
 import { ChevronRight as ChevronRightIcon } from '@mui/icons-material';
 import HcpMiniAddPill from '../common/HcpMiniAddPill';
 import LineItemCard from './LineItemCard';
@@ -31,14 +31,15 @@ export default function ServicesSection({
       })}
     >
       {/* Services Header Row */}
-      <Box sx={{ display: 'flex', alignItems: 'center', p: 2 }}>
-        <IconButton
-          size="small"
-          onClick={(e) => { e.stopPropagation(); onToggleExpanded(); }}
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', p: 2 }}>
+        <Box
+          sx={{ display: 'flex', alignItems: 'center', gap: 1.5, cursor: 'pointer' }}
+          onClick={onToggleExpanded}
+          role="button"
           aria-label={expanded ? 'Collapse services' : 'Expand services'}
           aria-expanded={expanded}
-          sx={{ p: 0, mr: 1.5 }}
         >
+          {/* Circle + Chevron Icon */}
           <Box
             sx={{
               width: 22,
@@ -49,6 +50,7 @@ export default function ServicesSection({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
+              flexShrink: 0,
             }}
           >
             <ChevronRightIcon
@@ -60,20 +62,27 @@ export default function ServicesSection({
               }}
             />
           </Box>
-        </IconButton>
-        <Typography sx={{ flex: 1, fontSize: '15px', fontFamily: 'Manrope' }}>
-          Services
-          <Box component="span" sx={{ color: 'text.secondary' }}> · </Box>
-          <Box component="span" sx={{ fontWeight: 700 }}>${servicesTotal.toFixed(2)}</Box>
-        </Typography>
+
+          {/* Title + Amount */}
+          <Typography
+            variant="body1"
+            sx={{ fontSize: '15px', fontFamily: 'Manrope', color: 'text.primary' }}
+          >
+            Services
+            <Box component="span" sx={{ color: 'text.secondary' }}> • </Box>
+            <Box component="span" sx={{ fontWeight: 700 }}>${servicesTotal.toFixed(2)}</Box>
+          </Typography>
+        </Box>
         <HcpMiniAddPill onClick={(e: React.MouseEvent) => { e.stopPropagation(); onAddService(); }} />
       </Box>
 
       {/* Collapsible LineItemCards - embedded inside container */}
       <Collapse in={expanded} unmountOnExit>
-        <Box sx={{ px: 2 }}>
-          <Divider />
-        </Box>
+        {lineItems.length > 0 && (
+          <Box sx={{ px: 2 }}>
+            <Divider />
+          </Box>
+        )}
         <Box sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
           {lineItems.map((lineItem, index) => (
             <LineItemCard
