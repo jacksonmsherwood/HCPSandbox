@@ -1,9 +1,11 @@
+const DEFAULT_ROOM_IMAGE = '/images/paintbrush-icon.png';
+
 /**
  * Maps room names to image paths using substring matching
  * Priority order: kitchen > dining > living > bedroom
- * Returns null for unknown rooms (fallback to gradient)
+ * Returns default image for unknown rooms
  */
-export function getRoomImage(roomName: string): string | null {
+export function getRoomImage(roomName: string): string {
   const normalized = roomName.toLowerCase().trim();
 
   // Priority order - first match wins
@@ -12,5 +14,13 @@ export function getRoomImage(roomName: string): string | null {
   if (normalized.includes('living')) return '/images/Living-Room.jpg';
   if (normalized.includes('bedroom')) return '/images/Bedroom.jpg';
 
-  return null;
+  return DEFAULT_ROOM_IMAGE;
+}
+
+/**
+ * Get the first room's image from a list of room names
+ */
+export function getFirstRoomImage(roomNames: string[]): string {
+  if (roomNames.length === 0) return DEFAULT_ROOM_IMAGE;
+  return getRoomImage(roomNames[0]);
 }

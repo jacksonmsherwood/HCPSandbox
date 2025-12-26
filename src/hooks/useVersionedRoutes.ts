@@ -7,6 +7,10 @@ interface DashboardRouteOptions {
   tab?: 'options';
 }
 
+interface PresentationRouteOptions {
+  optionId?: string;
+}
+
 /**
  * Hook to get version-aware routes based on current URL path
  *
@@ -47,7 +51,22 @@ export function useVersionedRoutes() {
     return basePath;
   };
 
-  return { routes, version, buildEstimateOptionRoute, buildEstimateDashboardRoute };
+  /**
+   * Build version-aware EstimatePresentation route with estimateId and optional optionId
+   */
+  const buildEstimatePresentationRoute = (
+    estimateId: string,
+    opts?: PresentationRouteOptions
+  ): string => {
+    const params = new URLSearchParams();
+    params.set('estimateId', estimateId);
+    if (opts?.optionId) {
+      params.set('optionId', opts.optionId);
+    }
+    return `${routes.ESTIMATE_PRESENTATION}?${params.toString()}`;
+  };
+
+  return { routes, version, buildEstimateOptionRoute, buildEstimateDashboardRoute, buildEstimatePresentationRoute };
 }
 
 /**

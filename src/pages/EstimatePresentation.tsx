@@ -1,67 +1,194 @@
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Box, Typography, Button, IconButton, Card, CardContent } from '@mui/material';
+import { alpha } from '@mui/material/styles';
 import { ArrowBack as ArrowBackIcon, MoreVert as MoreVertIcon } from '@mui/icons-material';
 import { useEstimate } from '../context/EstimateContext';
-import { DEFAULT_ESTIMATE_ID } from '../constants';
 import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
+import { useCarouselActiveIndex } from '../hooks/useCarouselActiveIndex';
+import PresentationOptionCard from '../components/estimate/PresentationOptionCard';
+import { getOptionTotal } from '../utils/optionTotals';
+
+const CARD_GUTTER_PX = 64;
 
 export default function EstimatePresentation() {
   const navigate = useNavigate();
-  const { routes } = useVersionedRoutes();
+  const [searchParams] = useSearchParams();
+  const { buildEstimateDashboardRoute } = useVersionedRoutes();
   const { estimate } = useEstimate();
-  // Use context grandTotal as source of truth
-  const grandTotal = estimate.grandTotal;
+
+  const urlOptionId = searchParams.get('optionId');
+
+  const options = estimate.options;
+  const optionIds = options.map((o) => o.id);
+
+  // Determine initial index from URL optionId or activeOptionId
+  const getInitialIndex = (): number => {
+    if (urlOptionId) {
+      const idx = optionIds.indexOf(urlOptionId);
+      if (idx !== -1) return idx;
+    }
+    if (estimate.activeOptionId) {
+      const idx = optionIds.indexOf(estimate.activeOptionId);
+      if (idx !== -1) return idx;
+    }
+    return 0;
+  };
+
+  const { activeIndex, scrollContainerRef, itemRef } = useCarouselActiveIndex(
+    optionIds,
+    getInitialIndex()
+  );
+
+  const activeOption = options[activeIndex];
+  const activeTotal = activeOption ? getOptionTotal(activeOption.lineItems) : 0;
+
+  const handleBack = () => {
+    navigate(buildEstimateDashboardRoute(estimate.id, { tab: 'options' }));
+  };
+
+  const circularButtonSx = {
+    borderRadius: '50%',
+    bgcolor: (theme: any) => alpha(theme.palette.common.white, 0.18),
+    color: 'background.paper',
+    '&:hover': {
+      bgcolor: (theme: any) => alpha(theme.palette.common.white, 0.28),
+    },
+  };
 
   return (
-    <Box sx={(theme) => ({ minHeight: '100vh', background: `linear-gradient(135deg, ${theme.palette.gradient.start} 0%, ${theme.palette.gradient.end} 100%)`, display: 'flex', flexDirection: 'column' })}>
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', pt: 2, pb: 2, px: 2 }}>
-        <IconButton aria-label="Go back" onClick={() => navigate(routes.ESTIMATE(DEFAULT_ESTIMATE_ID))} sx={{ color: 'white' }}>
+    <Box
+      sx={(theme) => ({
+        minHeight: '100vh',
+        background: `linear-gradient(180deg, ${theme.palette.primary.main} 0%, ${theme.palette.gradient.start} 40%, ${theme.palette.gradient.end} 100%)`,
+        display: 'flex',
+        flexDirection: 'column',
+        pb: 12,
+      })}
+    >
+      {/* Header */}
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          pt: 2,
+          pb: 2,
+          px: 2,
+        }}
+      >
+        <IconButton aria-label="Go back" onClick={handleBack} sx={circularButtonSx}>
           <ArrowBackIcon />
         </IconButton>
-        <Typography variant="h6" sx={{ color: 'white', fontSize: '18px', fontWeight: 500 }}>Estimate presentation</Typography>
-        <IconButton aria-label="Open menu" sx={{ color: 'white' }}><MoreVertIcon /></IconButton>
+        <Typography
+          variant="h6"
+          sx={{ color: 'background.paper', fontSize: '18px', fontWeight: 500 }}
+        >
+          Estimate presentation
+        </Typography>
+        <IconButton aria-label="Open menu" sx={circularButtonSx}>
+          <MoreVertIcon />
+        </IconButton>
       </Box>
 
-      <Box sx={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', px: 2, pb: 12 }}>
-        <Card sx={{ width: '100%', maxWidth: 400, borderRadius: 4, boxShadow: 6 }}>
-          <CardContent sx={{ p: 3 }}>
-            <Typography variant="h6" sx={{ fontSize: '18px', fontWeight: 600, mb: 2 }}>{estimate.projectName}</Typography>
-            <Box sx={{ width: '100%', height: 180, borderRadius: 2, mb: 3, backgroundImage: 'url(https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=400)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
-
-            <Box component="ul" sx={{ pl: 2.5, mb: 3, '& li': { mb: 1.5, fontSize: '14px', lineHeight: 1.6 } }}>
-              {estimate.lineItems.map((item) => (
-                <li key={item.id}>
-                  <Typography component="span" sx={{ fontWeight: 600, fontSize: '14px' }}>{item.roomName}</Typography>
-                  <Typography component="span" sx={{ fontSize: '14px', color: 'text.secondary' }}>
-                    {' - '}{item.components.map((c, i) => {
-                      const desc = c.type === 'walls' ? `Paint walls (${c.surfaceConfig?.coats} coats, ${c.surfaceConfig?.material})` : c.type === 'ceilings' ? `ceiling (${c.surfaceConfig?.coats} coats)` : `baseboards (${c.surfaceConfig?.coats} coats)`;
-                      return i === 0 ? desc : `, ${desc}`;
-                    }).join('')}.
-                  </Typography>
-                </li>
-              ))}
-            </Box>
-
-            <Box sx={{ borderTop: '1px solid', borderColor: 'divider', pt: 2 }}>
-              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <Typography variant="body1" sx={{ fontSize: '16px', color: 'text.secondary' }}>Total</Typography>
-                <Typography variant="h4" sx={{ fontSize: '28px', fontWeight: 700, color: 'text.primary' }}>${grandTotal.toFixed(2)}</Typography>
+      {/* Carousel or Empty State */}
+      <Box sx={{ flex: 1, display: 'flex', alignItems: 'center' }}>
+        {options.length === 0 ? (
+          <Box sx={{ width: '100%', px: 3 }}>
+            <Card sx={{ borderRadius: 4, boxShadow: 6 }}>
+              <CardContent sx={{ p: 3, textAlign: 'center' }}>
+                <Typography variant="h6" sx={{ mb: 2 }}>
+                  No options yet
+                </Typography>
+                <Button
+                  variant="contained"
+                  onClick={handleBack}
+                  sx={{
+                    borderRadius: 3,
+                    textTransform: 'none',
+                    fontWeight: 600,
+                  }}
+                >
+                  Add option
+                </Button>
+              </CardContent>
+            </Card>
+          </Box>
+        ) : (
+          <Box
+            ref={scrollContainerRef}
+            sx={{
+              display: 'flex',
+              overflowX: 'auto',
+              scrollSnapType: 'x mandatory',
+              WebkitOverflowScrolling: 'touch',
+              gap: 2,
+              px: 3,
+              width: '100%',
+              '&::-webkit-scrollbar': { display: 'none' },
+              scrollbarWidth: 'none',
+            }}
+          >
+            {options.map((option, idx) => (
+              <Box
+                key={option.id}
+                ref={itemRef(option.id)}
+                data-option-id={option.id}
+                sx={{
+                  scrollSnapAlign: 'center',
+                  flex: '0 0 auto',
+                  width: `calc(100% - ${CARD_GUTTER_PX}px)`,
+                  transform: activeIndex === idx ? 'scale(1)' : 'scale(0.96)',
+                  transition: 'transform 0.2s ease',
+                }}
+              >
+                <PresentationOptionCard option={option} isActive={activeIndex === idx} />
               </Box>
-            </Box>
-
-            <Button variant="contained" fullWidth onClick={() => navigate(routes.ESTIMATE_OPTION)} sx={{ mt: 3, py: 1.5, borderRadius: 3, textTransform: 'none', fontSize: '16px', fontWeight: 600, bgcolor: 'primary.light', color: 'primary.main', boxShadow: 'none', '&:hover': { bgcolor: 'primary.light', boxShadow: 'none' } }}>
-              View Option
-            </Button>
-          </CardContent>
-        </Card>
+            ))}
+          </Box>
+        )}
       </Box>
 
-      <Box sx={{ position: 'fixed', bottom: 0, left: 0, right: 0, bgcolor: 'background.paper', borderTop: '1px solid', borderColor: 'divider', p: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      {/* Bottom Bar */}
+      <Box
+        sx={{
+          position: 'fixed',
+          bottom: 0,
+          left: 0,
+          right: 0,
+          bgcolor: 'background.paper',
+          borderTop: '1px solid',
+          borderColor: 'divider',
+          p: 2,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+        }}
+      >
         <Box>
-          <Typography variant="caption" sx={{ fontSize: '12px', color: 'text.secondary', display: 'block' }}>1 option</Typography>
-          <Typography variant="h6" sx={{ fontSize: '20px', fontWeight: 700 }}>${grandTotal.toFixed(2)}</Typography>
+          <Typography
+            variant="caption"
+            sx={{ fontSize: '12px', color: 'text.secondary', display: 'block' }}
+          >
+            {options.length} option{options.length !== 1 ? 's' : ''}
+          </Typography>
+          <Typography variant="h6" sx={{ fontSize: '20px', fontWeight: 700 }}>
+            ${activeTotal.toFixed(2)}
+          </Typography>
         </Box>
-        <Button variant="contained" onClick={() => navigate(routes.ESTIMATE(DEFAULT_ESTIMATE_ID))} sx={{ px: 4, py: 1.5, borderRadius: 20, textTransform: 'none', fontSize: '16px', fontWeight: 600, bgcolor: 'primary.main', boxShadow: 'none', '&:hover': { bgcolor: 'primary.dark', boxShadow: 'none' } }}>
+        <Button
+          variant="contained"
+          sx={{
+            px: 4,
+            py: 1.5,
+            borderRadius: 20,
+            textTransform: 'none',
+            fontSize: '16px',
+            fontWeight: 600,
+            bgcolor: 'primary.main',
+            boxShadow: 'none',
+            '&:hover': { bgcolor: 'primary.dark', boxShadow: 'none' },
+          }}
+        >
           Sign & approve
         </Button>
       </Box>

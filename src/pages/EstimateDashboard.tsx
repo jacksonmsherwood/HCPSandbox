@@ -15,7 +15,7 @@ import EstimateOptionsTab from '../components/estimate/EstimateOptionsTab';
 export default function EstimateDashboard() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { routes, buildEstimateOptionRoute } = useVersionedRoutes();
+  const { routes, buildEstimateOptionRoute, buildEstimatePresentationRoute } = useVersionedRoutes();
   const { estimate, createOption, deleteOption, setActiveOption } = useEstimate();
 
   // Read tab from query param on mount
@@ -89,7 +89,7 @@ export default function EstimateDashboard() {
 
             {/* Action Buttons */}
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, pb: 2.5 }}>
-              <HcpPillButton startIcon={<ArticleIcon />} onClick={() => navigate(routes.ESTIMATE_PRESENTATION)}>
+              <HcpPillButton startIcon={<ArticleIcon />} onClick={() => navigate(buildEstimatePresentationRoute(estimate.id, { optionId: estimate.activeOptionId }))}>
                 Present
               </HcpPillButton>
               <HcpPillButton startIcon={<SendIcon />}>Send</HcpPillButton>
