@@ -7,6 +7,7 @@ import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
 import HcpPillButton from '../components/common/HcpPillButton';
 import HcpTabs from '../components/common/HcpTabs';
 import StatusChip from '../components/common/StatusChip';
+import FlatCard from '../components/common/FlatCard';
 import EstimateDashboardHero from '../components/estimate/EstimateDashboardHero';
 import EstimateDashboardBottomBar from '../components/estimate/EstimateDashboardBottomBar';
 import EstimateOverviewTab from '../components/estimate/EstimateOverviewTab';
@@ -124,16 +125,16 @@ export default function EstimateDashboard() {
 
             {/* Tab 2: Notes */}
             {currentTab === 2 && (
-              <Card sx={{ borderRadius: 3, boxShadow: 1, p: 4, textAlign: 'center' }}>
+              <FlatCard sx={{ borderRadius: 3, p: 4, textAlign: 'center' }}>
                 <Typography color="text.secondary">Notes coming soon</Typography>
-              </Card>
+              </FlatCard>
             )}
 
             {/* Tab 3: Attachments */}
             {currentTab === 3 && (
-              <Card sx={{ borderRadius: 3, boxShadow: 1, p: 4, textAlign: 'center' }}>
+              <FlatCard sx={{ borderRadius: 3, p: 4, textAlign: 'center' }}>
                 <Typography color="text.secondary">No attachments</Typography>
-              </Card>
+              </FlatCard>
             )}
           </Box>
         </Box>

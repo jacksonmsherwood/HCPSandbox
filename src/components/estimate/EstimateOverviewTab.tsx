@@ -1,4 +1,5 @@
-import { Box, Typography, Card, CardContent, Avatar, IconButton, Divider, Button } from '@mui/material';
+import { Box, Typography, CardContent, Avatar, IconButton, Divider, Button } from '@mui/material';
+import FlatCard from '../common/FlatCard';
 import {
   ChatBubbleOutline as MessageIcon,
   PhoneOutlined as PhoneIcon,
@@ -35,7 +36,7 @@ export default function EstimateOverviewTab() {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, pb: 4 }}>
       {/* Appointment Card */}
-      <Card sx={{ borderRadius: 3, boxShadow: 1 }}>
+      <FlatCard sx={{ borderRadius: 3 }}>
         <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <Box>
@@ -59,10 +60,10 @@ export default function EstimateOverviewTab() {
             </Avatar>
           </Box>
         </CardContent>
-      </Card>
+      </FlatCard>
 
       {/* Customer Card */}
-      <Card sx={{ borderRadius: 3, boxShadow: 1 }}>
+      <FlatCard sx={{ borderRadius: 3 }}>
         <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
           <Typography sx={{ fontSize: '16px', fontWeight: 600, mb: 1.5 }}>
             Elizabeth Anderson
@@ -147,10 +148,10 @@ export default function EstimateOverviewTab() {
             <Typography sx={{ fontSize: '16px', fontWeight: 500 }}>2</Typography>
           </Box>
         </CardContent>
-      </Card>
+      </FlatCard>
 
       {/* Info Cards */}
-      <Card sx={{ borderRadius: 3, boxShadow: 1 }}>
+      <FlatCard sx={{ borderRadius: 3 }}>
         <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
           <InfoRow label="Expiration date" value="05/05/26" />
           <Divider />
@@ -160,7 +161,7 @@ export default function EstimateOverviewTab() {
           <Divider />
           <InfoRow label="Business unit" value="Painting" showChevron />
         </CardContent>
-      </Card>
+      </FlatCard>
     </Box>
   );
 }
