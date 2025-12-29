@@ -18,6 +18,8 @@ interface InfoRowProps {
 interface EstimateOverviewTabProps {
   onOpenCustomerProfile?: () => void;
   onOpenExpirationSheet?: () => void;
+  onOpenApprovingOptionsSheet?: () => void;
+  approvingOptionsValue?: string;
 }
 
 function InfoRow({ label, value, showChevron = false, onClick, ariaLabel }: InfoRowProps) {
@@ -54,7 +56,12 @@ function InfoRow({ label, value, showChevron = false, onClick, ariaLabel }: Info
   return content;
 }
 
-export default function EstimateOverviewTab({ onOpenCustomerProfile, onOpenExpirationSheet }: EstimateOverviewTabProps): React.ReactElement {
+export default function EstimateOverviewTab({
+  onOpenCustomerProfile,
+  onOpenExpirationSheet,
+  onOpenApprovingOptionsSheet,
+  approvingOptionsValue = 'Multiple options',
+}: EstimateOverviewTabProps): React.ReactElement {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, pb: 4 }}>
       {/* Appointment Card */}
@@ -98,40 +105,10 @@ export default function EstimateOverviewTab({ onOpenCustomerProfile, onOpenExpir
             </Typography>
 
             <Box sx={{ display: 'flex', gap: 1.5, pb: 2.5 }}>
-              <Button
-                variant="contained"
-                startIcon={<MessageIcon />}
-                sx={{
-                  flex: 1,
-                  py: 1.25,
-                  borderRadius: 25,
-                  textTransform: 'none',
-                  fontSize: '15px',
-                  fontWeight: 500,
-                  color: 'text.primary',
-                  bgcolor: 'background.default',
-                  boxShadow: 'none',
-                  '&:hover': { bgcolor: 'action.hover', boxShadow: 'none' },
-                }}
-              >
+              <Button variant="contained" startIcon={<MessageIcon />} sx={{ flex: 1, py: 1.25, borderRadius: 25, textTransform: 'none', fontSize: '15px', fontWeight: 500, color: 'text.primary', bgcolor: 'background.default', boxShadow: 'none', '&:hover': { bgcolor: 'action.hover', boxShadow: 'none' } }}>
                 Message
               </Button>
-              <Button
-                variant="contained"
-                startIcon={<PhoneIcon />}
-                sx={{
-                  flex: 1,
-                  py: 1.25,
-                  borderRadius: 25,
-                  textTransform: 'none',
-                  fontSize: '15px',
-                  fontWeight: 500,
-                  color: 'text.primary',
-                  bgcolor: 'background.default',
-                  boxShadow: 'none',
-                  '&:hover': { bgcolor: 'action.hover', boxShadow: 'none' },
-                }}
-              >
+              <Button variant="contained" startIcon={<PhoneIcon />} sx={{ flex: 1, py: 1.25, borderRadius: 25, textTransform: 'none', fontSize: '15px', fontWeight: 500, color: 'text.primary', bgcolor: 'background.default', boxShadow: 'none', '&:hover': { bgcolor: 'action.hover', boxShadow: 'none' } }}>
                 Call
               </Button>
             </Box>
@@ -184,7 +161,7 @@ export default function EstimateOverviewTab({ onOpenCustomerProfile, onOpenExpir
         <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
           <InfoRow label="Expiration date" value="05/05/26" showChevron onClick={onOpenExpirationSheet} ariaLabel="Edit expiration date" />
           <Divider />
-          <InfoRow label="Customer can approve" value="Multiple options" showChevron />
+          <InfoRow label="Customer can approve" value={approvingOptionsValue} showChevron onClick={onOpenApprovingOptionsSheet} ariaLabel="Edit approving options" />
           <Divider />
           <InfoRow label="Job type" value="Whole Home Interior Painting" showChevron />
           <Divider />

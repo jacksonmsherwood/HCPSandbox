@@ -13,6 +13,7 @@ import EstimateDashboardBottomBar from '../components/estimate/EstimateDashboard
 import EstimateOverviewTab from '../components/estimate/EstimateOverviewTab';
 import EstimateOptionsTab from '../components/estimate/EstimateOptionsTab';
 import ExpirationDateSheet from '../components/estimate/ExpirationDateSheet';
+import ApprovingOptionsSheet, { type ApprovingOption } from '../components/estimate/ApprovingOptionsSheet';
 
 export default function EstimateDashboard(): React.ReactElement {
   const navigate = useNavigate();
@@ -24,6 +25,8 @@ export default function EstimateDashboard(): React.ReactElement {
   const initialTab = searchParams.get('tab') === 'options' ? 1 : 0;
   const [currentTab, setCurrentTab] = useState(initialTab);
   const [isExpirationSheetOpen, setIsExpirationSheetOpen] = useState(false);
+  const [isApprovingOptionsOpen, setIsApprovingOptionsOpen] = useState(false);
+  const [approvingOption, setApprovingOption] = useState<ApprovingOption>('multiple_options');
 
   // Sync tab state if query param changes
   useEffect(() => {
@@ -58,6 +61,21 @@ export default function EstimateDashboard(): React.ReactElement {
   const handleCloseExpirationSheet = (): void => {
     setIsExpirationSheetOpen(false);
   };
+
+  const handleOpenApprovingOptionsSheet = (): void => {
+    setIsApprovingOptionsOpen(true);
+  };
+
+  const handleCancelApprovingOptions = (): void => {
+    setIsApprovingOptionsOpen(false);
+  };
+
+  const handleSaveApprovingOptions = (value: ApprovingOption): void => {
+    setApprovingOption(value);
+    setIsApprovingOptionsOpen(false);
+  };
+
+  const approvingOptionsDisplayText = approvingOption === 'only_one_option' ? 'Only one option' : 'Multiple options';
 
   return (
     <Box sx={{ height: '100vh', display: 'flex', flexDirection: 'column', bgcolor: 'background.default' }}>
@@ -125,7 +143,14 @@ export default function EstimateDashboard(): React.ReactElement {
         <Box sx={{ flex: 1, overflowY: 'auto', bgcolor: 'background.default' }}>
           <Box sx={{ maxWidth: 'sm', mx: 'auto', px: 3, pt: 3, pb: 12 }}>
             {/* Tab 0: Overview */}
-            {currentTab === 0 && <EstimateOverviewTab onOpenCustomerProfile={handleOpenCustomerProfile} onOpenExpirationSheet={handleOpenExpirationSheet} />}
+            {currentTab === 0 && (
+              <EstimateOverviewTab
+                onOpenCustomerProfile={handleOpenCustomerProfile}
+                onOpenExpirationSheet={handleOpenExpirationSheet}
+                onOpenApprovingOptionsSheet={handleOpenApprovingOptionsSheet}
+                approvingOptionsValue={approvingOptionsDisplayText}
+              />
+            )}
 
             {/* Tab 1: Options */}
             {currentTab === 1 && (
@@ -157,6 +182,12 @@ export default function EstimateDashboard(): React.ReactElement {
       <EstimateDashboardBottomBar />
 
       <ExpirationDateSheet open={isExpirationSheetOpen} onClose={handleCloseExpirationSheet} />
+      <ApprovingOptionsSheet
+        open={isApprovingOptionsOpen}
+        value={approvingOption}
+        onCancel={handleCancelApprovingOptions}
+        onSave={handleSaveApprovingOptions}
+      />
     </Box>
   );
 }
