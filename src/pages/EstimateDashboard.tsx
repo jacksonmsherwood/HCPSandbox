@@ -16,7 +16,7 @@ import EstimateOptionsTab from '../components/estimate/EstimateOptionsTab';
 export default function EstimateDashboard() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { routes, buildEstimateOptionRoute, buildEstimatePresentationRoute } = useVersionedRoutes();
+  const { routes, buildEstimateOptionRoute, buildEstimatePresentationRoute, buildCustomerProfileRoute } = useVersionedRoutes();
   const { estimate, createOption, deleteOption, setActiveOption } = useEstimate();
 
   // Read tab from query param on mount
@@ -43,6 +43,10 @@ export default function EstimateDashboard() {
 
   const handleDeleteOption = (optionId: string): void => {
     deleteOption(optionId);
+  };
+
+  const handleOpenCustomerProfile = (): void => {
+    navigate(buildCustomerProfileRoute(estimate.id, { tab: 'overview' }));
   };
 
   return (
@@ -111,7 +115,7 @@ export default function EstimateDashboard() {
         <Box sx={{ flex: 1, overflowY: 'auto', bgcolor: 'background.default' }}>
           <Box sx={{ maxWidth: 'sm', mx: 'auto', px: 3, pt: 3, pb: 12 }}>
             {/* Tab 0: Overview */}
-            {currentTab === 0 && <EstimateOverviewTab />}
+            {currentTab === 0 && <EstimateOverviewTab onOpenCustomerProfile={handleOpenCustomerProfile} />}
 
             {/* Tab 1: Options */}
             {currentTab === 1 && (

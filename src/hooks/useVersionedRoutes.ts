@@ -15,6 +15,11 @@ interface RoomConfigurationRouteOptions {
   optionId: string;
 }
 
+interface CustomerProfileRouteOptions {
+  tab?: 'overview' | 'options' | 'notes' | 'attachments';
+  customerId?: string;
+}
+
 /**
  * Hook to get version-aware routes based on current URL path
  *
@@ -80,6 +85,21 @@ export function useVersionedRoutes() {
     return `${routes.ROOM_CONFIG(roomId)}?optionId=${encodeURIComponent(opts.optionId)}`;
   };
 
+  /**
+   * Build version-aware CustomerProfile route with estimateId and optional params
+   */
+  const buildCustomerProfileRoute = (
+    estimateId: string,
+    opts?: CustomerProfileRouteOptions
+  ): string => {
+    const prefix = version === 'v1' ? '/v1' : version === 'v2' ? '/v2' : '';
+    const params = new URLSearchParams();
+    params.set('estimateId', estimateId);
+    if (opts?.tab) params.set('tab', opts.tab);
+    if (opts?.customerId) params.set('customerId', opts.customerId);
+    return `${prefix}/customer-profile?${params.toString()}`;
+  };
+
   return {
     routes,
     version,
@@ -87,6 +107,7 @@ export function useVersionedRoutes() {
     buildEstimateDashboardRoute,
     buildEstimatePresentationRoute,
     buildRoomConfigurationRoute,
+    buildCustomerProfileRoute,
   };
 }
 

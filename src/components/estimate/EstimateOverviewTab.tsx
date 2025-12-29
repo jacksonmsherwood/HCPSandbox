@@ -1,4 +1,4 @@
-import { Box, Typography, CardContent, Avatar, IconButton, Divider, Button } from '@mui/material';
+import { Box, Typography, CardContent, Avatar, IconButton, Divider, Button, ButtonBase } from '@mui/material';
 import FlatCard from '../common/FlatCard';
 import {
   ChatBubbleOutline as MessageIcon,
@@ -11,6 +11,10 @@ interface InfoRowProps {
   label: string;
   value: string;
   showChevron?: boolean;
+}
+
+interface EstimateOverviewTabProps {
+  onOpenCustomerProfile?: () => void;
 }
 
 function InfoRow({ label, value, showChevron = false }: InfoRowProps) {
@@ -32,7 +36,7 @@ function InfoRow({ label, value, showChevron = false }: InfoRowProps) {
   );
 }
 
-export default function EstimateOverviewTab() {
+export default function EstimateOverviewTab({ onOpenCustomerProfile }: EstimateOverviewTabProps) {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, pb: 4 }}>
       {/* Appointment Card */}
@@ -62,93 +66,100 @@ export default function EstimateOverviewTab() {
         </CardContent>
       </FlatCard>
 
-      {/* Customer Card */}
-      <FlatCard sx={{ borderRadius: 3 }}>
-        <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
-          <Typography sx={{ fontSize: '16px', fontWeight: 600, mb: 1.5 }}>
-            Elizabeth Anderson
-          </Typography>
-
-          <Box sx={{ display: 'flex', gap: 1.5, pb: 2.5 }}>
-            <Button
-              variant="contained"
-              startIcon={<MessageIcon />}
-              sx={{
-                flex: 1,
-                py: 1.25,
-                borderRadius: 25,
-                textTransform: 'none',
-                fontSize: '15px',
-                fontWeight: 500,
-                color: 'text.primary',
-                bgcolor: 'background.default',
-                boxShadow: 'none',
-                '&:hover': { bgcolor: 'action.hover', boxShadow: 'none' },
-              }}
-            >
-              Message
-            </Button>
-            <Button
-              variant="contained"
-              startIcon={<PhoneIcon />}
-              sx={{
-                flex: 1,
-                py: 1.25,
-                borderRadius: 25,
-                textTransform: 'none',
-                fontSize: '15px',
-                fontWeight: 500,
-                color: 'text.primary',
-                bgcolor: 'background.default',
-                boxShadow: 'none',
-                '&:hover': { bgcolor: 'action.hover', boxShadow: 'none' },
-              }}
-            >
-              Call
-            </Button>
-          </Box>
-
-          <Divider />
-
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', py: 2.5 }}>
-            <Box>
-              <Typography sx={{ fontSize: '16px', fontWeight: 500, color: 'text.primary', mb: 0.5 }}>
-                6409 Topmast Dr
-              </Typography>
-              <Typography sx={{ fontSize: '16px', fontWeight: 500, color: 'text.primary' }}>
-                Carlsbad, CA 92011
-              </Typography>
-            </Box>
-            <IconButton
-              aria-label="View location on map"
-              sx={{
-                border: '1px solid',
-                borderColor: 'divider',
-                borderRadius: 2,
-                p: 1,
-              }}
-            >
-              <LocationOnIcon sx={{ color: 'text.primary', fontSize: 20 }} />
-            </IconButton>
-          </Box>
-
-          <Divider />
-
-          <Box
-            sx={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              pt: 2.5,
-            }}
-          >
-            <Typography sx={{ fontSize: '16px', fontWeight: 500, color: 'text.primary' }}>
-              Customer history
+      {/* Customer Card - Clickable to open profile */}
+      <ButtonBase
+        onClick={onOpenCustomerProfile}
+        aria-label="View customer profile"
+        sx={{ display: 'block', width: '100%', textAlign: 'left' }}
+        disabled={!onOpenCustomerProfile}
+      >
+        <FlatCard sx={{ borderRadius: 3 }}>
+          <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+            <Typography sx={{ fontSize: '16px', fontWeight: 600, mb: 1.5 }}>
+              Elizabeth Anderson
             </Typography>
-            <Typography sx={{ fontSize: '16px', fontWeight: 500 }}>2</Typography>
-          </Box>
-        </CardContent>
-      </FlatCard>
+
+            <Box sx={{ display: 'flex', gap: 1.5, pb: 2.5 }}>
+              <Button
+                variant="contained"
+                startIcon={<MessageIcon />}
+                sx={{
+                  flex: 1,
+                  py: 1.25,
+                  borderRadius: 25,
+                  textTransform: 'none',
+                  fontSize: '15px',
+                  fontWeight: 500,
+                  color: 'text.primary',
+                  bgcolor: 'background.default',
+                  boxShadow: 'none',
+                  '&:hover': { bgcolor: 'action.hover', boxShadow: 'none' },
+                }}
+              >
+                Message
+              </Button>
+              <Button
+                variant="contained"
+                startIcon={<PhoneIcon />}
+                sx={{
+                  flex: 1,
+                  py: 1.25,
+                  borderRadius: 25,
+                  textTransform: 'none',
+                  fontSize: '15px',
+                  fontWeight: 500,
+                  color: 'text.primary',
+                  bgcolor: 'background.default',
+                  boxShadow: 'none',
+                  '&:hover': { bgcolor: 'action.hover', boxShadow: 'none' },
+                }}
+              >
+                Call
+              </Button>
+            </Box>
+
+            <Divider />
+
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', py: 2.5 }}>
+              <Box>
+                <Typography sx={{ fontSize: '16px', fontWeight: 500, color: 'text.primary', mb: 0.5 }}>
+                  6409 Topmast Dr
+                </Typography>
+                <Typography sx={{ fontSize: '16px', fontWeight: 500, color: 'text.primary' }}>
+                  Carlsbad, CA 92011
+                </Typography>
+              </Box>
+              <IconButton
+                aria-label="View location on map"
+                sx={{
+                  border: '1px solid',
+                  borderColor: 'divider',
+                  borderRadius: 2,
+                  p: 1,
+                }}
+              >
+                <LocationOnIcon sx={{ color: 'text.primary', fontSize: 20 }} />
+              </IconButton>
+            </Box>
+
+            <Divider />
+
+            <Box
+              sx={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                pt: 2.5,
+              }}
+            >
+              <Typography sx={{ fontSize: '16px', fontWeight: 500, color: 'text.primary' }}>
+                Customer history
+              </Typography>
+              <Typography sx={{ fontSize: '16px', fontWeight: 500 }}>2</Typography>
+            </Box>
+          </CardContent>
+        </FlatCard>
+      </ButtonBase>
 
       {/* Info Cards */}
       <FlatCard sx={{ borderRadius: 3 }}>

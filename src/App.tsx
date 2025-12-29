@@ -20,6 +20,7 @@ import AdditionalItems from './pages/AdditionalItems';
 import FinalSummary from './pages/FinalSummary';
 import Profile from './pages/Profile';
 import Settings from './pages/Settings';
+import CustomerProfile from './pages/CustomerProfile';
 
 /**
  * Main App component with v1/v2 versioned routing
@@ -51,6 +52,7 @@ function App() {
               <Route path="/v1/line-item-details" element={<LineItemDetails />} />
               <Route path="/v1/additional-items" element={<AdditionalItems />} />
               <Route path="/v1/final-summary" element={<FinalSummary />} />
+              <Route path="/v1/customer-profile" element={<CustomerProfile />} />
 
               {/* V2 Routes - Modern Flow */}
               <Route path="/v2/estimates" element={<Home />} />
@@ -64,6 +66,7 @@ function App() {
               <Route path="/v2/line-item-details" element={<LineItemDetails />} />
               <Route path="/v2/additional-items" element={<AdditionalItems />} />
               <Route path="/v2/final-summary" element={<FinalSummary />} />
+              <Route path="/v2/customer-profile" element={<CustomerProfile />} />
 
               {/* Legacy Routes - Aliases to V2 (Modern Flow) */}
               <Route path="/estimates" element={<Home />} />
@@ -77,6 +80,7 @@ function App() {
               <Route path="/line-item-details" element={<LineItemDetails />} />
               <Route path="/additional-items" element={<AdditionalItems />} />
               <Route path="/final-summary" element={<FinalSummary />} />
+              <Route path="/customer-profile" element={<CustomerProfile />} />
 
               {/* Non-versioned Pages */}
               <Route path="/profile" element={<Profile />} />
