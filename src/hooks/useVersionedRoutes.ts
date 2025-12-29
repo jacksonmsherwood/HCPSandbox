@@ -4,7 +4,7 @@ import { V1_ROUTES, V2_ROUTES } from '../constants';
 export type AppVersion = 'v1' | 'v2' | 'legacy';
 
 interface DashboardRouteOptions {
-  tab?: 'options';
+  tab?: 'overview' | 'options';
 }
 
 interface PresentationRouteOptions {

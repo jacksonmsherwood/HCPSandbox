@@ -112,7 +112,7 @@ export default function RoomConfiguration() {
     if (!optionId) return;
     const currentRoomIds = selectedRooms.map((r) => r.id);
     if (isDrawerFlow) {
-      navigate(`${routes.ESTIMATE_OPTION}?optionId=${encodeURIComponent(optionId)}`, {
+      navigate(buildEstimateOptionRoute(optionId), {
         state: { openRoomDrawer: true, selectedRooms, previousSelectedRoomIds: currentRoomIds },
       });
     } else {

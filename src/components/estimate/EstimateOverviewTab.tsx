@@ -20,6 +20,10 @@ interface EstimateOverviewTabProps {
   onOpenExpirationSheet?: () => void;
   onOpenApprovingOptionsSheet?: () => void;
   approvingOptionsValue?: string;
+  jobTypeValue?: string;
+  businessUnitValue?: string;
+  onOpenJobType?: () => void;
+  onOpenBusinessUnit?: () => void;
 }
 
 function InfoRow({ label, value, showChevron = false, onClick, ariaLabel }: InfoRowProps) {
@@ -61,6 +65,10 @@ export default function EstimateOverviewTab({
   onOpenExpirationSheet,
   onOpenApprovingOptionsSheet,
   approvingOptionsValue = 'Multiple options',
+  jobTypeValue = 'Whole Home Interior Painting',
+  businessUnitValue = 'Painting',
+  onOpenJobType,
+  onOpenBusinessUnit,
 }: EstimateOverviewTabProps): React.ReactElement {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, pb: 4 }}>
@@ -163,9 +171,9 @@ export default function EstimateOverviewTab({
           <Divider />
           <InfoRow label="Customer can approve" value={approvingOptionsValue} showChevron onClick={onOpenApprovingOptionsSheet} ariaLabel="Edit approving options" />
           <Divider />
-          <InfoRow label="Job type" value="Whole Home Interior Painting" showChevron />
+          <InfoRow label="Job type" value={jobTypeValue} showChevron onClick={onOpenJobType} ariaLabel="Edit job type" />
           <Divider />
-          <InfoRow label="Business unit" value="Painting" showChevron />
+          <InfoRow label="Business unit" value={businessUnitValue} showChevron onClick={onOpenBusinessUnit} ariaLabel="Edit business unit" />
         </CardContent>
       </FlatCard>
     </Box>

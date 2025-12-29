@@ -22,7 +22,7 @@ export default function EstimateOptionsTab({
       {/* Sherwin-Williams Banner */}
       <Box
         sx={{
-          bgcolor: '#0068af',
+          bgcolor: 'primary.main',
           borderRadius: 3,
           mb: 2,
           py: 1.25,

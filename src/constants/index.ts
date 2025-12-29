@@ -104,5 +104,4 @@ export const STORAGE_KEYS = {
 
 // ==================== ESTIMATE DEFAULTS ====================
 export const DEFAULT_ESTIMATE_ID = '28739';
-export const DEFAULT_COATS = 2;
 export const DEFAULT_MATERIAL = 'Sherwin-Williams';

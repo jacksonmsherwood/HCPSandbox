@@ -1,19 +1,18 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Box, Card, Typography } from '@mui/material';
-import { Send as SendIcon, Article as ArticleIcon, ContentCopy as CopyIcon } from '@mui/icons-material';
 import { useEstimate } from '../context/EstimateContext';
 import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
-import HcpPillButton from '../components/common/HcpPillButton';
-import HcpTabs from '../components/common/HcpTabs';
-import StatusChip from '../components/common/StatusChip';
 import FlatCard from '../components/common/FlatCard';
 import EstimateDashboardHero from '../components/estimate/EstimateDashboardHero';
+import EstimateDashboardHeader from '../components/estimate/EstimateDashboardHeader';
 import EstimateDashboardBottomBar from '../components/estimate/EstimateDashboardBottomBar';
 import EstimateOverviewTab from '../components/estimate/EstimateOverviewTab';
 import EstimateOptionsTab from '../components/estimate/EstimateOptionsTab';
 import ExpirationDateSheet from '../components/estimate/ExpirationDateSheet';
 import ApprovingOptionsSheet, { type ApprovingOption } from '../components/estimate/ApprovingOptionsSheet';
+import JobTypeSheet from '../components/estimate/JobTypeSheet';
+import BusinessUnitSheet from '../components/estimate/BusinessUnitSheet';
 
 export default function EstimateDashboard(): React.ReactElement {
   const navigate = useNavigate();
@@ -27,6 +26,10 @@ export default function EstimateDashboard(): React.ReactElement {
   const [isExpirationSheetOpen, setIsExpirationSheetOpen] = useState(false);
   const [isApprovingOptionsOpen, setIsApprovingOptionsOpen] = useState(false);
   const [approvingOption, setApprovingOption] = useState<ApprovingOption>('multiple_options');
+  const [jobType, setJobType] = useState('Whole Home Interior');
+  const [businessUnit, setBusinessUnit] = useState('Residential');
+  const [isJobTypeSheetOpen, setIsJobTypeSheetOpen] = useState(false);
+  const [isBusinessUnitSheetOpen, setIsBusinessUnitSheetOpen] = useState(false);
 
   // Sync tab state if query param changes
   useEffect(() => {
@@ -54,25 +57,40 @@ export default function EstimateDashboard(): React.ReactElement {
     navigate(buildCustomerProfileRoute(estimate.id, { tab: 'overview' }));
   };
 
-  const handleOpenExpirationSheet = (): void => {
-    setIsExpirationSheetOpen(true);
-  };
-
-  const handleCloseExpirationSheet = (): void => {
-    setIsExpirationSheetOpen(false);
-  };
-
-  const handleOpenApprovingOptionsSheet = (): void => {
-    setIsApprovingOptionsOpen(true);
-  };
-
-  const handleCancelApprovingOptions = (): void => {
-    setIsApprovingOptionsOpen(false);
-  };
+  const handleOpenExpirationSheet = (): void => setIsExpirationSheetOpen(true);
+  const handleCloseExpirationSheet = (): void => setIsExpirationSheetOpen(false);
+  const handleOpenApprovingOptionsSheet = (): void => setIsApprovingOptionsOpen(true);
+  const handleCancelApprovingOptions = (): void => setIsApprovingOptionsOpen(false);
 
   const handleSaveApprovingOptions = (value: ApprovingOption): void => {
     setApprovingOption(value);
     setIsApprovingOptionsOpen(false);
+  };
+
+  const handleOpenJobTypeSheet = (): void => {
+    setIsJobTypeSheetOpen(true);
+  };
+
+  const handleCloseJobTypeSheet = (): void => {
+    setIsJobTypeSheetOpen(false);
+  };
+
+  const handleSelectJobType = (value: string): void => {
+    setJobType(value);
+    setIsJobTypeSheetOpen(false);
+  };
+
+  const handleOpenBusinessUnitSheet = (): void => {
+    setIsBusinessUnitSheetOpen(true);
+  };
+
+  const handleCloseBusinessUnitSheet = (): void => {
+    setIsBusinessUnitSheetOpen(false);
+  };
+
+  const handleSelectBusinessUnit = (value: string): void => {
+    setBusinessUnit(value);
+    setIsBusinessUnitSheetOpen(false);
   };
 
   const approvingOptionsDisplayText = approvingOption === 'only_one_option' ? 'Only one option' : 'Multiple options';
@@ -95,49 +113,13 @@ export default function EstimateDashboard(): React.ReactElement {
           flexDirection: 'column',
         }}
       >
-        {/* Sticky Top Strip - does NOT scroll */}
-        <Box sx={{ bgcolor: 'background.paper', flexShrink: 0 }}>
-          <Box sx={{ maxWidth: 'sm', mx: 'auto', px: 3, pt: 2.5 }}>
-            {/* Estimate # + Status Chip Row */}
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
-              <Typography sx={{ fontFamily: 'Manrope', fontSize: '14px', lineHeight: '20px', color: 'text.secondary' }}>
-                Estimate #{estimate.id}
-              </Typography>
-              <StatusChip label="Awaiting approval" />
-            </Box>
-
-            {/* Title */}
-            <Typography
-              sx={{
-                fontFamily: 'Manrope',
-                fontSize: '21px',
-                fontWeight: 700,
-                lineHeight: '26px',
-                color: 'text.primary',
-                mb: 2.5,
-              }}
-            >
-              Estimate for {estimate.customerName}
-            </Typography>
-
-            {/* Action Buttons */}
-            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, pb: 2.5 }}>
-              <HcpPillButton startIcon={<ArticleIcon />} onClick={() => navigate(buildEstimatePresentationRoute(estimate.id, { optionId: estimate.activeOptionId }))}>
-                Present
-              </HcpPillButton>
-              <HcpPillButton startIcon={<SendIcon />}>Send</HcpPillButton>
-              <HcpPillButton startIcon={<CopyIcon />}>Copy to Job</HcpPillButton>
-            </Box>
-
-            {/* Tabs */}
-            <HcpTabs
-              tabs={['Overview', 'Options', 'Notes', 'Attachments']}
-              value={currentTab}
-              onChange={setCurrentTab}
-              ariaLabel="Dashboard tabs"
-            />
-          </Box>
-        </Box>
+        <EstimateDashboardHeader
+          estimateId={estimate.id}
+          customerName={estimate.customerName}
+          currentTab={currentTab}
+          onTabChange={setCurrentTab}
+          onPresentClick={() => navigate(buildEstimatePresentationRoute(estimate.id, { optionId: estimate.activeOptionId }))}
+        />
 
         {/* Tab Content - THIS scrolls */}
         <Box sx={{ flex: 1, overflowY: 'auto', bgcolor: 'background.default' }}>
@@ -149,6 +131,10 @@ export default function EstimateDashboard(): React.ReactElement {
                 onOpenExpirationSheet={handleOpenExpirationSheet}
                 onOpenApprovingOptionsSheet={handleOpenApprovingOptionsSheet}
                 approvingOptionsValue={approvingOptionsDisplayText}
+                jobTypeValue={jobType}
+                businessUnitValue={businessUnit}
+                onOpenJobType={handleOpenJobTypeSheet}
+                onOpenBusinessUnit={handleOpenBusinessUnitSheet}
               />
             )}
 
@@ -187,6 +173,18 @@ export default function EstimateDashboard(): React.ReactElement {
         value={approvingOption}
         onCancel={handleCancelApprovingOptions}
         onSave={handleSaveApprovingOptions}
+      />
+      <JobTypeSheet
+        open={isJobTypeSheetOpen}
+        value={jobType}
+        onClose={handleCloseJobTypeSheet}
+        onSelect={handleSelectJobType}
+      />
+      <BusinessUnitSheet
+        open={isBusinessUnitSheetOpen}
+        value={businessUnit}
+        onClose={handleCloseBusinessUnitSheet}
+        onSelect={handleSelectBusinessUnit}
       />
     </Box>
   );
