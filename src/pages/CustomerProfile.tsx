@@ -51,7 +51,7 @@ function ContactRow({ label, value, icon, actionLabel }: ContactRowProps) {
   );
 }
 
-export default function CustomerProfile() {
+export default function CustomerProfile(): React.ReactElement {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { buildEstimateDashboardRoute } = useVersionedRoutes();

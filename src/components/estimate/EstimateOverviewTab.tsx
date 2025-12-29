@@ -11,20 +11,24 @@ interface InfoRowProps {
   label: string;
   value: string;
   showChevron?: boolean;
+  onClick?: () => void;
+  ariaLabel?: string;
 }
 
 interface EstimateOverviewTabProps {
   onOpenCustomerProfile?: () => void;
+  onOpenExpirationSheet?: () => void;
 }
 
-function InfoRow({ label, value, showChevron = false }: InfoRowProps) {
-  return (
+function InfoRow({ label, value, showChevron = false, onClick, ariaLabel }: InfoRowProps) {
+  const content = (
     <Box
       sx={{
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
         py: 2,
+        width: '100%',
       }}
     >
       <Typography sx={{ fontSize: '16px', color: 'text.secondary' }}>{label}</Typography>
@@ -34,9 +38,23 @@ function InfoRow({ label, value, showChevron = false }: InfoRowProps) {
       </Box>
     </Box>
   );
+
+  if (onClick) {
+    return (
+      <ButtonBase
+        onClick={onClick}
+        aria-label={ariaLabel}
+        sx={{ width: '100%', textAlign: 'left', borderRadius: 1 }}
+      >
+        {content}
+      </ButtonBase>
+    );
+  }
+
+  return content;
 }
 
-export default function EstimateOverviewTab({ onOpenCustomerProfile }: EstimateOverviewTabProps) {
+export default function EstimateOverviewTab({ onOpenCustomerProfile, onOpenExpirationSheet }: EstimateOverviewTabProps): React.ReactElement {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, pb: 4 }}>
       {/* Appointment Card */}
@@ -164,7 +182,7 @@ export default function EstimateOverviewTab({ onOpenCustomerProfile }: EstimateO
       {/* Info Cards */}
       <FlatCard sx={{ borderRadius: 3 }}>
         <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
-          <InfoRow label="Expiration date" value="05/05/26" />
+          <InfoRow label="Expiration date" value="05/05/26" showChevron onClick={onOpenExpirationSheet} ariaLabel="Edit expiration date" />
           <Divider />
           <InfoRow label="Customer can approve" value="Multiple options" showChevron />
           <Divider />

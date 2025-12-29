@@ -12,8 +12,9 @@ import EstimateDashboardHero from '../components/estimate/EstimateDashboardHero'
 import EstimateDashboardBottomBar from '../components/estimate/EstimateDashboardBottomBar';
 import EstimateOverviewTab from '../components/estimate/EstimateOverviewTab';
 import EstimateOptionsTab from '../components/estimate/EstimateOptionsTab';
+import ExpirationDateSheet from '../components/estimate/ExpirationDateSheet';
 
-export default function EstimateDashboard() {
+export default function EstimateDashboard(): React.ReactElement {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { routes, buildEstimateOptionRoute, buildEstimatePresentationRoute, buildCustomerProfileRoute } = useVersionedRoutes();
@@ -22,6 +23,7 @@ export default function EstimateDashboard() {
   // Read tab from query param on mount
   const initialTab = searchParams.get('tab') === 'options' ? 1 : 0;
   const [currentTab, setCurrentTab] = useState(initialTab);
+  const [isExpirationSheetOpen, setIsExpirationSheetOpen] = useState(false);
 
   // Sync tab state if query param changes
   useEffect(() => {
@@ -47,6 +49,14 @@ export default function EstimateDashboard() {
 
   const handleOpenCustomerProfile = (): void => {
     navigate(buildCustomerProfileRoute(estimate.id, { tab: 'overview' }));
+  };
+
+  const handleOpenExpirationSheet = (): void => {
+    setIsExpirationSheetOpen(true);
+  };
+
+  const handleCloseExpirationSheet = (): void => {
+    setIsExpirationSheetOpen(false);
   };
 
   return (
@@ -115,7 +125,7 @@ export default function EstimateDashboard() {
         <Box sx={{ flex: 1, overflowY: 'auto', bgcolor: 'background.default' }}>
           <Box sx={{ maxWidth: 'sm', mx: 'auto', px: 3, pt: 3, pb: 12 }}>
             {/* Tab 0: Overview */}
-            {currentTab === 0 && <EstimateOverviewTab onOpenCustomerProfile={handleOpenCustomerProfile} />}
+            {currentTab === 0 && <EstimateOverviewTab onOpenCustomerProfile={handleOpenCustomerProfile} onOpenExpirationSheet={handleOpenExpirationSheet} />}
 
             {/* Tab 1: Options */}
             {currentTab === 1 && (
@@ -145,6 +155,8 @@ export default function EstimateDashboard() {
       </Card>
 
       <EstimateDashboardBottomBar />
+
+      <ExpirationDateSheet open={isExpirationSheetOpen} onClose={handleCloseExpirationSheet} />
     </Box>
   );
 }
