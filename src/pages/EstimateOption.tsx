@@ -93,7 +93,7 @@ export default function EstimateOption(): React.ReactElement {
       {/* Top Shell - White background */}
       <Box sx={{ bgcolor: 'background.paper' }}>
         <Container maxWidth="sm" sx={{ py: 0 }}>
-          <EstimateOptionHeader onBack={handleBack} />
+          <EstimateOptionHeader status={option.status} onBack={handleBack} />
           <Typography
             variant="h5"
             sx={{ fontFamily: 'Manrope', fontWeight: 700, fontSize: '24px', lineHeight: 1.2, mb: 2, mt: 1.5, px: 0.5 }}

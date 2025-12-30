@@ -17,6 +17,7 @@ export function useCarouselActiveIndex(
   const [activeIndex, setActiveIndex] = useState(initialIndex);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<Map<string, HTMLDivElement>>(new Map());
+  const didInitialScrollRef = useRef(false);
 
   // Callback to attach ref for each item
   const itemRef = useCallback(
@@ -71,6 +72,25 @@ export function useCarouselActiveIndex(
       observer.disconnect();
     };
   }, [optionIds]);
+
+  // Initial scroll to center the starting card (runs once)
+  useEffect(() => {
+    if (didInitialScrollRef.current) return;
+    if (optionIds.length === 0) return;
+
+    const initialId = optionIds[initialIndex];
+    if (!initialId) return;
+
+    const el = itemRefs.current.get(initialId);
+    if (!el) return;
+
+    didInitialScrollRef.current = true;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        el.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'auto' });
+      });
+    });
+  }, [optionIds, initialIndex]);
 
   return { activeIndex, setActiveIndex, scrollContainerRef, itemRef };
 }

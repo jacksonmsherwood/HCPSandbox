@@ -5,7 +5,7 @@ export interface OptionRoom {
   name: string;
 }
 
-export type OptionStatus = 'awaiting_approval' | 'in_progress';
+export type OptionStatus = 'awaiting_approval' | 'in_progress' | 'customer_approved';
 
 export interface EstimateOptionModel {
   id: string;

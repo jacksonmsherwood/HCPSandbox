@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Box, Typography, Button, IconButton, Card, CardContent } from '@mui/material';
 import { alpha } from '@mui/material/styles';
@@ -7,15 +8,21 @@ import { useEstimate } from '../context/EstimateContext';
 import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
 import { useCarouselActiveIndex } from '../hooks/useCarouselActiveIndex';
 import PresentationOptionCard from '../components/estimate/PresentationOptionCard';
+import PresentationBottomBar from '../components/estimate/PresentationBottomBar';
+import SignatureConfirmSheet from '../components/estimate/SignatureConfirmSheet';
 import { getOptionTotal } from '../utils/optionTotals';
+import { deriveOptionTitle } from '../utils/optionTitle';
+import { buildSherwinSearchUrlFromOption } from '../utils/sherwinSearchUrl';
 
 const CARD_GUTTER_PX = 64;
 
-export default function EstimatePresentation() {
+export default function EstimatePresentation(): React.ReactElement {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { buildEstimateDashboardRoute } = useVersionedRoutes();
-  const { estimate } = useEstimate();
+  const { estimate, updateOption, setActiveOption } = useEstimate();
+
+  const [signatureSheetOpen, setSignatureSheetOpen] = useState(false);
 
   const urlOptionId = searchParams.get('optionId');
 
@@ -42,18 +49,39 @@ export default function EstimatePresentation() {
 
   const activeOption = options[activeIndex];
   const activeTotal = activeOption ? getOptionTotal(activeOption.lineItems) : 0;
+  const isApproved = activeOption?.status === 'customer_approved';
+  const hasNoOptions = options.length === 0;
 
-  const handleBack = () => {
+  // Carousel sync: when centered option changes, update activeOption + URL
+  useEffect(() => {
+    if (activeOption && activeOption.id !== estimate.activeOptionId) {
+      setActiveOption(activeOption.id);
+      const next = new URLSearchParams(searchParams);
+      next.set('optionId', activeOption.id);
+      setSearchParams(next, { replace: true });
+    }
+  }, [activeOption, estimate.activeOptionId, setActiveOption, searchParams, setSearchParams]);
+
+  const handleBack = (): void => { navigate(buildEstimateDashboardRoute(estimate.id, { tab: 'options' })); };
+  const handleSignApprove = (): void => { if (!activeOption || isApproved) return; setSignatureSheetOpen(true); };
+  const handleCloseSheet = (): void => setSignatureSheetOpen(false);
+  const handleConfirmApproval = (): void => {
+    setSignatureSheetOpen(false);
+    if (!activeOption) return;
+    if (activeOption.status !== 'customer_approved') {
+      updateOption(activeOption.id, { status: 'customer_approved', updatedAt: new Date().toISOString() });
+    }
     navigate(buildEstimateDashboardRoute(estimate.id, { tab: 'options' }));
+  };
+  const handleOrderMaterials = (): void => {
+    if (activeOption) window.open(buildSherwinSearchUrlFromOption(activeOption), '_blank', 'noopener,noreferrer');
   };
 
   const circularButtonSx = {
     borderRadius: '50%',
     bgcolor: (theme: Theme) => alpha(theme.palette.common.white, 0.18),
     color: 'background.paper',
-    '&:hover': {
-      bgcolor: (theme: Theme) => alpha(theme.palette.common.white, 0.28),
-    },
+    '&:hover': { bgcolor: (theme: Theme) => alpha(theme.palette.common.white, 0.28) },
   };
 
   return (
@@ -125,6 +153,7 @@ export default function EstimatePresentation() {
               gap: 2,
               px: 3,
               width: '100%',
+              justifyContent: options.length === 1 ? 'center' : 'flex-start',
               '&::-webkit-scrollbar': { display: 'none' },
               scrollbarWidth: 'none',
             }}
@@ -149,50 +178,23 @@ export default function EstimatePresentation() {
         )}
       </Box>
 
-      {/* Bottom Bar */}
-      <Box
-        sx={{
-          position: 'fixed',
-          bottom: 0,
-          left: 0,
-          right: 0,
-          bgcolor: 'background.paper',
-          borderTop: '1px solid',
-          borderColor: 'divider',
-          p: 2,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-        }}
-      >
-        <Box>
-          <Typography
-            variant="caption"
-            sx={{ fontSize: '12px', color: 'text.secondary', display: 'block' }}
-          >
-            {options.length} option{options.length !== 1 ? 's' : ''}
-          </Typography>
-          <Typography variant="h6" sx={{ fontSize: '20px', fontWeight: 700 }}>
-            ${activeTotal.toFixed(2)}
-          </Typography>
-        </Box>
-        <Button
-          variant="contained"
-          sx={{
-            px: 4,
-            py: 1.5,
-            borderRadius: 20,
-            textTransform: 'none',
-            fontSize: '16px',
-            fontWeight: 600,
-            bgcolor: 'primary.main',
-            boxShadow: 'none',
-            '&:hover': { bgcolor: 'primary.dark', boxShadow: 'none' },
-          }}
-        >
-          Sign & approve
-        </Button>
-      </Box>
+      <PresentationBottomBar
+        optionCount={options.length}
+        total={activeTotal}
+        isApproved={isApproved}
+        disabled={hasNoOptions}
+        onSignApprove={handleSignApprove}
+        onOrderMaterials={handleOrderMaterials}
+      />
+
+      {activeOption && (
+        <SignatureConfirmSheet
+          open={signatureSheetOpen}
+          optionTitle={deriveOptionTitle(activeOption.title, activeOption.rooms)}
+          onCancel={handleCloseSheet}
+          onApprove={handleConfirmApproval}
+        />
+      )}
     </Box>
   );
 }

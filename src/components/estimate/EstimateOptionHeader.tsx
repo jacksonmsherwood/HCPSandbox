@@ -4,15 +4,20 @@ import {
   ChevronLeft as ChevronLeftIcon,
   MoreVert as MoreVertIcon,
 } from '@mui/icons-material';
+import type { OptionStatus } from '../../types';
+import { getStatusDisplay } from '../../utils/statusLabel';
 import StatusChip from '../common/StatusChip';
 
 interface EstimateOptionHeaderProps {
+  status: OptionStatus;
   onBack: () => void;
 }
 
 export default function EstimateOptionHeader({
+  status,
   onBack,
 }: EstimateOptionHeaderProps): React.ReactElement {
+  const { label: statusLabel, variant: statusVariant } = getStatusDisplay(status);
   return (
     <Box
       sx={{
@@ -43,9 +48,9 @@ export default function EstimateOptionHeader({
         Estimate option
       </Button>
 
-      {/* Right side - Awaiting approval chip + menu */}
+      {/* Right side - Status chip + menu */}
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-        <StatusChip label="Awaiting approval" />
+        <StatusChip label={statusLabel} variant={statusVariant} />
         <IconButton aria-label="Open menu" size="small" sx={{ p: 0.5 }}>
           <MoreVertIcon sx={{ fontSize: 24 }} />
         </IconButton>

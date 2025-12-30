@@ -3,6 +3,7 @@ import { Box, Card, Typography, Chip, IconButton } from '@mui/material';
 import { Delete as DeleteIcon } from '@mui/icons-material';
 import type { EstimateOptionModel } from '../../types';
 import { deriveOptionTitle, deriveOptionDescription } from '../../utils/optionTitle';
+import { getStatusDisplay } from '../../utils/statusLabel';
 import StatusChip from '../common/StatusChip';
 
 interface EstimateProjectCardProps {
@@ -27,7 +28,7 @@ export default function EstimateProjectCard({
 
   const displayTitle = deriveOptionTitle(option.title, option.rooms);
   const displayDescription = deriveOptionDescription(option.rooms);
-  const statusLabel = option.status === 'awaiting_approval' ? 'Awaiting approval' : 'In progress';
+  const { label: statusLabel, variant: statusVariant } = getStatusDisplay(option.status);
 
   const handleDeleteClick = (e: React.MouseEvent): void => {
     e.stopPropagation();
@@ -47,7 +48,7 @@ export default function EstimateProjectCard({
       <Box sx={{ p: 2 }}>
         {/* Header row with status chip and delete button */}
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 1.5 }}>
-          <StatusChip label={statusLabel} />
+          <StatusChip label={statusLabel} variant={statusVariant} />
           {onDelete && (
             <IconButton
               size="small"

@@ -1,5 +1,7 @@
 import { Box, Typography } from '@mui/material';
 import { Send as SendIcon, Article as ArticleIcon, ContentCopy as CopyIcon } from '@mui/icons-material';
+import type { OptionStatus } from '../../types';
+import { getStatusDisplay } from '../../utils/statusLabel';
 import HcpPillButton from '../common/HcpPillButton';
 import HcpTabs from '../common/HcpTabs';
 import StatusChip from '../common/StatusChip';
@@ -8,6 +10,7 @@ interface EstimateDashboardHeaderProps {
   estimateId: string;
   customerName: string;
   currentTab: number;
+  activeOptionStatus?: OptionStatus;
   onTabChange: (tab: number) => void;
   onPresentClick: () => void;
 }
@@ -16,9 +19,12 @@ export default function EstimateDashboardHeader({
   estimateId,
   customerName,
   currentTab,
+  activeOptionStatus,
   onTabChange,
   onPresentClick,
 }: EstimateDashboardHeaderProps): React.ReactElement {
+  const statusDisplay = activeOptionStatus ? getStatusDisplay(activeOptionStatus) : null;
+
   return (
     <Box sx={{ bgcolor: 'background.paper', flexShrink: 0 }}>
       <Box sx={{ maxWidth: 'sm', mx: 'auto', px: 3, pt: 2.5 }}>
@@ -27,7 +33,9 @@ export default function EstimateDashboardHeader({
           <Typography sx={{ fontFamily: 'Manrope', fontSize: '14px', lineHeight: '20px', color: 'text.secondary' }}>
             Estimate #{estimateId}
           </Typography>
-          <StatusChip label="Awaiting approval" />
+          {statusDisplay && (
+            <StatusChip label={statusDisplay.label} variant={statusDisplay.variant} />
+          )}
         </Box>
 
         {/* Title */}

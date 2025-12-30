@@ -13,6 +13,7 @@ import ExpirationDateSheet from '../components/estimate/ExpirationDateSheet';
 import ApprovingOptionsSheet, { type ApprovingOption } from '../components/estimate/ApprovingOptionsSheet';
 import JobTypeSheet from '../components/estimate/JobTypeSheet';
 import BusinessUnitSheet from '../components/estimate/BusinessUnitSheet';
+import { buildSherwinSearchUrlFromOption } from '../utils/sherwinSearchUrl';
 
 export default function EstimateDashboard(): React.ReactElement {
   const navigate = useNavigate();
@@ -67,33 +68,23 @@ export default function EstimateDashboard(): React.ReactElement {
     setIsApprovingOptionsOpen(false);
   };
 
-  const handleOpenJobTypeSheet = (): void => {
-    setIsJobTypeSheetOpen(true);
-  };
+  const handleOpenJobTypeSheet = (): void => setIsJobTypeSheetOpen(true);
+  const handleCloseJobTypeSheet = (): void => setIsJobTypeSheetOpen(false);
+  const handleSelectJobType = (value: string): void => { setJobType(value); setIsJobTypeSheetOpen(false); };
 
-  const handleCloseJobTypeSheet = (): void => {
-    setIsJobTypeSheetOpen(false);
-  };
+  const handleOpenBusinessUnitSheet = (): void => setIsBusinessUnitSheetOpen(true);
+  const handleCloseBusinessUnitSheet = (): void => setIsBusinessUnitSheetOpen(false);
+  const handleSelectBusinessUnit = (value: string): void => { setBusinessUnit(value); setIsBusinessUnitSheetOpen(false); };
 
-  const handleSelectJobType = (value: string): void => {
-    setJobType(value);
-    setIsJobTypeSheetOpen(false);
-  };
-
-  const handleOpenBusinessUnitSheet = (): void => {
-    setIsBusinessUnitSheetOpen(true);
-  };
-
-  const handleCloseBusinessUnitSheet = (): void => {
-    setIsBusinessUnitSheetOpen(false);
-  };
-
-  const handleSelectBusinessUnit = (value: string): void => {
-    setBusinessUnit(value);
-    setIsBusinessUnitSheetOpen(false);
+  const handleOrderMaterials = (): void => {
+    if (!activeOption) return;
+    window.open(buildSherwinSearchUrlFromOption(activeOption), '_blank', 'noopener,noreferrer');
   };
 
   const approvingOptionsDisplayText = approvingOption === 'only_one_option' ? 'Only one option' : 'Multiple options';
+
+  // Get active option for status display
+  const activeOption = estimate.options.find((o) => o.id === estimate.activeOptionId);
 
   return (
     <Box sx={{ height: '100vh', display: 'flex', flexDirection: 'column', bgcolor: 'background.default' }}>
@@ -117,6 +108,7 @@ export default function EstimateDashboard(): React.ReactElement {
           estimateId={estimate.id}
           customerName={estimate.customerName}
           currentTab={currentTab}
+          activeOptionStatus={activeOption?.status}
           onTabChange={setCurrentTab}
           onPresentClick={() => navigate(buildEstimatePresentationRoute(estimate.id, { optionId: estimate.activeOptionId }))}
         />
@@ -165,7 +157,10 @@ export default function EstimateDashboard(): React.ReactElement {
         </Box>
       </Card>
 
-      <EstimateDashboardBottomBar />
+      <EstimateDashboardBottomBar
+        isApproved={activeOption?.status === 'customer_approved'}
+        onOrderMaterials={handleOrderMaterials}
+      />
 
       <ExpirationDateSheet open={isExpirationSheetOpen} onClose={handleCloseExpirationSheet} />
       <ApprovingOptionsSheet
