@@ -92,12 +92,11 @@ export function useVersionedRoutes() {
     estimateId: string,
     opts?: CustomerProfileRouteOptions
   ): string => {
-    const prefix = version === 'v1' ? '/v1' : version === 'v2' ? '/v2' : '';
     const params = new URLSearchParams();
     params.set('estimateId', estimateId);
     if (opts?.tab) params.set('tab', opts.tab);
     if (opts?.customerId) params.set('customerId', opts.customerId);
-    return `${prefix}/customer-profile?${params.toString()}`;
+    return `${routes.CUSTOMER_PROFILE}?${params.toString()}`;
   };
 
   return {

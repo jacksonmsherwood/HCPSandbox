@@ -68,6 +68,6 @@ a {
 
 /* Accessibility: Restore focus for keyboard users */
 *:focus-visible {
-  outline: 2px solid #1976d2;
+  outline: 2px solid #0055FF; /* Brand primary blue */
   outline-offset: 2px;
 }

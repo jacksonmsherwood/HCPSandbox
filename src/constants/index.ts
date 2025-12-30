@@ -35,6 +35,7 @@ export const V1_ROUTES = {
   LINE_ITEM_DETAILS: '/v1/line-item-details',
   ADDITIONAL_ITEMS: '/v1/additional-items',
   FINAL_SUMMARY: '/v1/final-summary',
+  CUSTOMER_PROFILE: '/v1/customer-profile',
 } as const;
 
 // V2 Routes - Modern Flow
@@ -50,6 +51,7 @@ export const V2_ROUTES = {
   LINE_ITEM_DETAILS: '/v2/line-item-details',
   ADDITIONAL_ITEMS: '/v2/additional-items',
   FINAL_SUMMARY: '/v2/final-summary',
+  CUSTOMER_PROFILE: '/v2/customer-profile',
 } as const;
 
 // ==================== PRICING ====================

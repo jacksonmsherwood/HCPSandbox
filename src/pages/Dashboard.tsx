@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Container, Box, Typography } from '@mui/material';
 import { Article as ArticleIcon, Schedule as ScheduleIcon } from '@mui/icons-material';
 import HcpPillButton from '../components/common/HcpPillButton';
+import LeadCaptureModal from '../components/lead/LeadCaptureModal';
 import { V1_ROUTES, V2_ROUTES } from '../constants';
 
 /**
@@ -10,13 +12,17 @@ import { V1_ROUTES, V2_ROUTES } from '../constants';
  */
 export default function Dashboard() {
   const navigate = useNavigate();
+  const [leadModalOpen, setLeadModalOpen] = useState(false);
+  const [selectedFlow, setSelectedFlow] = useState<'modern' | 'classic' | null>(null);
 
   const handleModernFlow = () => {
-    navigate(V2_ROUTES.ESTIMATES);
+    setSelectedFlow('modern');
+    setLeadModalOpen(true);
   };
 
   const handleClassicFlow = () => {
-    navigate(V1_ROUTES.ESTIMATES);
+    setSelectedFlow('classic');
+    setLeadModalOpen(true);
   };
 
   return (
@@ -74,6 +80,20 @@ export default function Dashboard() {
           Sherwin-Williams – Classic Flow
         </HcpPillButton>
       </Box>
+
+      <LeadCaptureModal
+        open={leadModalOpen}
+        flow={selectedFlow}
+        onCancel={() => {
+          setLeadModalOpen(false);
+          setSelectedFlow(null);
+        }}
+        onSubmit={(flow) => {
+          setLeadModalOpen(false);
+          setSelectedFlow(null);
+          navigate(flow === 'modern' ? V2_ROUTES.ESTIMATES : V1_ROUTES.ESTIMATES);
+        }}
+      />
     </Container>
   );
 }
