@@ -19,12 +19,13 @@ export default function EstimateOptionsTab({
 }: EstimateOptionsTabProps): React.ReactElement {
   return (
     <>
-      {/* Sherwin-Williams Banner */}
+      {/* Sherwin-Williams Banner - raw SVG with built-in styling */}
       <Box sx={{ mb: 2, py: 1.25 }}>
         <Box
           component="img"
-          src="/images/sherwin-williams-colored.svg"
+          src="/images/Sherwin-williams.svg"
           alt="Sherwin-Williams"
+          loading="eager"
           sx={{ width: '100%', height: { xs: 64, sm: 72 }, objectFit: 'contain', display: 'block' }}
         />
       </Box>

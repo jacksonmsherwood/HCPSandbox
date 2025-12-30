@@ -24,3 +24,12 @@ export function getFirstRoomImage(roomNames: string[]): string {
   if (roomNames.length === 0) return DEFAULT_ROOM_IMAGE;
   return getRoomImage(roomNames[0]);
 }
+
+/**
+ * Get images for all rooms (for hero collage)
+ * Returns array of image paths matching the room names
+ */
+export function getRoomImages(roomNames: string[]): string[] {
+  if (roomNames.length === 0) return [DEFAULT_ROOM_IMAGE];
+  return roomNames.map(getRoomImage);
+}

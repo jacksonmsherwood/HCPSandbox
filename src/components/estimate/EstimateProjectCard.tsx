@@ -26,9 +26,23 @@ export default function EstimateProjectCard({
     fontWeight: 500,
   };
 
+  const roomChipSx = {
+    height: '24px',
+    bgcolor: 'action.selected',
+    color: 'text.primary',
+    fontFamily: 'Manrope',
+    fontSize: '12px',
+    fontWeight: 500,
+  };
+
   const displayTitle = deriveOptionTitle(option.title, option.rooms);
   const displayDescription = deriveOptionDescription(option.rooms);
   const { label: statusLabel, variant: statusVariant } = getStatusDisplay(option.status);
+
+  // Room chips: show first 2, then "+N more" if >2
+  const roomNames = option.rooms.map((r) => r.name);
+  const displayedRooms = roomNames.slice(0, 2);
+  const moreCount = roomNames.length - 2;
 
   const handleDeleteClick = (e: React.MouseEvent): void => {
     e.stopPropagation();
@@ -38,10 +52,9 @@ export default function EstimateProjectCard({
   return (
     <Card
       sx={{
-        boxShadow: 1,
+        boxShadow: 'none',
         borderRadius: 3,
         cursor: 'pointer',
-        '&:hover': { boxShadow: 2 },
       }}
       onClick={onClick}
     >
@@ -69,7 +82,7 @@ export default function EstimateProjectCard({
         </Typography>
 
         {/* Content Row with Square Image */}
-        <Box sx={{ display: 'flex', gap: 2, mb: 2.5 }}>
+        <Box sx={{ display: 'flex', gap: 2, mb: 2 }}>
           <Box
             component="img"
             src="/images/paintbrush-icon.png"
@@ -82,6 +95,18 @@ export default function EstimateProjectCard({
             {displayDescription}
           </Typography>
         </Box>
+
+        {/* Room Chips */}
+        {roomNames.length > 0 && (
+          <Box sx={{ display: 'flex', gap: 0.75, flexWrap: 'wrap', mb: 1.5 }}>
+            {displayedRooms.map((name) => (
+              <Chip key={name} label={name} size="small" sx={roomChipSx} />
+            ))}
+            {moreCount > 0 && (
+              <Chip label={`+${moreCount} more`} size="small" sx={roomChipSx} />
+            )}
+          </Box>
+        )}
 
         {/* Tags */}
         <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
