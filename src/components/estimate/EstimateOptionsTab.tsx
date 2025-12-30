@@ -20,15 +20,10 @@ export default function EstimateOptionsTab({
   return (
     <>
       {/* Sherwin-Williams Banner */}
-      <Box
-        sx={{
-          mb: 2,
-          py: 1.25,
-        }}
-      >
+      <Box sx={{ mb: 2, py: 1.25 }}>
         <Box
           component="img"
-          src="/images/sherwin-williams.svg"
+          src="/images/sherwin-williams-colored.svg"
           alt="Sherwin-Williams"
           sx={{ width: '100%', height: { xs: 64, sm: 72 }, objectFit: 'contain', display: 'block' }}
         />
