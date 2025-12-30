@@ -1,9 +1,6 @@
 import React from 'react';
 import { Box, IconButton } from '@mui/material';
-import {
-  ArrowBack as ArrowBackIcon,
-  MoreVert as MoreVertIcon,
-} from '@mui/icons-material';
+import { ArrowBack as ArrowBackIcon, MoreVert as MoreVertIcon } from '@mui/icons-material';
 
 interface EstimateDashboardHeroProps {
   onBack: () => void;

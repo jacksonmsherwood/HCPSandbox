@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { SwipeableDrawer, Box, Typography, Button, ButtonBase } from '@mui/material';
 import { Check as CheckIcon } from '@mui/icons-material';
 
@@ -47,12 +47,15 @@ export default function ApprovingOptionsSheet({
   onSave,
 }: ApprovingOptionsSheetProps): React.ReactElement {
   const [draft, setDraft] = useState<ApprovingOption>(value);
+  const wasOpenRef = useRef(false);
 
-  // Reset draft when sheet opens (snaps back to saved selection if user cancelled)
+  // Reset draft only on rising edge (closed → open)
   useEffect(() => {
-    if (open) {
+    if (open && !wasOpenRef.current) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- rising edge guard prevents cascading renders
       setDraft(value);
     }
+    wasOpenRef.current = open;
   }, [open, value]);
 
   const handleSave = (): void => {
@@ -70,17 +73,45 @@ export default function ApprovingOptionsSheet({
       PaperProps={{ sx: { borderRadius: '24px 24px 0 0', maxWidth: 600, mx: 'auto' } }}
     >
       {/* Pull Handle */}
-      <Box sx={{ width: 40, height: 4, bgcolor: 'divider', borderRadius: 2, mx: 'auto', mt: 1.5, mb: 1 }} />
+      <Box
+        sx={{
+          width: 40,
+          height: 4,
+          bgcolor: 'divider',
+          borderRadius: 2,
+          mx: 'auto',
+          mt: 1.5,
+          mb: 1,
+        }}
+      />
 
       {/* Header: Cancel | Title | Save */}
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: 1, pb: 1 }}>
-        <Button variant="text" color="primary" onClick={onCancel} sx={{ textTransform: 'none', fontSize: '17px', fontWeight: 500 }}>
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          px: 1,
+          pb: 1,
+        }}
+      >
+        <Button
+          variant="text"
+          color="primary"
+          onClick={onCancel}
+          sx={{ textTransform: 'none', fontSize: '17px', fontWeight: 500 }}
+        >
           Cancel
         </Button>
         <Typography sx={{ fontSize: '18px', fontWeight: 600, color: 'text.primary' }}>
           Approving options
         </Typography>
-        <Button variant="text" color="primary" onClick={handleSave} sx={{ textTransform: 'none', fontSize: '17px', fontWeight: 500 }}>
+        <Button
+          variant="text"
+          color="primary"
+          onClick={handleSave}
+          sx={{ textTransform: 'none', fontSize: '17px', fontWeight: 500 }}
+        >
           Save
         </Button>
       </Box>

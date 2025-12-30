@@ -107,8 +107,13 @@ export default function SectionContainer({
           {title}
           {amount !== undefined && (
             <>
-              <Box component="span" sx={{ color: 'text.secondary' }}> • </Box>
-              <Box component="span" sx={{ fontWeight: 700 }}>${amount.toFixed(2)}</Box>
+              <Box component="span" sx={{ color: 'text.secondary' }}>
+                {' '}
+                •{' '}
+              </Box>
+              <Box component="span" sx={{ fontWeight: 700 }}>
+                ${amount.toFixed(2)}
+              </Box>
             </>
           )}
         </Typography>

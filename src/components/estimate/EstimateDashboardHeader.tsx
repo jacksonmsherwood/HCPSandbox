@@ -1,5 +1,9 @@
 import { Box, Typography } from '@mui/material';
-import { Send as SendIcon, Article as ArticleIcon, ContentCopy as CopyIcon } from '@mui/icons-material';
+import {
+  Send as SendIcon,
+  Article as ArticleIcon,
+  ContentCopy as CopyIcon,
+} from '@mui/icons-material';
 import type { OptionStatus } from '../../types';
 import { getStatusDisplay } from '../../utils/statusLabel';
 import HcpPillButton from '../common/HcpPillButton';
@@ -30,7 +34,14 @@ export default function EstimateDashboardHeader({
       <Box sx={{ maxWidth: 'sm', mx: 'auto', px: 3, pt: 2.5 }}>
         {/* Estimate # + Status Chip Row */}
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
-          <Typography sx={{ fontFamily: 'Manrope', fontSize: '14px', lineHeight: '20px', color: 'text.secondary' }}>
+          <Typography
+            sx={{
+              fontFamily: 'Manrope',
+              fontSize: '14px',
+              lineHeight: '20px',
+              color: 'text.secondary',
+            }}
+          >
             Estimate #{estimateId}
           </Typography>
           {statusDisplay && (
@@ -54,7 +65,9 @@ export default function EstimateDashboardHeader({
 
         {/* Action Buttons */}
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, pb: 2.5 }}>
-          <HcpPillButton startIcon={<ArticleIcon />} onClick={onPresentClick}>Present</HcpPillButton>
+          <HcpPillButton startIcon={<ArticleIcon />} onClick={onPresentClick}>
+            Present
+          </HcpPillButton>
           <HcpPillButton startIcon={<SendIcon />}>Send</HcpPillButton>
           <HcpPillButton startIcon={<CopyIcon />}>Copy to Job</HcpPillButton>
         </Box>

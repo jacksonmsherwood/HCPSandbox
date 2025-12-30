@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   SwipeableDrawer,
   Box,
@@ -33,12 +33,15 @@ export default function RoomSelectionDrawer({
   initialSelectedRooms = [],
 }: RoomSelectionDrawerProps): React.ReactElement {
   const [selectedRooms, setSelectedRooms] = useState<Room[]>([]);
+  const wasOpenRef = useRef(false);
 
-  // Rehydrate selections when drawer opens with initial rooms (back navigation)
+  // Rehydrate selections only on rising edge (closed → open)
   useEffect(() => {
-    if (open && initialSelectedRooms.length > 0) {
+    if (open && !wasOpenRef.current && initialSelectedRooms.length > 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- rising edge guard prevents cascading renders
       setSelectedRooms(initialSelectedRooms);
     }
+    wasOpenRef.current = open;
   }, [open, initialSelectedRooms]);
 
   const handleDrawerClose = (_event: unknown, reason?: string): void => {
@@ -92,7 +95,15 @@ export default function RoomSelectionDrawer({
     >
       {/* Pull Handle */}
       <Box
-        sx={{ width: 40, height: 4, bgcolor: 'divider', borderRadius: 2, mx: 'auto', mt: 1.5, mb: 1.5 }}
+        sx={{
+          width: 40,
+          height: 4,
+          bgcolor: 'divider',
+          borderRadius: 2,
+          mx: 'auto',
+          mt: 1.5,
+          mb: 1.5,
+        }}
       />
       {/* Header Row */}
       <Box sx={{ display: 'flex', alignItems: 'center', px: 2, pb: 2 }}>
@@ -106,7 +117,6 @@ export default function RoomSelectionDrawer({
         >
           <ChevronLeftIcon />
         </IconButton>
-
         <Typography
           sx={{
             flex: 1,

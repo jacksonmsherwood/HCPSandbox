@@ -1,9 +1,6 @@
 import React from 'react';
 import { Box, Button, IconButton } from '@mui/material';
-import {
-  ChevronLeft as ChevronLeftIcon,
-  MoreVert as MoreVertIcon,
-} from '@mui/icons-material';
+import { ChevronLeft as ChevronLeftIcon, MoreVert as MoreVertIcon } from '@mui/icons-material';
 import type { OptionStatus } from '../../types';
 import { getStatusDisplay } from '../../utils/statusLabel';
 import StatusChip from '../common/StatusChip';

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { SwipeableDrawer, Box, Typography, Button } from '@mui/material';
 
 interface SignatureConfirmSheetProps {
@@ -15,10 +15,15 @@ export default function SignatureConfirmSheet({
   onApprove,
 }: SignatureConfirmSheetProps): React.ReactElement {
   const [hasSigned, setHasSigned] = useState(false);
+  const wasOpenRef = useRef(false);
 
-  // Reset signature state when sheet opens
+  // Reset signature state only on rising edge (closed → open)
   useEffect(() => {
-    if (open) setHasSigned(false);
+    if (open && !wasOpenRef.current) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- rising edge guard prevents cascading renders
+      setHasSigned(false);
+    }
+    wasOpenRef.current = open;
   }, [open]);
 
   return (
@@ -32,10 +37,28 @@ export default function SignatureConfirmSheet({
       PaperProps={{ sx: { borderRadius: '24px 24px 0 0', maxWidth: 600, mx: 'auto' } }}
     >
       {/* Pull Handle */}
-      <Box sx={{ width: 40, height: 4, bgcolor: 'divider', borderRadius: 2, mx: 'auto', mt: 1.5, mb: 1 }} />
+      <Box
+        sx={{
+          width: 40,
+          height: 4,
+          bgcolor: 'divider',
+          borderRadius: 2,
+          mx: 'auto',
+          mt: 1.5,
+          mb: 1,
+        }}
+      />
 
       {/* Header: Cancel | Title | Spacer */}
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: 1, pb: 1 }}>
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          px: 1,
+          pb: 1,
+        }}
+      >
         <Button
           variant="text"
           color="primary"
@@ -85,7 +108,10 @@ export default function SignatureConfirmSheet({
               </Typography>
               <Button
                 size="small"
-                onClick={(e) => { e.stopPropagation(); setHasSigned(false); }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setHasSigned(false);
+                }}
                 sx={{ mt: 1, textTransform: 'none', fontSize: '12px' }}
               >
                 Clear

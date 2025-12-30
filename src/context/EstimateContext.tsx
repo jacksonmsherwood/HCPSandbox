@@ -1,30 +1,10 @@
-import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import type { ReactNode } from 'react';
 import type { Estimate, LineItem, EstimateOptionModel, OptionRoom } from '../types';
 import { INITIAL_ESTIMATE } from '../data/mockData';
 import { storage } from '../utils/storage';
 import { STORAGE_KEYS, LABOR_PERCENTAGE, MATERIAL_PERCENTAGE } from '../constants';
-
-interface EstimateContextType {
-  estimate: Estimate;
-  // Legacy line item functions (operate on active option)
-  addLineItem: (lineItem: LineItem) => void;
-  updateLineItem: (id: string, lineItem: LineItem) => void;
-  removeLineItem: (id: string) => void;
-  calculateTotals: () => void;
-  resetEstimate: () => void;
-  setEstimate: (estimate: Estimate) => void;
-  // Option CRUD functions
-  createOption: () => string;
-  deleteOption: (optionId: string) => void;
-  setActiveOption: (optionId: string) => void;
-  updateOption: (optionId: string, updates: Partial<EstimateOptionModel>) => void;
-  replaceOptionLineItems: (optionId: string, lineItems: LineItem[]) => void;
-  setOptionRooms: (optionId: string, rooms: OptionRoom[]) => void;
-  getActiveOption: () => EstimateOptionModel | undefined;
-}
-
-const EstimateContext = createContext<EstimateContextType | undefined>(undefined);
+import { EstimateContext } from './estimateContextDef';
 
 const createEmptyEstimate = (): Estimate => ({
   ...INITIAL_ESTIMATE,
@@ -187,12 +167,4 @@ export const EstimateProvider = ({ children }: { children: ReactNode }) => {
       {children}
     </EstimateContext.Provider>
   );
-};
-
-export const useEstimate = () => {
-  const context = useContext(EstimateContext);
-  if (!context) {
-    throw new Error('useEstimate must be used within EstimateProvider');
-  }
-  return context;
 };

@@ -69,7 +69,10 @@ export default function RoomConfigSummary({
           borderColor: 'divider',
         }}
       >
-        <Typography variant="body1" sx={{ fontSize: '16px', fontWeight: 600, color: 'text.primary' }}>
+        <Typography
+          variant="body1"
+          sx={{ fontSize: '16px', fontWeight: 600, color: 'text.primary' }}
+        >
           Service total
         </Typography>
         <Typography variant="body1" sx={{ fontSize: '18px', fontWeight: 700 }}>

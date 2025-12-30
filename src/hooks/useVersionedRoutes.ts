@@ -33,8 +33,8 @@ export function useVersionedRoutes() {
   const version: AppVersion = location.pathname.startsWith('/v1')
     ? 'v1'
     : location.pathname.startsWith('/v2')
-    ? 'v2'
-    : 'legacy';
+      ? 'v2'
+      : 'legacy';
 
   // Legacy routes map to V2 (Modern Flow)
   const routes = version === 'v1' ? V1_ROUTES : V2_ROUTES;

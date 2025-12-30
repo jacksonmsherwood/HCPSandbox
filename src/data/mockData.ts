@@ -18,22 +18,22 @@ export const MOCK_SERVICE_TEMPLATES: ServiceTemplate[] = [
   {
     id: '1',
     name: 'Interior Painting',
-    description: 'Complete interior paint services for all rooms'
+    description: 'Complete interior paint services for all rooms',
   },
   {
     id: '2',
     name: 'Exterior Painting',
-    description: 'Exterior surfaces and trim painting'
+    description: 'Exterior surfaces and trim painting',
   },
   {
     id: '3',
     name: 'Inspections & Diagnostics',
-    description: 'Surface assessment and prep evaluation'
+    description: 'Surface assessment and prep evaluation',
   },
   {
     id: '4',
     name: 'Add-ons & Accessories',
-    description: 'Additional services and materials'
+    description: 'Additional services and materials',
   },
 ];
 

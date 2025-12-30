@@ -49,12 +49,7 @@ export default function ColorSwatch({ color, selected, onSelect }: ColorSwatchPr
       </Box>
 
       {/* Radio Button */}
-      <Radio
-        checked={selected}
-        onChange={onSelect}
-        value={color.id}
-        sx={{ marginLeft: 1 }}
-      />
+      <Radio checked={selected} onChange={onSelect} value={color.id} sx={{ marginLeft: 1 }} />
     </Box>
   );
 }

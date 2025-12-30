@@ -7,14 +7,18 @@ interface StatusChipProps {
   variant?: 'primary' | 'success';
 }
 
-export default function StatusChip({ label, variant = 'primary' }: StatusChipProps): React.ReactElement {
+export default function StatusChip({
+  label,
+  variant = 'primary',
+}: StatusChipProps): React.ReactElement {
   return (
     <Chip
       label={label}
       size="small"
       aria-label={`Status: ${label}`}
       sx={(theme) => {
-        const color = variant === 'success' ? theme.palette.success.main : theme.palette.primary.main;
+        const color =
+          variant === 'success' ? theme.palette.success.main : theme.palette.primary.main;
         return {
           bgcolor: alpha(color, 0.08),
           border: 'none',

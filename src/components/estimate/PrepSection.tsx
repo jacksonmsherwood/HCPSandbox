@@ -1,4 +1,12 @@
-import { Box, Typography, IconButton, TextField, FormControl, Select, MenuItem } from '@mui/material';
+import {
+  Box,
+  Typography,
+  IconButton,
+  TextField,
+  FormControl,
+  Select,
+  MenuItem,
+} from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material';
 import { Close as CloseIcon } from '@mui/icons-material';
 
@@ -33,7 +41,9 @@ export default function PrepSection({
   return (
     <Box sx={{ px: 1, mb: 2 }}>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
-        <Typography sx={{ fontSize: '16px', fontWeight: 500, color: 'text.primary', lineHeight: 1.2 }}>
+        <Typography
+          sx={{ fontSize: '16px', fontWeight: 500, color: 'text.primary', lineHeight: 1.2 }}
+        >
           Prep
         </Typography>
         <IconButton
@@ -55,7 +65,10 @@ export default function PrepSection({
       {/* Hourly rate + Hours row */}
       <Box sx={{ display: 'flex', gap: 1, mb: 1.5 }}>
         <Box sx={{ flex: 1 }}>
-          <Typography variant="caption" sx={{ fontSize: '12px', color: 'text.secondary', mb: 0.5, display: 'block' }}>
+          <Typography
+            variant="caption"
+            sx={{ fontSize: '12px', color: 'text.secondary', mb: 0.5, display: 'block' }}
+          >
             Hourly rate
           </Typography>
           <TextField
@@ -66,24 +79,21 @@ export default function PrepSection({
             fullWidth
             slotProps={{
               input: {
-                startAdornment: (
-                  <Typography sx={{ color: 'text.primary', mr: 0.5 }}>$</Typography>
-                ),
+                startAdornment: <Typography sx={{ color: 'text.primary', mr: 0.5 }}>$</Typography>,
               },
             }}
             sx={{ '& .MuiOutlinedInput-root': { fontSize: '14px' } }}
           />
         </Box>
         <Box sx={{ flex: 1 }}>
-          <Typography variant="caption" sx={{ fontSize: '12px', color: 'text.secondary', mb: 0.5, display: 'block' }}>
+          <Typography
+            variant="caption"
+            sx={{ fontSize: '12px', color: 'text.secondary', mb: 0.5, display: 'block' }}
+          >
             Hours
           </Typography>
           <FormControl size="small" fullWidth>
-            <Select
-              value={String(hours)}
-              onChange={handleHoursChange}
-              sx={{ fontSize: '14px' }}
-            >
+            <Select value={String(hours)} onChange={handleHoursChange} sx={{ fontSize: '14px' }}>
               {HOURS_OPTIONS.map((opt) => (
                 <MenuItem key={opt} value={String(opt)}>
                   {opt.toFixed(1)}

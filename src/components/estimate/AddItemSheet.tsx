@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { SwipeableDrawer, Box, Typography, IconButton, List, Divider, Button } from '@mui/material';
 import { Close as CloseIcon, Add as AddIcon } from '@mui/icons-material';
 import SelectableRow from './SelectableRow';
@@ -23,14 +23,18 @@ export default function AddItemSheet({
   const [selectedBaseboards, setSelectedBaseboards] = useState(false);
   const [selectedWindows, setSelectedWindows] = useState(false);
   const [selectedPrep, setSelectedPrep] = useState(false);
+  const wasOpenRef = useRef(false);
 
-  // Reset selections when sheet opens
+  // Reset selections only on rising edge (closed → open)
   useEffect(() => {
-    if (open) {
+    if (open && !wasOpenRef.current) {
+      /* eslint-disable react-hooks/set-state-in-effect -- rising edge guard prevents cascading renders */
       setSelectedBaseboards(false);
       setSelectedWindows(false);
       setSelectedPrep(false);
+      /* eslint-enable react-hooks/set-state-in-effect */
     }
+    wasOpenRef.current = open;
   }, [open]);
 
   const handleDrawerClose = (_event: unknown, reason?: string): void => {
@@ -44,7 +48,8 @@ export default function AddItemSheet({
   };
 
   const hasSelection = selectedBaseboards || selectedWindows || selectedPrep;
-  const hasAvailableItems = !baseboardsAlreadyEnabled || !windowsAlreadyEnabled || !prepAlreadyEnabled;
+  const hasAvailableItems =
+    !baseboardsAlreadyEnabled || !windowsAlreadyEnabled || !prepAlreadyEnabled;
 
   return (
     <SwipeableDrawer
@@ -74,7 +79,15 @@ export default function AddItemSheet({
     >
       {/* Pull Handle */}
       <Box
-        sx={{ width: 40, height: 4, bgcolor: 'divider', borderRadius: 2, mx: 'auto', mt: 1.5, mb: 1.5 }}
+        sx={{
+          width: 40,
+          height: 4,
+          bgcolor: 'divider',
+          borderRadius: 2,
+          mx: 'auto',
+          mt: 1.5,
+          mb: 1.5,
+        }}
       />
 
       {/* Header Row */}
@@ -89,7 +102,6 @@ export default function AddItemSheet({
         >
           <CloseIcon />
         </IconButton>
-
         <Typography
           sx={{
             flex: 1,
@@ -108,22 +120,36 @@ export default function AddItemSheet({
       <List disablePadding sx={{ flex: 1 }}>
         {!baseboardsAlreadyEnabled && (
           <>
-            <SelectableRow label="Baseboards" selected={selectedBaseboards} onToggle={() => setSelectedBaseboards(!selectedBaseboards)} />
+            <SelectableRow
+              label="Baseboards"
+              selected={selectedBaseboards}
+              onToggle={() => setSelectedBaseboards(!selectedBaseboards)}
+            />
             <Divider />
           </>
         )}
         {!windowsAlreadyEnabled && (
           <>
-            <SelectableRow label="Windows" selected={selectedWindows} onToggle={() => setSelectedWindows(!selectedWindows)} />
+            <SelectableRow
+              label="Windows"
+              selected={selectedWindows}
+              onToggle={() => setSelectedWindows(!selectedWindows)}
+            />
             <Divider />
           </>
         )}
         {!prepAlreadyEnabled && (
-          <SelectableRow label="Prep" selected={selectedPrep} onToggle={() => setSelectedPrep(!selectedPrep)} />
+          <SelectableRow
+            label="Prep"
+            selected={selectedPrep}
+            onToggle={() => setSelectedPrep(!selectedPrep)}
+          />
         )}
         {!hasAvailableItems && (
           <Box sx={{ p: 3, textAlign: 'center' }}>
-            <Typography sx={{ color: 'text.secondary' }}>All optional items are already added to this room.</Typography>
+            <Typography sx={{ color: 'text.secondary' }}>
+              All optional items are already added to this room.
+            </Typography>
           </Box>
         )}
       </List>

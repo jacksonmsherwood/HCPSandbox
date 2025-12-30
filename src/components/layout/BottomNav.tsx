@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { BottomNavigation, BottomNavigationAction, Paper } from '@mui/material';
 import HomeIcon from '@mui/icons-material/Home';
@@ -10,18 +9,15 @@ import { useVersionedRoutes } from '../../hooks/useVersionedRoutes';
  * Mobile-friendly bottom navigation component
  * Provides easy access to main estimate sections
  */
-const BottomNav = () => {
+const BottomNav = (): React.ReactElement => {
   const navigate = useNavigate();
   const location = useLocation();
   const { routes } = useVersionedRoutes();
-  const [value, setValue] = useState(location.pathname);
 
-  useEffect(() => {
-    setValue(location.pathname);
-  }, [location.pathname]);
+  // Derive value directly from pathname (no state needed)
+  const value = location.pathname;
 
-  const handleChange = (_event: React.SyntheticEvent, newValue: string) => {
-    setValue(newValue);
+  const handleChange = (_event: React.SyntheticEvent, newValue: string): void => {
     navigate(newValue);
   };
 
@@ -40,8 +36,16 @@ const BottomNav = () => {
     >
       <BottomNavigation value={value} onChange={handleChange} showLabels>
         <BottomNavigationAction label="Overview" value={routes.ESTIMATES} icon={<HomeIcon />} />
-        <BottomNavigationAction label="Options" value={routes.ESTIMATE_OPTION} icon={<ListIcon />} />
-        <BottomNavigationAction label="Summary" value={routes.FINAL_SUMMARY} icon={<ReceiptIcon />} />
+        <BottomNavigationAction
+          label="Options"
+          value={routes.ESTIMATE_OPTION}
+          icon={<ListIcon />}
+        />
+        <BottomNavigationAction
+          label="Summary"
+          value={routes.FINAL_SUMMARY}
+          icon={<ReceiptIcon />}
+        />
       </BottomNavigation>
     </Paper>
   );

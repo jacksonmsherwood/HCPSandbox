@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Container, Box, Typography, Button } from '@mui/material';
-import { useEstimate } from '../context/EstimateContext';
+import { useEstimate } from '../hooks/useEstimate';
 import { DEFAULT_ESTIMATE_ID } from '../constants';
 import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
 import { useServiceFlow } from '../hooks/useServiceFlow';
@@ -34,7 +34,9 @@ export default function EstimateOption(): React.ReactElement {
   // Redirect to dashboard Options tab if no valid option
   useEffect(() => {
     if (!optionId || !option) {
-      navigate(buildEstimateDashboardRoute(DEFAULT_ESTIMATE_ID, { tab: 'options' }), { replace: true });
+      navigate(buildEstimateDashboardRoute(DEFAULT_ESTIMATE_ID, { tab: 'options' }), {
+        replace: true,
+      });
     }
   }, [optionId, option, navigate, buildEstimateDashboardRoute]);
 
@@ -44,6 +46,7 @@ export default function EstimateOption(): React.ReactElement {
   // Auto-expand services when line items exist
   useEffect(() => {
     if (lineItems.length > 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional auto-expand on first items
       setServicesExpanded(true);
     }
   }, [lineItems.length]);
@@ -82,28 +85,55 @@ export default function EstimateOption(): React.ReactElement {
   // Show loading state while redirecting (if no valid option)
   if (!option) {
     return (
-      <Box sx={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <Box
+        sx={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+      >
         <Typography color="text.secondary">Redirecting...</Typography>
       </Box>
     );
   }
 
   return (
-    <Box sx={{ height: '100vh', overflowY: 'auto', overflowX: 'hidden', bgcolor: 'background.default' }}>
+    <Box
+      sx={{
+        height: '100vh',
+        overflowY: 'auto',
+        overflowX: 'hidden',
+        bgcolor: 'background.default',
+      }}
+    >
       {/* Top Shell - White background */}
       <Box sx={{ bgcolor: 'background.paper' }}>
         <Container maxWidth="sm" sx={{ py: 0 }}>
           <EstimateOptionHeader status={option.status} onBack={handleBack} />
           <Typography
             variant="h5"
-            sx={{ fontFamily: 'Manrope', fontWeight: 700, fontSize: '24px', lineHeight: 1.2, mb: 2, mt: 1.5, px: 0.5 }}
+            sx={{
+              fontFamily: 'Manrope',
+              fontWeight: 700,
+              fontSize: '24px',
+              lineHeight: 1.2,
+              mb: 2,
+              mt: 1.5,
+              px: 0.5,
+            }}
           >
             {displayTitle}
           </Typography>
           <Button
             variant="contained"
             onClick={handleBack}
-            sx={{ mb: 2, borderRadius: 20, py: 1, px: 4, textTransform: 'none', fontSize: '15px', fontWeight: 600, boxShadow: 'none', '&:hover': { boxShadow: 'none' } }}
+            sx={{
+              mb: 2,
+              borderRadius: 20,
+              py: 1,
+              px: 4,
+              textTransform: 'none',
+              fontSize: '15px',
+              fontWeight: 600,
+              boxShadow: 'none',
+              '&:hover': { boxShadow: 'none' },
+            }}
           >
             Approve
           </Button>

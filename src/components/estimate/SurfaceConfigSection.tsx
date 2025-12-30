@@ -46,7 +46,9 @@ export default function SurfaceConfigSection({
   return (
     <Box sx={{ px: 1, mb: 2 }}>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
-        <Typography sx={{ fontSize: '16px', fontWeight: 500, color: 'text.primary', lineHeight: 1.2 }}>
+        <Typography
+          sx={{ fontSize: '16px', fontWeight: 500, color: 'text.primary', lineHeight: 1.2 }}
+        >
           {title}
         </Typography>
         {onRemove && (
@@ -89,18 +91,16 @@ export default function SurfaceConfigSection({
           </Select>
         </FormControl>
 
-        <ColorSelector
-          value={colorCode}
-          colors={colors}
-          onChange={onColorChange}
-          label="Color"
-        />
+        <ColorSelector value={colorCode} colors={colors} onChange={onColorChange} label="Color" />
       </Box>
 
       {/* Selected Color Name */}
       {selectedColor && (
         <Box sx={{ mb: 1.5 }}>
-          <Typography variant="body2" sx={{ fontSize: '14px', fontWeight: 500, color: 'text.primary' }}>
+          <Typography
+            variant="body2"
+            sx={{ fontSize: '14px', fontWeight: 500, color: 'text.primary' }}
+          >
             {selectedColor.name}
           </Typography>
         </Box>

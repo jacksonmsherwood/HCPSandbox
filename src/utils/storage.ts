@@ -12,7 +12,7 @@ export const storage = {
   get<T>(key: string, defaultValue?: T): T | null {
     try {
       const item = localStorage.getItem(STORAGE_PREFIX + key);
-      return item ? JSON.parse(item) : defaultValue ?? null;
+      return item ? JSON.parse(item) : (defaultValue ?? null);
     } catch (error) {
       console.error(`Error reading from localStorage: ${key}`, error);
       return defaultValue ?? null;

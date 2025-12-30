@@ -10,10 +10,7 @@ import {
   ListItemText,
   Divider,
 } from '@mui/material';
-import {
-  Close as CloseIcon,
-  ChevronRight as ChevronRightIcon,
-} from '@mui/icons-material';
+import { Close as CloseIcon, ChevronRight as ChevronRightIcon } from '@mui/icons-material';
 import { MOCK_SERVICE_TEMPLATES } from '../../data/mockData';
 
 interface TemplateSelectionDrawerProps {

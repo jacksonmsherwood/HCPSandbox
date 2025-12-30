@@ -19,7 +19,8 @@ export default function ColorSelection() {
   const handleAdd = () => {
     // In a real app, you'd pass the selected color back to the configuration screen
     // For now, we'll just navigate back
-    const returnTo = (location.state as { returnTo?: string } | null)?.returnTo || routes.ROOM_SELECTION;
+    const returnTo =
+      (location.state as { returnTo?: string } | null)?.returnTo || routes.ROOM_SELECTION;
     navigate(returnTo, {
       state: { selectedColor },
     });

@@ -18,7 +18,9 @@ function normalizeRoomName(name: string): string {
 }
 
 /** Group line items by normalized room name, preserving original display name */
-function groupLineItemsByRoom(lineItems: LineItem[]): { key: string; displayName: string; items: LineItem[] }[] {
+function groupLineItemsByRoom(
+  lineItems: LineItem[]
+): { key: string; displayName: string; items: LineItem[] }[] {
   const groups = new Map<string, { displayName: string; items: LineItem[] }>();
 
   for (const item of lineItems) {
@@ -91,7 +93,10 @@ export default function PresentationOptionCard({
 
       <CardContent sx={{ p: 3, display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
         {/* Title (fixed, outside scroll) */}
-        <Typography variant="h6" sx={{ fontSize: '18px', fontWeight: 600, mb: 2, textAlign: 'center' }}>
+        <Typography
+          variant="h6"
+          sx={{ fontSize: '18px', fontWeight: 600, mb: 2, textAlign: 'center' }}
+        >
           {displayTitle}
         </Typography>
 
@@ -133,7 +138,10 @@ export default function PresentationOptionCard({
             <Typography variant="body1" sx={{ fontSize: '16px', color: 'text.secondary' }}>
               Total
             </Typography>
-            <Typography variant="h4" sx={{ fontSize: '28px', fontWeight: 700, color: 'text.primary' }}>
+            <Typography
+              variant="h4"
+              sx={{ fontSize: '28px', fontWeight: 700, color: 'text.primary' }}
+            >
               ${total.toFixed(2)}
             </Typography>
           </Box>

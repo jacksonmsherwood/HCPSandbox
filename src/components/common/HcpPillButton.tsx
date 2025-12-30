@@ -69,7 +69,7 @@ export default function HcpPillButton({
 
         // Spacing (touch-friendly)
         py: 1.25, // 10px top/bottom
-        px: 2.5,  // 20px left/right
+        px: 2.5, // 20px left/right
 
         // Icon sizing
         '& .MuiButton-startIcon': {

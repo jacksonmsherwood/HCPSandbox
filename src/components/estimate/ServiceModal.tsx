@@ -1,10 +1,6 @@
 import React from 'react';
 import { Modal, Backdrop, Box, Button, useTheme } from '@mui/material';
-import {
-  Add as AddIcon,
-  Description as DocumentIcon,
-  Mic as MicIcon,
-} from '@mui/icons-material';
+import { Add as AddIcon, Description as DocumentIcon, Mic as MicIcon } from '@mui/icons-material';
 
 interface ServiceModalProps {
   open: boolean;
@@ -71,21 +67,11 @@ export default function ServiceModal({
           boxShadow: 24,
         }}
       >
-        <Button
-          fullWidth
-          startIcon={<DocumentIcon />}
-          onClick={onFromTemplate}
-          sx={buttonSx}
-        >
+        <Button fullWidth startIcon={<DocumentIcon />} onClick={onFromTemplate} sx={buttonSx}>
           From template
         </Button>
 
-        <Button
-          fullWidth
-          startIcon={<AddIcon />}
-          onClick={onAddLineItems}
-          sx={buttonSx}
-        >
+        <Button fullWidth startIcon={<AddIcon />} onClick={onAddLineItems} sx={buttonSx}>
           Add line items
         </Button>
 

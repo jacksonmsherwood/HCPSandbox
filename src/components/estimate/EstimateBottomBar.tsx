@@ -5,9 +5,7 @@ interface EstimateBottomBarProps {
   total: number;
 }
 
-export default function EstimateBottomBar({
-  total,
-}: EstimateBottomBarProps): React.ReactElement {
+export default function EstimateBottomBar({ total }: EstimateBottomBarProps): React.ReactElement {
   return (
     <Box
       sx={{

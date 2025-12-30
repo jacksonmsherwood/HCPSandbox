@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Modal, Box, Typography, TextField, Button } from '@mui/material';
 import { isLeadValid, type LeadData } from '../../utils/leadCaptureValidation';
 import { submitLead } from '../../utils/leadCaptureSubmit';
@@ -22,22 +22,26 @@ export default function LeadCaptureModal({
   flow,
   onCancel,
   onSubmit,
-}: LeadCaptureModalProps) {
+}: LeadCaptureModalProps): React.ReactElement {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const wasOpenRef = useRef(false);
 
-  // Rehydrate from localStorage when modal opens
+  // Rehydrate from localStorage only on rising edge (closed → open)
   useEffect(() => {
-    if (open) {
+    if (open && !wasOpenRef.current) {
+      /* eslint-disable react-hooks/set-state-in-effect -- rising edge guard prevents cascading renders */
       setFirstName(localStorage.getItem(LS_KEYS.firstName) || '');
       setLastName(localStorage.getItem(LS_KEYS.lastName) || '');
       setEmail(localStorage.getItem(LS_KEYS.email) || '');
       setPhone(localStorage.getItem(LS_KEYS.phone) || '');
       setIsSubmitting(false);
+      /* eslint-enable react-hooks/set-state-in-effect */
     }
+    wasOpenRef.current = open;
   }, [open]);
 
   const leadData: LeadData = { firstName, lastName, email, phone };

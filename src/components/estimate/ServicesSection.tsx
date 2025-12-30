@@ -69,11 +69,21 @@ export default function ServicesSection({
             sx={{ fontSize: '15px', fontFamily: 'Manrope', color: 'text.primary' }}
           >
             Services
-            <Box component="span" sx={{ color: 'text.secondary' }}> • </Box>
-            <Box component="span" sx={{ fontWeight: 700 }}>${servicesTotal.toFixed(2)}</Box>
+            <Box component="span" sx={{ color: 'text.secondary' }}>
+              {' '}
+              •{' '}
+            </Box>
+            <Box component="span" sx={{ fontWeight: 700 }}>
+              ${servicesTotal.toFixed(2)}
+            </Box>
           </Typography>
         </Box>
-        <HcpMiniAddPill onClick={(e: React.MouseEvent) => { e.stopPropagation(); onAddService(); }} />
+        <HcpMiniAddPill
+          onClick={(e: React.MouseEvent) => {
+            e.stopPropagation();
+            onAddService();
+          }}
+        />
       </Box>
 
       {/* Collapsible LineItemCards - embedded inside container */}

@@ -60,7 +60,14 @@ export default function EstimateProjectCard({
     >
       <Box sx={{ p: 2 }}>
         {/* Header row with status chip and delete button */}
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 1.5 }}>
+        <Box
+          sx={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'flex-start',
+            mb: 1.5,
+          }}
+        >
           <StatusChip label={statusLabel} variant={statusVariant} />
           {onDelete && (
             <IconButton
@@ -76,7 +83,13 @@ export default function EstimateProjectCard({
 
         {/* Project Title */}
         <Typography
-          sx={{ fontFamily: 'Manrope', fontSize: '18px', fontWeight: 600, color: 'text.primary', mb: 2 }}
+          sx={{
+            fontFamily: 'Manrope',
+            fontSize: '18px',
+            fontWeight: 600,
+            color: 'text.primary',
+            mb: 2,
+          }}
         >
           {displayTitle}
         </Typography>
@@ -90,7 +103,13 @@ export default function EstimateProjectCard({
             sx={{ width: 64, height: 64, borderRadius: 2, objectFit: 'cover', flexShrink: 0 }}
           />
           <Typography
-            sx={{ fontFamily: 'Manrope', fontSize: '15px', lineHeight: '22px', color: 'text.secondary', flex: 1 }}
+            sx={{
+              fontFamily: 'Manrope',
+              fontSize: '15px',
+              lineHeight: '22px',
+              color: 'text.secondary',
+              flex: 1,
+            }}
           >
             {displayDescription}
           </Typography>
@@ -102,9 +121,7 @@ export default function EstimateProjectCard({
             {displayedRooms.map((name) => (
               <Chip key={name} label={name} size="small" sx={roomChipSx} />
             ))}
-            {moreCount > 0 && (
-              <Chip label={`+${moreCount} more`} size="small" sx={roomChipSx} />
-            )}
+            {moreCount > 0 && <Chip label={`+${moreCount} more`} size="small" sx={roomChipSx} />}
           </Box>
         )}
 

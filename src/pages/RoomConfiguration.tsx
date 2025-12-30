@@ -4,7 +4,7 @@ import type { Room } from '../types';
 import type { RoomFormState } from '../types/roomTypes';
 import { getDefaultRoomState } from '../types/roomTypes';
 import { Container, Box, Typography } from '@mui/material';
-import { useEstimate } from '../context/EstimateContext';
+import { useEstimate } from '../hooks/useEstimate';
 import { DEFAULT_ESTIMATE_ID } from '../constants';
 import RoomConfigCard from '../components/estimate/RoomConfigCard';
 import RoomConfigSummary from '../components/estimate/RoomConfigSummary';
@@ -72,7 +72,9 @@ export default function RoomConfiguration() {
   // Redirect if optionId missing or invalid
   useEffect(() => {
     if (!optionId || !option) {
-      navigate(buildEstimateDashboardRoute(DEFAULT_ESTIMATE_ID, { tab: 'options' }), { replace: true });
+      navigate(buildEstimateDashboardRoute(DEFAULT_ESTIMATE_ID, { tab: 'options' }), {
+        replace: true,
+      });
       return;
     }
     const state = location.state as FlowState | null;
@@ -83,20 +85,23 @@ export default function RoomConfiguration() {
 
   const { roomStates, handleRoomStateChange } = useRoomStates(selectedRooms);
 
-  const grandTotals = calculateGrandTotals(roomStates, selectedRooms.map((r) => r.id));
+  const grandTotals = calculateGrandTotals(
+    roomStates,
+    selectedRooms.map((r) => r.id)
+  );
 
   // CRITICAL: Compute targetRoomId ONCE, use everywhere
   const targetRoomId = activeRoomId || selectedRooms[selectedRooms.length - 1]?.id || null;
 
   // Derive enabled flags from the SAME targetRoomId
   const baseboardsAlreadyEnabled = targetRoomId
-    ? roomStates[targetRoomId]?.baseboardsEnabled ?? false
+    ? (roomStates[targetRoomId]?.baseboardsEnabled ?? false)
     : false;
   const windowsAlreadyEnabled = targetRoomId
-    ? roomStates[targetRoomId]?.windowsEnabled ?? false
+    ? (roomStates[targetRoomId]?.windowsEnabled ?? false)
     : false;
   const prepAlreadyEnabled = targetRoomId
-    ? roomStates[targetRoomId]?.prepEnabled ?? false
+    ? (roomStates[targetRoomId]?.prepEnabled ?? false)
     : false;
 
   const handleAddItems = (items: { baseboards: boolean; windows: boolean; prep: boolean }) => {
@@ -135,16 +140,30 @@ export default function RoomConfiguration() {
     }
 
     replaceOptionLineItems(optionId, finalLineItems);
-    setOptionRooms(optionId, selectedRooms.map((r) => ({ id: r.id, name: r.name })));
+    setOptionRooms(
+      optionId,
+      selectedRooms.map((r) => ({ id: r.id, name: r.name }))
+    );
     navigate(buildEstimateOptionRoute(optionId));
   };
 
   if (selectedRooms.length === 0) {
-    return <Container maxWidth="sm"><Typography>No rooms selected</Typography></Container>;
+    return (
+      <Container maxWidth="sm">
+        <Typography>No rooms selected</Typography>
+      </Container>
+    );
   }
 
   return (
-    <Box sx={{ height: '100vh', display: 'flex', flexDirection: 'column', bgcolor: 'background.default' }}>
+    <Box
+      sx={{
+        height: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        bgcolor: 'background.default',
+      }}
+    >
       <RoomConfigHeader onBack={handleBack} />
 
       {/* Gray content area */}
@@ -176,12 +195,19 @@ export default function RoomConfiguration() {
                 onActivate={() => handleRoomActivate(room.id)}
               />
             ))}
-            <RoomConfigSummary totals={grandTotals} onAddItemClick={() => setShowAddItemSheet(true)} />
+            <RoomConfigSummary
+              totals={grandTotals}
+              onAddItemClick={() => setShowAddItemSheet(true)}
+            />
           </Box>
         </Container>
       </Box>
 
-      <RoomConfigBottomBar total={grandTotals.total} onSave={handleSave} disabled={grandTotals.total === 0} />
+      <RoomConfigBottomBar
+        total={grandTotals.total}
+        onSave={handleSave}
+        disabled={grandTotals.total === 0}
+      />
 
       <AddItemSheet
         open={showAddItemSheet}

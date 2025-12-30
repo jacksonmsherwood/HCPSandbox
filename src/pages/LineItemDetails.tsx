@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { Container, Box, Typography, Button } from '@mui/material';
 import { Add as AddIcon } from '@mui/icons-material';
 import LineItemCard from '../components/estimate/LineItemCard';
-import { useEstimate } from '../context/EstimateContext';
+import { useEstimate } from '../hooks/useEstimate';
 import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
 
 export default function LineItemDetails() {

@@ -1,11 +1,5 @@
 import { useState, useEffect } from 'react';
-import {
-  Box,
-  Typography,
-  TextField,
-  MenuItem,
-  Button,
-} from '@mui/material';
+import { Box, Typography, TextField, MenuItem, Button } from '@mui/material';
 import type { SurfaceConfig, PaintColor } from '../../types';
 import { MOCK_MATERIALS } from '../../data/mockData';
 

@@ -10,9 +10,6 @@ import { PRICING_RATES } from '../../constants';
 import type { Room } from '../../types';
 import type { RoomFormState } from '../../types/roomTypes';
 
-export type { RoomFormState } from '../../types/roomTypes';
-export { getDefaultRoomState } from '../../types/roomTypes';
-
 interface RoomConfigCardProps {
   room: Room;
   state: RoomFormState;
@@ -70,7 +67,10 @@ export default function RoomConfigCard({
         <IconButton
           size="small"
           aria-label={expanded ? 'Collapse room' : 'Expand room'}
-          onClick={(e) => { e.stopPropagation(); onToggleExpand(); }}
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleExpand();
+          }}
           tabIndex={-1}
           sx={{ bgcolor: 'action.hover', mr: 1 }}
         >
@@ -141,21 +141,23 @@ export default function RoomConfigCard({
         {state.baseboardsEnabled !== false && (
           <>
             <Divider sx={{ my: 2 }} />
-          <SurfaceConfigSection
-            title="Baseboards"
-            coats={state.baseboardsCoats}
-            onCoatsChange={(v) => update({ baseboardsCoats: v })}
-            materialType={state.baseboardsMaterialType}
-            onMaterialTypeChange={(v) => update({ baseboardsMaterialType: v })}
-            colorCode={state.baseboardsColor}
-            onColorChange={(v) => update({ baseboardsColor: v })}
-            colors={SHERWIN_WILLIAMS_COLORS}
-            linearFt={baseboardLinearFt}
-            pricePerUnit={PRICING_RATES.BASEBOARDS.TOTAL}
-            subtotal={baseboardsSubtotal}
-            unitLabel="Linear ft"
-            onRemove={() => update({ baseboardsEnabled: false, baseboardsCoats: 2, baseboardsColor: '' })}
-          />
+            <SurfaceConfigSection
+              title="Baseboards"
+              coats={state.baseboardsCoats}
+              onCoatsChange={(v) => update({ baseboardsCoats: v })}
+              materialType={state.baseboardsMaterialType}
+              onMaterialTypeChange={(v) => update({ baseboardsMaterialType: v })}
+              colorCode={state.baseboardsColor}
+              onColorChange={(v) => update({ baseboardsColor: v })}
+              colors={SHERWIN_WILLIAMS_COLORS}
+              linearFt={baseboardLinearFt}
+              pricePerUnit={PRICING_RATES.BASEBOARDS.TOTAL}
+              subtotal={baseboardsSubtotal}
+              unitLabel="Linear ft"
+              onRemove={() =>
+                update({ baseboardsEnabled: false, baseboardsCoats: 2, baseboardsColor: '' })
+              }
+            />
           </>
         )}
 
@@ -172,7 +174,9 @@ export default function RoomConfigCard({
               onMaterialTypeChange={(v) => update({ windowsMaterialType: v })}
               onColorChange={(v) => update({ windowsColor: v })}
               onQtyChange={(v) => update({ windowsQty: v })}
-              onRemove={() => update({ windowsEnabled: false, windowsCoats: 2, windowsColor: '', windowsQty: 2 })}
+              onRemove={() =>
+                update({ windowsEnabled: false, windowsCoats: 2, windowsColor: '', windowsQty: 2 })
+              }
             />
           </>
         )}

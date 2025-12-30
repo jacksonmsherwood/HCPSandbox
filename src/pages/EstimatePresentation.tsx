@@ -4,7 +4,7 @@ import { Box, Typography, Button, IconButton, Card, CardContent } from '@mui/mat
 import { alpha } from '@mui/material/styles';
 import type { Theme } from '@mui/material/styles';
 import { ArrowBack as ArrowBackIcon, MoreVert as MoreVertIcon } from '@mui/icons-material';
-import { useEstimate } from '../context/EstimateContext';
+import { useEstimate } from '../hooks/useEstimate';
 import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
 import { useCarouselActiveIndex } from '../hooks/useCarouselActiveIndex';
 import PresentationOptionCard from '../components/estimate/PresentationOptionCard';
@@ -62,19 +62,28 @@ export default function EstimatePresentation(): React.ReactElement {
     }
   }, [activeOption, estimate.activeOptionId, setActiveOption, searchParams, setSearchParams]);
 
-  const handleBack = (): void => { navigate(buildEstimateDashboardRoute(estimate.id, { tab: 'options' })); };
-  const handleSignApprove = (): void => { if (!activeOption || isApproved) return; setSignatureSheetOpen(true); };
+  const handleBack = (): void => {
+    navigate(buildEstimateDashboardRoute(estimate.id, { tab: 'options' }));
+  };
+  const handleSignApprove = (): void => {
+    if (!activeOption || isApproved) return;
+    setSignatureSheetOpen(true);
+  };
   const handleCloseSheet = (): void => setSignatureSheetOpen(false);
   const handleConfirmApproval = (): void => {
     setSignatureSheetOpen(false);
     if (!activeOption) return;
     if (activeOption.status !== 'customer_approved') {
-      updateOption(activeOption.id, { status: 'customer_approved', updatedAt: new Date().toISOString() });
+      updateOption(activeOption.id, {
+        status: 'customer_approved',
+        updatedAt: new Date().toISOString(),
+      });
     }
     navigate(buildEstimateDashboardRoute(estimate.id, { tab: 'options' }));
   };
   const handleOrderMaterials = (): void => {
-    if (activeOption) window.open(buildSherwinSearchUrlFromOption(activeOption), '_blank', 'noopener,noreferrer');
+    if (activeOption)
+      window.open(buildSherwinSearchUrlFromOption(activeOption), '_blank', 'noopener,noreferrer');
   };
 
   const circularButtonSx = {

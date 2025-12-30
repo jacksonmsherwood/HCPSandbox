@@ -73,10 +73,7 @@ export default function Home() {
               },
             }}
           >
-            <ListItemButton
-              onClick={() => navigate(routes.ESTIMATE(estimate.id))}
-              sx={{ py: 2 }}
-            >
+            <ListItemButton onClick={() => navigate(routes.ESTIMATE(estimate.id))} sx={{ py: 2 }}>
               <Avatar
                 sx={{
                   mr: 2,
@@ -92,12 +89,7 @@ export default function Home() {
                   <Typography variant="body1" fontWeight={500}>
                     Estimate #{estimate.id}
                   </Typography>
-                  <Chip
-                    label={estimate.status}
-                    size="small"
-                    color="success"
-                    sx={{ height: 24 }}
-                  />
+                  <Chip label={estimate.status} size="small" color="success" sx={{ height: 24 }} />
                 </Box>
                 <Typography variant="body2" color="text.secondary">
                   {estimate.customer}

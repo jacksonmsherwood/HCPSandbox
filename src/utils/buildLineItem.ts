@@ -15,11 +15,7 @@ interface BuildResult {
  * Returns null lineItem if dimensions are all zero (skip room)
  * Returns error string if validation fails
  */
-export function buildLineItem(
-  room: Room,
-  state: RoomFormState,
-  existingId?: string
-): BuildResult {
+export function buildLineItem(room: Room, state: RoomFormState, existingId?: string): BuildResult {
   const lengthNum = parseFloat(state.length) || 0;
   const widthNum = parseFloat(state.width) || 0;
   const heightNum = parseFloat(state.height) || 0;

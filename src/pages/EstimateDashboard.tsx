@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Box, Card, Typography } from '@mui/material';
-import { useEstimate } from '../context/EstimateContext';
+import { useEstimate } from '../hooks/useEstimate';
 import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
 import FlatCard from '../components/common/FlatCard';
 import EstimateDashboardHero from '../components/estimate/EstimateDashboardHero';
@@ -10,7 +10,9 @@ import EstimateDashboardBottomBar from '../components/estimate/EstimateDashboard
 import EstimateOverviewTab from '../components/estimate/EstimateOverviewTab';
 import EstimateOptionsTab from '../components/estimate/EstimateOptionsTab';
 import ExpirationDateSheet from '../components/estimate/ExpirationDateSheet';
-import ApprovingOptionsSheet, { type ApprovingOption } from '../components/estimate/ApprovingOptionsSheet';
+import ApprovingOptionsSheet, {
+  type ApprovingOption,
+} from '../components/estimate/ApprovingOptionsSheet';
 import JobTypeSheet from '../components/estimate/JobTypeSheet';
 import BusinessUnitSheet from '../components/estimate/BusinessUnitSheet';
 import { buildSherwinSearchUrlFromOption } from '../utils/sherwinSearchUrl';
@@ -18,12 +20,21 @@ import { buildSherwinSearchUrlFromOption } from '../utils/sherwinSearchUrl';
 export default function EstimateDashboard(): React.ReactElement {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { routes, buildEstimateOptionRoute, buildEstimatePresentationRoute, buildCustomerProfileRoute } = useVersionedRoutes();
+  const {
+    routes,
+    buildEstimateOptionRoute,
+    buildEstimatePresentationRoute,
+    buildCustomerProfileRoute,
+  } = useVersionedRoutes();
   const { estimate, createOption, deleteOption, setActiveOption } = useEstimate();
 
-  // Read tab from query param on mount
-  const initialTab = searchParams.get('tab') === 'options' ? 1 : 0;
-  const [currentTab, setCurrentTab] = useState(initialTab);
+  // Derive tab from query param, defaulting to local state for user interactions
+  const tabFromUrl = searchParams.get('tab') === 'options' ? 1 : 0;
+  const [localTab, setLocalTab] = useState(tabFromUrl);
+  // Use URL tab if present, otherwise use local state
+  const currentTab = searchParams.get('tab') ? tabFromUrl : localTab;
+  const setCurrentTab = setLocalTab;
+
   const [isExpirationSheetOpen, setIsExpirationSheetOpen] = useState(false);
   const [isApprovingOptionsOpen, setIsApprovingOptionsOpen] = useState(false);
   const [approvingOption, setApprovingOption] = useState<ApprovingOption>('multiple_options');
@@ -31,13 +42,6 @@ export default function EstimateDashboard(): React.ReactElement {
   const [businessUnit, setBusinessUnit] = useState('Residential');
   const [isJobTypeSheetOpen, setIsJobTypeSheetOpen] = useState(false);
   const [isBusinessUnitSheetOpen, setIsBusinessUnitSheetOpen] = useState(false);
-
-  // Sync tab state if query param changes
-  useEffect(() => {
-    if (searchParams.get('tab') === 'options') {
-      setCurrentTab(1);
-    }
-  }, [searchParams]);
 
   const handleAddOption = (): void => {
     const optionId = createOption();
@@ -70,24 +74,38 @@ export default function EstimateDashboard(): React.ReactElement {
 
   const handleOpenJobTypeSheet = (): void => setIsJobTypeSheetOpen(true);
   const handleCloseJobTypeSheet = (): void => setIsJobTypeSheetOpen(false);
-  const handleSelectJobType = (value: string): void => { setJobType(value); setIsJobTypeSheetOpen(false); };
+  const handleSelectJobType = (value: string): void => {
+    setJobType(value);
+    setIsJobTypeSheetOpen(false);
+  };
 
   const handleOpenBusinessUnitSheet = (): void => setIsBusinessUnitSheetOpen(true);
   const handleCloseBusinessUnitSheet = (): void => setIsBusinessUnitSheetOpen(false);
-  const handleSelectBusinessUnit = (value: string): void => { setBusinessUnit(value); setIsBusinessUnitSheetOpen(false); };
+  const handleSelectBusinessUnit = (value: string): void => {
+    setBusinessUnit(value);
+    setIsBusinessUnitSheetOpen(false);
+  };
 
   const handleOrderMaterials = (): void => {
     if (!activeOption) return;
     window.open(buildSherwinSearchUrlFromOption(activeOption), '_blank', 'noopener,noreferrer');
   };
 
-  const approvingOptionsDisplayText = approvingOption === 'only_one_option' ? 'Only one option' : 'Multiple options';
+  const approvingOptionsDisplayText =
+    approvingOption === 'only_one_option' ? 'Only one option' : 'Multiple options';
 
   // Get active option for status display
   const activeOption = estimate.options.find((o) => o.id === estimate.activeOptionId);
 
   return (
-    <Box sx={{ height: '100vh', display: 'flex', flexDirection: 'column', bgcolor: 'background.default' }}>
+    <Box
+      sx={{
+        height: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        bgcolor: 'background.default',
+      }}
+    >
       <EstimateDashboardHero onBack={() => navigate(routes.ESTIMATES)} />
 
       {/* Main Card - flex: 1 to fill remaining space */}
@@ -110,7 +128,11 @@ export default function EstimateDashboard(): React.ReactElement {
           currentTab={currentTab}
           activeOptionStatus={activeOption?.status}
           onTabChange={setCurrentTab}
-          onPresentClick={() => navigate(buildEstimatePresentationRoute(estimate.id, { optionId: estimate.activeOptionId }))}
+          onPresentClick={() =>
+            navigate(
+              buildEstimatePresentationRoute(estimate.id, { optionId: estimate.activeOptionId })
+            )
+          }
         />
 
         {/* Tab Content - THIS scrolls */}

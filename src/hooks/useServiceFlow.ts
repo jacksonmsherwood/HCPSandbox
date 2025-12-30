@@ -40,6 +40,7 @@ export function useServiceFlow(): ServiceFlowState & ServiceFlowActions {
   useEffect(() => {
     const state = location.state as IncomingState | null;
     if (state?.openRoomDrawer) {
+      /* eslint-disable react-hooks/set-state-in-effect -- one-time rehydration on navigation, clears state after */
       setShowRoomDrawer(true);
       if (state.selectedRooms) {
         setInitialSelectedRooms(state.selectedRooms);
@@ -47,6 +48,7 @@ export function useServiceFlow(): ServiceFlowState & ServiceFlowActions {
       if (state.previousSelectedRoomIds) {
         setPreviousSelectedRoomIds(state.previousSelectedRoomIds);
       }
+      /* eslint-enable react-hooks/set-state-in-effect */
       window.history.replaceState({}, document.title);
     }
   }, [location.state]);

@@ -24,14 +24,14 @@ const theme = createTheme({
       paper: '#ffffff',
     },
     text: {
-      primary: '#202020',    // Figma text primary
-      secondary: '#3C3C3C',  // Figma text secondary
+      primary: '#202020', // Figma text primary
+      secondary: '#3C3C3C', // Figma text secondary
     },
     // Soft action colors for "Add item" style buttons
     action: {
-      softBg: '#EEF3FC',        // Light blue background
-      softBgHover: '#E5EDFA',   // Light blue hover background
-      softBorder: '#C5D4F5',    // Light blue border
+      softBg: '#EEF3FC', // Light blue background
+      softBgHover: '#E5EDFA', // Light blue hover background
+      softBorder: '#C5D4F5', // Light blue border
       softBorderHover: '#B8C9F0', // Light blue hover border
     },
     // Gradient colors for presentation/visual elements
@@ -62,7 +62,7 @@ const theme = createTheme({
       fontWeight: 600,
     },
     h4: {
-      fontSize: '21px',      // Customer name (Figma)
+      fontSize: '21px', // Customer name (Figma)
       fontWeight: 700,
       lineHeight: '26px',
     },
@@ -75,19 +75,19 @@ const theme = createTheme({
       fontWeight: 600,
     },
     body1: {
-      fontSize: '14px',      // Base text size (Figma)
+      fontSize: '14px', // Base text size (Figma)
       lineHeight: '20px',
     },
     body2: {
       fontSize: '0.875rem',
     },
     button: {
-      fontSize: '14px',      // CTA button (Figma)
+      fontSize: '14px', // CTA button (Figma)
       fontWeight: 700,
       textTransform: 'none',
     },
     caption: {
-      fontSize: '12px',      // Status pill (Figma)
+      fontSize: '12px', // Status pill (Figma)
       fontWeight: 700,
       lineHeight: '19px',
       letterSpacing: '0.1px',

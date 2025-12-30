@@ -7,10 +7,10 @@ import { registerSW } from 'virtual:pwa-register';
 // Register service worker for PWA functionality
 registerSW({
   onNeedRefresh() {
-    console.log('New content available, please refresh.');
+    // Silent - new content available
   },
   onOfflineReady() {
-    console.log('App ready to work offline.');
+    // Silent - ready for offline use
   },
 });
 

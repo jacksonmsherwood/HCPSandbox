@@ -23,6 +23,7 @@ export function useRoomStates(selectedRooms: Room[]): UseRoomStatesResult {
 
   // Sync roomStates: init missing rooms, prune removed rooms
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- functional update returns prev when unchanged, no loop risk
     setRoomStates((prev) => {
       const selectedIds = new Set(selectedRooms.map((r) => r.id));
       let changed = false;

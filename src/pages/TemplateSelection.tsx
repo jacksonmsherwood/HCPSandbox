@@ -10,10 +10,7 @@ import {
   ListItemText,
   Divider,
 } from '@mui/material';
-import {
-  Close as CloseIcon,
-  ChevronRight as ChevronRightIcon,
-} from '@mui/icons-material';
+import { Close as CloseIcon, ChevronRight as ChevronRightIcon } from '@mui/icons-material';
 import { MOCK_SERVICE_TEMPLATES } from '../data/mockData';
 import { useVersionedRoutes } from '../hooks/useVersionedRoutes';
 
@@ -105,10 +102,7 @@ export default function TemplateSelection() {
           <Box key={template.id}>
             {index > 0 && <Divider />}
             <ListItem disablePadding>
-              <ListItemButton
-                onClick={handleTemplateSelect}
-                sx={{ py: 2, px: 2.5 }}
-              >
+              <ListItemButton onClick={handleTemplateSelect} sx={{ py: 2, px: 2.5 }}>
                 <ListItemText
                   primary={template.name}
                   primaryTypographyProps={{

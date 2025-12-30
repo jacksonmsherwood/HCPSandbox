@@ -44,9 +44,13 @@ function ContactRow({ label, value, icon, actionLabel }: ContactRowProps) {
     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', py: 2 }}>
       <Box>
         <Typography sx={{ fontSize: '14px', color: 'text.secondary', mb: 0.5 }}>{label}</Typography>
-        <Typography sx={{ fontSize: '16px', fontWeight: 500, color: 'text.primary' }}>{value}</Typography>
+        <Typography sx={{ fontSize: '16px', fontWeight: 500, color: 'text.primary' }}>
+          {value}
+        </Typography>
       </Box>
-      <IconButton aria-label={actionLabel} sx={{ color: 'primary.main' }}>{icon}</IconButton>
+      <IconButton aria-label={actionLabel} sx={{ color: 'primary.main' }}>
+        {icon}
+      </IconButton>
     </Box>
   );
 }
@@ -57,13 +61,16 @@ export default function CustomerProfile(): React.ReactElement {
   const { buildEstimateDashboardRoute } = useVersionedRoutes();
 
   const estimateId = searchParams.get('estimateId') || DEFAULT_ESTIMATE_ID;
-  const tab = (searchParams.get('tab') as 'overview' | 'options' | 'notes' | 'attachments') || 'overview';
+  const tab =
+    (searchParams.get('tab') as 'overview' | 'options' | 'notes' | 'attachments') || 'overview';
 
   const handleClose = () => {
     if (window.history.length > 1) {
       navigate(-1);
     } else {
-      navigate(buildEstimateDashboardRoute(estimateId, tab === 'options' ? { tab: 'options' } : undefined));
+      navigate(
+        buildEstimateDashboardRoute(estimateId, tab === 'options' ? { tab: 'options' } : undefined)
+      );
     }
   };
 
@@ -76,7 +83,14 @@ export default function CustomerProfile(): React.ReactElement {
       keepMounted={false}
       PaperProps={{ sx: { bgcolor: 'background.paper' } }}
     >
-      <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column', bgcolor: 'background.default' }}>
+      <Box
+        sx={{
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          bgcolor: 'background.default',
+        }}
+      >
         {/* Top Bar */}
         <Box
           sx={{
@@ -162,21 +176,40 @@ export default function CustomerProfile(): React.ReactElement {
             {/* Contact Section */}
             <FlatCard sx={{ borderRadius: 3, mb: 2 }}>
               <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
-                <Typography sx={{ fontSize: '18px', fontWeight: 600, color: 'text.primary', mb: 1 }}>
+                <Typography
+                  sx={{ fontSize: '18px', fontWeight: 600, color: 'text.primary', mb: 1 }}
+                >
                   Contact
                 </Typography>
-                <ContactRow label="Name" value="Elizabeth Anderson" icon={<MessageIcon />} actionLabel="Send message" />
+                <ContactRow
+                  label="Name"
+                  value="Elizabeth Anderson"
+                  icon={<MessageIcon />}
+                  actionLabel="Send message"
+                />
                 <Divider />
-                <ContactRow label="Email" value="e.anderson@gmail.com" icon={<EmailIcon />} actionLabel="Send email" />
+                <ContactRow
+                  label="Email"
+                  value="e.anderson@gmail.com"
+                  icon={<EmailIcon />}
+                  actionLabel="Send email"
+                />
                 <Divider />
-                <ContactRow label="Mobile" value="(720) 560-9026" icon={<PhoneIcon />} actionLabel="Call phone" />
+                <ContactRow
+                  label="Mobile"
+                  value="(720) 560-9026"
+                  icon={<PhoneIcon />}
+                  actionLabel="Call phone"
+                />
               </CardContent>
             </FlatCard>
 
             {/* Tags Section */}
             <FlatCard sx={{ borderRadius: 3 }}>
               <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
-                <Typography sx={{ fontSize: '18px', fontWeight: 600, color: 'text.primary', mb: 2 }}>
+                <Typography
+                  sx={{ fontSize: '18px', fontWeight: 600, color: 'text.primary', mb: 2 }}
+                >
                   Tags
                 </Typography>
                 <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>

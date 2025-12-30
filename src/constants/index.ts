@@ -7,9 +7,9 @@
 
 // Legacy routes (keep for backward compatibility)
 export const ROUTES = {
-  DASHBOARD: '/dashboard',       // Entry screen with path selection
-  ESTIMATES: '/estimates',        // Estimates list
-  HOME: '/',                      // Points to Dashboard (root route)
+  DASHBOARD: '/dashboard', // Entry screen with path selection
+  ESTIMATES: '/estimates', // Estimates list
+  HOME: '/', // Points to Dashboard (root route)
   ESTIMATE: (id: string) => `/estimate/${id}`,
   ESTIMATE_OPTION: '/estimate-option',
   ESTIMATE_PRESENTATION: '/estimate-presentation',
@@ -61,21 +61,21 @@ export const V2_ROUTES = {
 export const PRICING_RATES = {
   // Walls: $1.50/sqft (mid-range residential)
   WALLS: {
-    LABOR: 1.125,      // 75% of total
-    MATERIAL: 0.375,   // 25% of total
-    TOTAL: 1.50,
+    LABOR: 1.125, // 75% of total
+    MATERIAL: 0.375, // 25% of total
+    TOTAL: 1.5,
   },
   // Ceilings: $1.75/sqft (higher due to overhead difficulty)
   CEILINGS: {
-    LABOR: 1.3125,     // 75% of total
-    MATERIAL: 0.4375,  // 25% of total
+    LABOR: 1.3125, // 75% of total
+    MATERIAL: 0.4375, // 25% of total
     TOTAL: 1.75,
   },
   // Baseboards: $2.00/linear ft (trim work is detailed)
   BASEBOARDS: {
-    LABOR: 1.50,       // 75% of total
-    MATERIAL: 0.50,    // 25% of total
-    TOTAL: 2.00,
+    LABOR: 1.5, // 75% of total
+    MATERIAL: 0.5, // 25% of total
+    TOTAL: 2.0,
   },
 } as const;
 

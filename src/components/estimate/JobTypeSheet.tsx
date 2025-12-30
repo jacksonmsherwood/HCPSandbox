@@ -62,11 +62,34 @@ export default function JobTypeSheet({
       PaperProps={{ sx: { borderRadius: '24px 24px 0 0', maxWidth: 600, mx: 'auto' } }}
     >
       {/* Pull Handle */}
-      <Box sx={{ width: 40, height: 4, bgcolor: 'divider', borderRadius: 2, mx: 'auto', mt: 1.5, mb: 1 }} />
+      <Box
+        sx={{
+          width: 40,
+          height: 4,
+          bgcolor: 'divider',
+          borderRadius: 2,
+          mx: 'auto',
+          mt: 1.5,
+          mb: 1,
+        }}
+      />
 
       {/* Header */}
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: 1, pb: 1 }}>
-        <Button variant="text" color="primary" onClick={onClose} sx={{ textTransform: 'none', fontSize: '17px', fontWeight: 500 }}>
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          px: 1,
+          pb: 1,
+        }}
+      >
+        <Button
+          variant="text"
+          color="primary"
+          onClick={onClose}
+          sx={{ textTransform: 'none', fontSize: '17px', fontWeight: 500 }}
+        >
           Cancel
         </Button>
         <Typography sx={{ fontSize: '18px', fontWeight: 600, color: 'text.primary' }}>

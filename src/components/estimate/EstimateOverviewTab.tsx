@@ -35,7 +35,9 @@ function InfoRow({ label, value, showChevron = false, onClick, ariaLabel }: Info
     >
       <Typography sx={{ fontSize: '16px', color: 'text.secondary' }}>{label}</Typography>
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-        <Typography sx={{ fontSize: '16px', fontWeight: 500, color: 'text.primary' }}>{value}</Typography>
+        <Typography sx={{ fontSize: '16px', fontWeight: 500, color: 'text.primary' }}>
+          {value}
+        </Typography>
         {showChevron && <ChevronRightIcon sx={{ fontSize: 20, color: 'text.secondary' }} />}
       </Box>
     </Box>
@@ -101,13 +103,37 @@ export default function EstimateOverviewTab({
       {/* Info Cards */}
       <FlatCard sx={{ borderRadius: 3 }}>
         <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
-          <InfoRow label="Expiration date" value="05/05/26" showChevron onClick={onOpenExpirationSheet} ariaLabel="Edit expiration date" />
+          <InfoRow
+            label="Expiration date"
+            value="05/05/26"
+            showChevron
+            onClick={onOpenExpirationSheet}
+            ariaLabel="Edit expiration date"
+          />
           <Divider />
-          <InfoRow label="Customer can approve" value={approvingOptionsValue} showChevron onClick={onOpenApprovingOptionsSheet} ariaLabel="Edit approving options" />
+          <InfoRow
+            label="Customer can approve"
+            value={approvingOptionsValue}
+            showChevron
+            onClick={onOpenApprovingOptionsSheet}
+            ariaLabel="Edit approving options"
+          />
           <Divider />
-          <InfoRow label="Job type" value={jobTypeValue} showChevron onClick={onOpenJobType} ariaLabel="Edit job type" />
+          <InfoRow
+            label="Job type"
+            value={jobTypeValue}
+            showChevron
+            onClick={onOpenJobType}
+            ariaLabel="Edit job type"
+          />
           <Divider />
-          <InfoRow label="Business unit" value={businessUnitValue} showChevron onClick={onOpenBusinessUnit} ariaLabel="Edit business unit" />
+          <InfoRow
+            label="Business unit"
+            value={businessUnitValue}
+            showChevron
+            onClick={onOpenBusinessUnit}
+            ariaLabel="Edit business unit"
+          />
         </CardContent>
       </FlatCard>
     </Box>

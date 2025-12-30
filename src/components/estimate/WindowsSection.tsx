@@ -42,7 +42,9 @@ export default function WindowsSection({
   return (
     <Box sx={{ px: 1, mb: 2 }}>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
-        <Typography sx={{ fontSize: '16px', fontWeight: 500, color: 'text.primary', lineHeight: 1.2 }}>
+        <Typography
+          sx={{ fontSize: '16px', fontWeight: 500, color: 'text.primary', lineHeight: 1.2 }}
+        >
           Windows
         </Typography>
         <IconButton
@@ -83,18 +85,16 @@ export default function WindowsSection({
           </Select>
         </FormControl>
 
-        <ColorSelector
-          value={colorCode}
-          colors={colors}
-          onChange={onColorChange}
-          label="Color"
-        />
+        <ColorSelector value={colorCode} colors={colors} onChange={onColorChange} label="Color" />
       </Box>
 
       {/* Selected Color Name */}
       {selectedColor && (
         <Box sx={{ mb: 1.5 }}>
-          <Typography variant="body2" sx={{ fontSize: '14px', fontWeight: 500, color: 'text.primary' }}>
+          <Typography
+            variant="body2"
+            sx={{ fontSize: '14px', fontWeight: 500, color: 'text.primary' }}
+          >
             {selectedColor.name}
           </Typography>
         </Box>
@@ -103,7 +103,10 @@ export default function WindowsSection({
       {/* Price per qty + Qty row */}
       <Box sx={{ display: 'flex', gap: 1, mb: 1.5 }}>
         <Box sx={{ flex: 1 }}>
-          <Typography variant="caption" sx={{ fontSize: '12px', color: 'text.secondary', mb: 0.5, display: 'block' }}>
+          <Typography
+            variant="caption"
+            sx={{ fontSize: '12px', color: 'text.secondary', mb: 0.5, display: 'block' }}
+          >
             Price per qty
           </Typography>
           <Box
@@ -122,7 +125,10 @@ export default function WindowsSection({
           </Box>
         </Box>
         <Box sx={{ flex: 1 }}>
-          <Typography variant="caption" sx={{ fontSize: '12px', color: 'text.secondary', mb: 0.5, display: 'block' }}>
+          <Typography
+            variant="caption"
+            sx={{ fontSize: '12px', color: 'text.secondary', mb: 0.5, display: 'block' }}
+          >
             Qty
           </Typography>
           <FormControl size="small" fullWidth>

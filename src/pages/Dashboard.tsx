@@ -65,18 +65,12 @@ export default function Dashboard() {
         </Typography>
 
         {/* Modern Flow Button (V2) */}
-        <HcpPillButton
-          startIcon={<ArticleIcon />}
-          onClick={handleModernFlow}
-        >
+        <HcpPillButton startIcon={<ArticleIcon />} onClick={handleModernFlow}>
           Sherwin-Williams – Modern Flow
         </HcpPillButton>
 
         {/* Classic Flow Button (V1) */}
-        <HcpPillButton
-          startIcon={<ScheduleIcon />}
-          onClick={handleClassicFlow}
-        >
+        <HcpPillButton startIcon={<ScheduleIcon />} onClick={handleClassicFlow}>
           Sherwin-Williams – Classic Flow
         </HcpPillButton>
       </Box>
