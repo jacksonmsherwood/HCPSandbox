@@ -97,7 +97,7 @@ export default function EstimatePresentation(): React.ReactElement {
     <Box
       sx={(theme) => ({
         minHeight: '100vh',
-        background: `linear-gradient(180deg, ${theme.palette.primary.main} 0%, ${theme.palette.gradient.start} 40%, ${theme.palette.gradient.end} 100%)`,
+        background: `linear-gradient(180deg, ${theme.palette.primary.main} 0%, ${theme.palette.gradient.start} 40%, ${theme.palette.gradient.end} 70%, ${theme.palette.background.paper} 100%)`,
         display: 'flex',
         flexDirection: 'column',
         pb: 12,

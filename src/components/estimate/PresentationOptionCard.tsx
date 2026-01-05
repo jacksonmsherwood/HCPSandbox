@@ -78,7 +78,7 @@ export default function PresentationOptionCard({
     <Card
       sx={{
         borderRadius: 4,
-        boxShadow: isActive ? 8 : 6,
+        boxShadow: 'none',
         border: isActive ? '3px solid' : 'none',
         borderColor: isActive ? 'success.main' : 'transparent',
         transition: 'box-shadow 0.2s ease, border 0.2s ease',
