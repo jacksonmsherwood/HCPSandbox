@@ -74,14 +74,40 @@ export default function ColorSelector({
           }
           const color = colors.find((c) => c.code === val);
           return (
-            <Box
-              sx={{
-                width: 30,
-                height: 20,
-                bgcolor: color?.hexCode || 'action.disabledBackground',
-                borderRadius: 0.5,
-              }}
-            />
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <Box
+                sx={{
+                  width: 24,
+                  height: 16,
+                  bgcolor: color?.hexCode || 'action.disabledBackground',
+                  borderRadius: 0.5,
+                  flexShrink: 0,
+                }}
+              />
+              <Box sx={{ minWidth: 0, overflow: 'hidden' }}>
+                <Typography
+                  sx={{
+                    fontSize: '12px',
+                    fontWeight: 500,
+                    lineHeight: 1.2,
+                    whiteSpace: 'nowrap',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                  }}
+                >
+                  {color?.name}
+                </Typography>
+                <Typography
+                  sx={{
+                    fontSize: '10px',
+                    color: 'text.secondary',
+                    lineHeight: 1.2,
+                  }}
+                >
+                  {color?.code}
+                </Typography>
+              </Box>
+            </Box>
           );
         }}
       >

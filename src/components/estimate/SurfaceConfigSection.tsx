@@ -40,7 +40,6 @@ export default function SurfaceConfigSection({
   unitLabel = 'Sqft',
   onRemove,
 }: SurfaceConfigSectionProps) {
-  const selectedColor = colors.find((c) => c.code === colorCode);
   const units = sqft || linearFt || 0;
 
   return (
@@ -94,17 +93,6 @@ export default function SurfaceConfigSection({
         <ColorSelector value={colorCode} colors={colors} onChange={onColorChange} label="Color" />
       </Box>
 
-      {/* Selected Color Name */}
-      {selectedColor && (
-        <Box sx={{ mb: 1.5 }}>
-          <Typography
-            variant="body2"
-            sx={{ fontSize: '14px', fontWeight: 500, color: 'text.primary' }}
-          >
-            {selectedColor.name}
-          </Typography>
-        </Box>
-      )}
 
       {/* Pricing Display */}
       {units > 0 && (
