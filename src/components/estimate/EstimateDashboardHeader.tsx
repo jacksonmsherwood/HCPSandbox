@@ -30,7 +30,7 @@ export default function EstimateDashboardHeader({
   const statusDisplay = activeOptionStatus ? getStatusDisplay(activeOptionStatus) : null;
 
   return (
-    <Box sx={{ bgcolor: 'background.paper', flexShrink: 0 }}>
+    <Box sx={{ bgcolor: 'background.paper', flexShrink: 0, position: 'relative', zIndex: 10 }}>
       <Box sx={{ maxWidth: 'sm', mx: 'auto', px: 3, pt: 2.5 }}>
         {/* Estimate # + Status Chip Row */}
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>

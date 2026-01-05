@@ -28,12 +28,9 @@ export default function EstimateDashboard(): React.ReactElement {
   } = useVersionedRoutes();
   const { estimate, createOption, deleteOption, setActiveOption } = useEstimate();
 
-  // Derive tab from query param, defaulting to local state for user interactions
+  // Derive initial tab from query param
   const tabFromUrl = searchParams.get('tab') === 'options' ? 1 : 0;
-  const [localTab, setLocalTab] = useState(tabFromUrl);
-  // Use URL tab if present, otherwise use local state
-  const currentTab = searchParams.get('tab') ? tabFromUrl : localTab;
-  const setCurrentTab = setLocalTab;
+  const [currentTab, setCurrentTab] = useState(tabFromUrl);
 
   const [isExpirationSheetOpen, setIsExpirationSheetOpen] = useState(false);
   const [isApprovingOptionsOpen, setIsApprovingOptionsOpen] = useState(false);
@@ -136,7 +133,7 @@ export default function EstimateDashboard(): React.ReactElement {
         />
 
         {/* Tab Content - THIS scrolls */}
-        <Box sx={{ flex: 1, overflowY: 'auto', bgcolor: 'background.default' }}>
+        <Box sx={{ flex: 1, overflowY: 'auto', bgcolor: 'background.default', position: 'relative', zIndex: 1 }}>
           <Box sx={{ maxWidth: 'sm', mx: 'auto', px: 3, pt: 3, pb: 12 }}>
             {/* Tab 0: Overview */}
             {currentTab === 0 && (
